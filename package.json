@@ -1,0 +1,12 @@
+{
+  "name": "mapadacultura-root",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Mapa da Cultura - Recorte Municipal de Jijoca de Jericoacoara",
+  "scripts": {
+    "dev": "npm --prefix frontend run dev",
+    "build": "npm --prefix frontend run build",
+    "preview": "npm --prefix frontend run preview",
+    "install:frontend": "npm --prefix frontend install"
+  }
+}

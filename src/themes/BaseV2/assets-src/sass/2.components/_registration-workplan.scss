@@ -1,0 +1,170 @@
+@use '../0.settings/mixins' as *;
+
+.registration-workplan {
+    &__goals {
+        padding: size(12);
+        margin-top: size(12);
+        background-color: #f7f7f7;
+        border-radius: 4px 4px 4px 4px;
+        -webkit-border-radius: 4px 4px 4px 4px;
+        -moz-border-radius: 4px 4px 4px 4px;
+        border: 1px solid #ccc;
+    }
+
+    &__header-goals {
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        color: var(--mc-primary-500);
+    }
+
+    &__header-deliveries {
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        color: var(--mc-primary-500);
+    }
+
+    &__goals-title {
+        color: var(--mc-primary-500);
+    }
+
+    &__goals-period {
+        margin-top: size(12);
+        p {
+            font-weight: bold;
+        }
+    }
+
+    &__goals-months {
+        display: flex; 
+        gap: size(12); 
+    }
+
+    &__delete-goal, &__delete-delivery {
+        // margin-top: size(12);
+        display:flex;
+        align-items:right;
+        justify-content: flex-end;
+        
+    }
+
+    &__goals__deliveries {
+        border-radius: 4px 4px 4px 4px;
+        -webkit-border-radius: 4px 4px 4px 4px;
+        -moz-border-radius: 4px 4px 4px 4px;
+        border: 1px solid #ccc;
+        padding: size(24);
+        margin-top: size(12);
+        background-color: #f3f3f3;
+    }
+
+    &__new-delivery {
+        margin-top: size(12);
+    }
+
+    &__new-goal {
+        margin-top: size(12);
+    }
+
+    &__save-goal {
+        display: flex;
+        justify-content: flex-end;
+        margin-top: size(12);
+    }
+
+    .field {
+        margin-top: size(12);
+    }
+
+    .is-invalid {
+        border: 3px solid red;
+    }
+
+    .field__limits {
+        max-width: 6.25rem;
+        padding: .5rem;
+        z-index: 2;
+    }
+
+    .form-section {
+        padding: size(16) 0;
+
+        &__title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--mc-primary-500);
+            margin-bottom: size(8);
+            border-bottom: 2px solid var(--mc-primary-500);
+            padding-bottom: size(4);
+
+            @media (max-width: 768px) {
+                font-size: 1rem;
+            }
+        }
+
+        &__description {
+            font-size: 0.9rem;
+            color: var(--mc-gray-700, #666);
+            margin-bottom: size(16);
+            font-style: italic;
+            line-height: 1.5;
+
+            @media (max-width: 768px) {
+                font-size: 0.85rem;
+            }
+        }
+
+        &__divider {
+            border: 0;
+            border-top: 1px dashed var(--mc-gray-300, #ccc);
+            margin: size(24) 0;
+        }
+    }
+}
+
+// Paid Staff by Role - Lista de funções remuneradas
+.paid-staff-list {
+    margin-top: size(12);
+}
+
+.paid-staff-item {
+    background-color: #ffffff;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: size(16);
+    margin-bottom: size(12);
+
+    &__header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: size(12);
+        padding-bottom: size(8);
+        border-bottom: 1px solid #eee;
+    }
+
+    &__title {
+        color: var(--mc-primary-500);
+        font-size: 0.95rem;
+        margin: 0;
+    }
+
+    &__fields {
+        .field {
+            margin-bottom: size(8);
+
+            label {
+                display: block;
+                font-weight: 500;
+                margin-bottom: size(4);
+                font-size: 0.9rem;
+                color: #666;
+            }
+        }
+    }
+}
+
+.paid-staff-add {
+    margin-top: size(12);
+}
