@@ -1,24 +1,35 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import McIcon from './McIcon';
+import { SunMotif } from './DuneDecor';
 import { ENTITY_META } from '../services/api';
 
-export default function EntityCard({ entity }) {
+export default function EntityCard({ entity, variant = 'default' }) {
   const entityType = entity['@entityType'] || entity.__objectType || 'agent';
   const meta = ENTITY_META[entityType] || ENTITY_META.agent;
   const singleUrl = `/${meta.singlePath}/${entity.id}`;
   const areas = entity.terms?.area || [];
+  const isFeatured = variant === 'featured';
+  const typeName = (entity.type?.name || meta.label).toLowerCase();
+  const featuredIcon = typeName.includes('pr') && typeName.includes('mio') ? 'trophy' : 'document';
 
   return (
-    <article className="entity-card">
+    <article className={`entity-card ${isFeatured ? `entity-card--featured entity-card--${typeName.includes('pr') && typeName.includes('mio') ? 'award' : 'call'}` : ''}`}>
+      {isFeatured && <SunMotif className="entity-card__motif" />}
       <div className="entity-card__header">
         <div className={`entity-card__avatar ${meta.colorClass}__background`}>
-          {entity.name ? entity.name.charAt(0).toUpperCase() : <McIcon name={entityType} />}
+          {isFeatured ? (
+            <McIcon name={featuredIcon} size={30} />
+          ) : entity.name ? (
+            entity.name.charAt(0).toUpperCase()
+          ) : (
+            <McIcon name={entityType} />
+          )}
         </div>
 
         <div className="entity-card__title-wrap">
           <span className={`entity-card__badge ${meta.colorClass}__background`}>
-            <McIcon name={entityType} size={13} />
+            {!isFeatured && <McIcon name={entityType} size={13} />}
             {entity.type?.name || meta.label}
           </span>
           <h3 className="entity-card__title">
@@ -26,7 +37,7 @@ export default function EntityCard({ entity }) {
               {entity.name}
             </Link>
           </h3>
-          <span className="entity-card__id">ID: #{entity.id}</span>
+          {!isFeatured && <span className="entity-card__id">ID: #{entity.id}</span>}
         </div>
       </div>
 

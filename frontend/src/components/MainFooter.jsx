@@ -1,14 +1,17 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import ThemeLogo from './ThemeLogo';
 import McIcon from './McIcon';
 import { INITIAL_CONFIG } from '../services/api';
 
 export default function MainFooter() {
   const { enabledEntities } = INITIAL_CONFIG;
+  const location = useLocation();
+  const isOpportunitiesPage =
+    location.pathname === '/oportunidades' || location.pathname === '/search/opportunities';
 
   return (
-    <footer className="main-footer">
+    <footer className={`main-footer ${isOpportunitiesPage ? 'main-footer--compact' : ''}`}>
       <div className="main-footer__content">
         <div className="main-footer__content--logo">
           <ThemeLogo to="/" />

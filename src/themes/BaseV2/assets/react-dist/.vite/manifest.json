@@ -1,0 +1,23 @@
+{
+  "index.html": {
+    "file": "js/mapas-react.js",
+    "name": "index",
+    "src": "index.html",
+    "isEntry": true,
+    "css": [
+      "css/mapas-react.css"
+    ],
+    "assets": [
+      "assets/logo-jijoca.svg",
+      "assets/carnaubas.svg"
+    ]
+  },
+  "src/assets/carnaubas.svg": {
+    "file": "assets/carnaubas.svg",
+    "src": "src/assets/carnaubas.svg"
+  },
+  "src/assets/logo-jijoca.svg": {
+    "file": "assets/logo-jijoca.svg",
+    "src": "src/assets/logo-jijoca.svg"
+  }
+}

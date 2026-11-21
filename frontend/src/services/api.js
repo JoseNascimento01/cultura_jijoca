@@ -141,6 +141,7 @@ export const ENTITY_META = {
       { id: 2, name: 'Concurso' },
       { id: 3, name: 'Prêmio' },
       { id: 4, name: 'Chamada Pública' },
+      { id: 5, name: 'Oficina' },
     ],
   },
   agent: {
@@ -384,6 +385,7 @@ const SEED_DATA = {
       '@entityType': 'opportunity',
       name: 'Edital PNAB Jijoca de Jericoacoara - Fomento às Expressões Culturais Jijoquenses',
       type: { id: 1, name: 'Edital' },
+      thumbUrl: '/artesanato-flores.jpg',
       shortDescription:
         'Seleção de projetos culturais de artistas, artesãos, músicos e coletivos residentes no município de Jijoca de Jericoacoara - CE.',
       longDescription:
@@ -413,6 +415,7 @@ const SEED_DATA = {
       '@entityType': 'opportunity',
       name: 'Prêmio Mestres da Cultura Tradicional e Artesanato de Jijoca de Jericoacoara',
       type: { id: 3, name: 'Prêmio' },
+      thumbUrl: '/artesanato-bolsa.jpg',
       shortDescription:
         'Reconhecimento da trajetória de mestres do reisado, crocheteiras de Jericoacoara, pescadores artesãos e fazedores de cultura de Jijoca.',
       longDescription:
@@ -426,6 +429,26 @@ const SEED_DATA = {
       terms: { area: ['Artesanato', 'Cultura Popular', 'Cultura Tradicional'] },
       seals: [{ id: 1, name: 'Cultura Viva Jijoca' }],
       location: { lat: -2.7955, lng: -40.5145, city: 'Vila de Jericoacoara - Jijoca/CE' },
+    },
+    {
+      id: 3,
+      '@entityType': 'opportunity',
+      name: 'Oficinas de Arte e Tradição Jijoquense 2026',
+      type: { id: 5, name: 'Oficina' },
+      thumbUrl: '/jericoacoara-hero.jpg',
+      shortDescription:
+        'Ciclo de oficinas formativas gratuitas de música regional, teatro popular e danças tradicionais nas comunidades de Jijoca de Jericoacoara.',
+      longDescription:
+        '<p>Oficinas práticas abertas a jovens e adultos da Sede, Vila de Jericoacoara, Lagoa do Paraíso e comunidades rurais.</p>',
+      registrationFrom: '2026-11-01',
+      registrationTo: '2026-12-15',
+      status: 1,
+      endereco: 'Sede - Jijoca de Jericoacoara/CE',
+      En_Municipio: 'Jijoca de Jericoacoara',
+      En_Estado: 'CE',
+      terms: { area: ['Música', 'Teatro', 'Dança'] },
+      seals: [{ id: 1, name: 'Formação Cultural Jijoca' }],
+      location: { lat: -2.8668, lng: -40.4738, city: 'Jijoca de Jericoacoara - CE' },
     },
   ],
   space: [
@@ -556,7 +579,7 @@ const SEED_DATA = {
   ],
 };
 
-const STORAGE_KEY = 'mapadacultura_jijoca_secultce_v2';
+const STORAGE_KEY = 'mapadacultura_jijoca_secultce_v3';
 
 function loadLocalStore() {
   try {

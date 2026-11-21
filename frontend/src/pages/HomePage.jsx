@@ -1,23 +1,19 @@
 import React, { useEffect, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import McIcon from '../components/McIcon';
 import EntityCard from '../components/EntityCard';
 import InteractiveMap from '../components/InteractiveMap';
+import { SunMotif, DuneWave, PalmDune, RegisterDuneCorner } from '../components/DuneDecor';
 import { INITIAL_CONFIG, findEntities } from '../services/api';
 
 export default function HomePage() {
-  const navigate = useNavigate();
   const { enabledEntities } = INITIAL_CONFIG;
-
-  const [searchKeyword, setSearchKeyword] = useState('');
-  const [searchTarget, setSearchTarget] = useState('oportunidades');
 
   const [opportunities, setOpportunities] = useState([]);
   const [agents, setAgents] = useState([]);
   const [events, setEvents] = useState([]);
   const [spaces, setSpaces] = useState([]);
   const [projects, setProjects] = useState([]);
-  const [featureTab, setFeatureTab] = useState('all');
 
   useEffect(() => {
     Promise.all([
@@ -35,30 +31,25 @@ export default function HomePage() {
     });
   }, []);
 
-  const allFeatured = [...opportunities, ...agents, ...spaces, ...events, ...projects];
-
-  const featuredByTab = {
-    all: allFeatured,
-    agents,
-    spaces,
-    events,
-    projects,
-  }[featureTab] || allFeatured;
-
-  const handleHeroSearch = (e) => {
-    e.preventDefault();
-    const qs = searchKeyword.trim() ? `?keyword=${encodeURIComponent(searchKeyword.trim())}` : '';
-    navigate(`/${searchTarget}${qs}`);
-  };
-
   return (
     <div className="home-page">
       {/* 1. home-header */}
       <section className="home-header">
+        <div className="home-header__media" aria-hidden="true">
+          <img
+            src="/jericoacoara-hero.jpg"
+            alt=""
+            className="home-header__photo"
+            fetchpriority="high"
+          />
+        </div>
+        <SunMotif className="home-header__sun" />
+
         <div className="home-header__content">
           <div className="home-header__main">
             <h1 className="home-header__title">
-              Boas-vindas ao Mapa da Cultura de Jijoca de Jericoacoara
+              <span className="home-header__title-lead">Boas-vindas ao Mapa da Cultura de</span>
+              <span className="home-header__title-main">Jijoca de Jericoacoara</span>
             </h1>
             <p className="home-header__description">
               Plataforma municipal de gestão e mapeamento cultural de Jijoca de Jericoacoara - CE,
@@ -67,51 +58,37 @@ export default function HomePage() {
               eventos e projetos da Sede de Jijoca, Vila de Jericoacoara, Lagoa do Paraíso e de
               todas as comunidades do município.
             </p>
+            <a href="#home-map" className="button button--primary button--lg button--rounded home-header__cta">
+              <McIcon name="compass" size={20} />
+              Explorar o mapa
+              <McIcon name="chevron" size={20} />
+            </a>
           </div>
-
-          {/* home-search */}
-          <form className="home-search-bar" onSubmit={handleHeroSearch}>
-            <McIcon name="search" size={22} />
-            <input
-              type="search"
-              className="home-search-bar__input"
-              placeholder="Busque por editais, agentes, eventos, espaços ou projetos..."
-              value={searchKeyword}
-              onChange={(e) => setSearchKeyword(e.target.value)}
-            />
-            <select
-              className="home-search-bar__select"
-              value={searchTarget}
-              onChange={(e) => setSearchTarget(e.target.value)}
-              aria-label="Selecionar entidade para busca"
-            >
-              <option value="oportunidades">Oportunidades</option>
-              <option value="agentes">Agentes</option>
-              <option value="eventos">Eventos</option>
-              <option value="espacos">Espaços</option>
-              <option value="projetos">Projetos</option>
-            </select>
-            <button type="submit" className="button button--primary">
-              Pesquisar
-            </button>
-          </form>
         </div>
+
+        <PalmDune className="home-header__palms" />
+        <DuneWave />
       </section>
 
       {/* 2. home-opportunities */}
       {enabledEntities.opportunities && opportunities.length > 0 && (
         <section className="home-opportunities">
           <div className="home-opportunities__header">
-            <h2 className="section-title">Oportunidades do momento</h2>
-            <p className="section-description">
-              Cadastre-se, participe de editais e oportunidades e concorra aos benefícios sem sair
-              de casa
-            </p>
+            <div className="home-opportunities__heading">
+              <h2 className="section-title section-title--bar">Oportunidades do momento</h2>
+              <p className="section-description">
+                Cadastre-se, participe de editais e oportunidades e concorra aos benefícios sem
+                sair de casa
+              </p>
+            </div>
+            <Link to="/oportunidades" className="button button--outline-dark button--rounded">
+              Ver todas as oportunidades <McIcon name="chevron" size={18} />
+            </Link>
           </div>
           <div className="home-opportunities__content">
-            <div className="cards-grid">
-              {opportunities.map((opp) => (
-                <EntityCard key={opp.id} entity={opp} />
+            <div className="cards-grid cards-grid--featured">
+              {opportunities.slice(0, 2).map((opp) => (
+                <EntityCard key={opp.id} entity={opp} variant="featured" />
               ))}
             </div>
           </div>
@@ -251,66 +228,57 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 4. home-feature */}
-      <section className="home-feature">
-        <div className="home-feature__header">
-          <h2 className="section-title">Em destaque</h2>
-          <p className="section-description">
-            Confira os últimos destaques de cada uma das entidades culturais
-          </p>
-        </div>
-
-        <div className="home-feature__content">
-          <div className="mc-tabs__header" role="tablist">
-            {[
-              { slug: 'all', label: 'Todos' },
-              { slug: 'agents', label: 'Agentes' },
-              { slug: 'spaces', label: 'Espaços' },
-              { slug: 'events', label: 'Eventos' },
-              { slug: 'projects', label: 'Projetos' },
-            ].map((tab) => (
-              <button
-                key={tab.slug}
-                type="button"
-                role="tab"
-                aria-selected={featureTab === tab.slug}
-                className={`mc-tab-btn ${featureTab === tab.slug ? 'active' : ''}`}
-                onClick={() => setFeatureTab(tab.slug)}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-
-          <div className="cards-grid">
-            {featuredByTab.slice(0, 6).map((item) => (
-              <EntityCard key={`${item['@entityType']}-${item.id}`} entity={item} />
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* 5. home-register */}
       <section className="home-register">
-        <div className="home-register__content">
-          <h2 className="home-register__content--title">
-            Faça seu cadastro e colabore com o Mapas Culturais
-          </h2>
-          <p className="home-register__content--description">
-            Colabore com a plataforma livre, colaborativa e interativa de mapeamento do cenário
-            cultural e instrumento de governança digital no aprimoramento da gestão pública, dos
-            mecanismos de participação e da democratização do acesso às políticas culturais.
-          </p>
-          <Link to="/painel" className="button button--bg button--lg">
-            Acessar Painel / Cadastro <McIcon name="access" size={18} />
-          </Link>
+        <div className="home-register__media" aria-hidden="true">
+          <img
+            src="/artesanato-bolsa.jpg"
+            alt="Artesanato em crochê tradicional de Jijoca de Jericoacoara"
+            className="home-register__photo-main"
+            loading="lazy"
+          />
+          <div className="home-register__photo-detail-wrap">
+            <img
+              src="/artesanato-flores.jpg"
+              alt="Detalhe de flores de crochê artesanal"
+              className="home-register__photo-detail"
+              loading="lazy"
+            />
+          </div>
         </div>
+
+        <SunMotif className="home-register__sun" />
+
+        <div className="home-register__container">
+          <div className="home-register__content">
+            <h2 className="home-register__content--title">
+              Faça seu cadastro e<br />
+              colabore com o<br />
+              Mapas Culturais
+            </h2>
+            <span className="home-register__divider" aria-hidden="true" />
+            <p className="home-register__content--description">
+              Cadastre-se na plataforma e compartilhe informações, participe das ações e fortaleça
+              a cultura de Jijoca de Jericoacoara.
+            </p>
+            <Link
+              to="/painel"
+              className="button button--primary button--lg button--rounded home-register__cta"
+            >
+              <McIcon name="user-plus" size={20} />
+              Acessar Cadastro
+              <McIcon name="chevron" size={20} />
+            </Link>
+          </div>
+        </div>
+
+        <RegisterDuneCorner className="home-register__dunes" />
       </section>
 
       {/* 6. home-map */}
-      <section className="home-map">
+      <section className="home-map" id="home-map">
         <div className="home-map__header">
-          <h2 className="section-title">Visualize também no mapa</h2>
+          <h2 className="section-title section-title--bar">Visualize também no mapa</h2>
           <p className="section-description">
             Os agentes, espaços e eventos cadastrados contam com a geolocalização de seus
             endereços, encontre-os aqui:

@@ -113,8 +113,8 @@ export default function MainHeader() {
 
         <div className="mc-header-menu-user">
           <Link to="/painel" className="user-pill" title="Ir para o Painel de Controle">
-            <span className="user-pill__avatar">
-              {user?.profile?.name ? user.profile.name.charAt(0).toUpperCase() : 'M'}
+            <span className="user-pill__avatar" aria-hidden="true">
+              <McIcon name="accessibility" size={16} />
             </span>
             <span>Painel de Controle</span>
           </Link>
