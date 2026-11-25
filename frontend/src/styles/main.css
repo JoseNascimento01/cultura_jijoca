@@ -4354,7 +4354,7 @@ body {
 /* Navbar na página de Projetos */
 .main-header--projects {
   background: linear-gradient(180deg, #faf4e8 0%, #f5ebd9 100%);
-  border-bottom: 2px solid #b33f2f;
+  border-bottom: none;
   box-shadow: 0 2px 12px rgba(138, 47, 36, 0.08);
 }
 
@@ -4412,6 +4412,10 @@ body {
 }
 
 /* Banner com caju.svg (proporção do recorte 1920 x 534) */
+.opp-projects-banner {
+  margin-top: -2px;
+}
+
 .opp-projects-banner__svg {
   aspect-ratio: 1920 / 534;
 }
@@ -4589,8 +4593,8 @@ body {
   justify-content: center;
   padding: 2.5rem 1.25rem;
   background:
-    radial-gradient(900px 420px at 15% 20%, rgba(255, 255, 255, 0.7), transparent 70%),
-    linear-gradient(120deg, #fbf3e4 0%, #f4e5c8 100%);
+    linear-gradient(rgba(251, 243, 228, 0.25), rgba(244, 229, 200, 0.35)),
+    url('/por-do-sol-aquarela.svg') center / cover no-repeat;
 }
 
 .login-card {
@@ -4701,4 +4705,34 @@ body {
   width: 100%;
   justify-content: center;
   border-radius: 999px;
+}
+
+
+/* Barra colorida oficial abaixo de .main-header__content em todas as páginas */
+.main-header::after {
+  content: '';
+  display: block !important;
+  height: 4px !important;
+  background: linear-gradient(90deg, #3a7bbf 0%, #0aa76a 20%, #e5384f 45%, #f5a623 68%, #f4d58a 86%, #3a7bbf 100%) !important;
+}
+
+
+/* Logo da Prefeitura ao lado da logo do site no cabeçalho */
+.main-header__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-shrink: 0;
+}
+
+.main-header__prefeitura-logo {
+  height: 54px;
+  width: auto;
+  object-fit: contain;
+}
+
+@media (max-width: 600px) {
+  .main-header__prefeitura-logo {
+    height: 42px;
+  }
 }

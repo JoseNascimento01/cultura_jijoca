@@ -37,7 +37,7 @@ export default function HomePage() {
       <section className="home-header">
         <div className="home-header__media" aria-hidden="true">
           <img
-            src="/jericoacoara-hero.jpg"
+            src="/logo-desfocado.png"
             alt=""
             className="home-header__photo"
             fetchpriority="high"

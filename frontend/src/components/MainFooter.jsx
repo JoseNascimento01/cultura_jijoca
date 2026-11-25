@@ -17,7 +17,8 @@ export default function MainFooter() {
     location.pathname === '/espacos' ||
     location.pathname === '/search/spaces' ||
     location.pathname === '/projetos' ||
-    location.pathname === '/search/projects';
+    location.pathname === '/search/projects' ||
+    location.pathname === '/login';
 
   return (
     <footer className={`main-footer ${isOpportunitiesPage ? 'main-footer--compact' : ''}`}>

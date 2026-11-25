@@ -40,7 +40,14 @@ export default function MainHeader() {
       id="main-header"
     >
       <div className="main-header__content">
-        <ThemeLogo to="/" />
+        <div className="main-header__brand">
+          <ThemeLogo to="/" />
+          <img
+            src="/logo_prefeitura.png"
+            alt="Prefeitura de Jijoca de Jericoacoara"
+            className="main-header__prefeitura-logo"
+          />
+        </div>
 
         <nav aria-label="Navegação principal">
           <ul className="mc-header-menu">
