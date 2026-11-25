@@ -9,15 +9,40 @@
     ],
     "assets": [
       "assets/logo-jijoca.svg",
-      "assets/carnaubas.svg"
+      "assets/carnaubas.svg",
+      "assets/quadrilha_azul.svg",
+      "assets/capoeira_laranja.svg",
+      "assets/eventos.svg",
+      "assets/pescadores.svg",
+      "assets/caju.svg"
     ]
+  },
+  "src/assets/caju.svg": {
+    "file": "assets/caju.svg",
+    "src": "src/assets/caju.svg"
+  },
+  "src/assets/capoeira_laranja.svg": {
+    "file": "assets/capoeira_laranja.svg",
+    "src": "src/assets/capoeira_laranja.svg"
   },
   "src/assets/carnaubas.svg": {
     "file": "assets/carnaubas.svg",
     "src": "src/assets/carnaubas.svg"
   },
+  "src/assets/eventos.svg": {
+    "file": "assets/eventos.svg",
+    "src": "src/assets/eventos.svg"
+  },
   "src/assets/logo-jijoca.svg": {
     "file": "assets/logo-jijoca.svg",
     "src": "src/assets/logo-jijoca.svg"
+  },
+  "src/assets/pescadores.svg": {
+    "file": "assets/pescadores.svg",
+    "src": "src/assets/pescadores.svg"
+  },
+  "src/assets/quadrilha_azul.svg": {
+    "file": "assets/quadrilha_azul.svg",
+    "src": "src/assets/quadrilha_azul.svg"
   }
 }

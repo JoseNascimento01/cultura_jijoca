@@ -1,14 +1,44 @@
-import React from 'react';
-import { NavLink, Link } from 'react-router-dom';
+import React, { useEffect, useState } from 'react';
+import { NavLink, Link, useLocation } from 'react-router-dom';
 import McIcon from './McIcon';
 import ThemeLogo from './ThemeLogo';
-import { INITIAL_CONFIG } from '../services/api';
+import { INITIAL_CONFIG, getAuthUser } from '../services/api';
 
 export default function MainHeader() {
-  const { enabledEntities, user } = INITIAL_CONFIG;
+  const { enabledEntities } = INITIAL_CONFIG;
+  const [authUser, setAuthUser] = useState(() => getAuthUser());
+
+  useEffect(() => {
+    const syncAuth = () => setAuthUser(getAuthUser());
+    window.addEventListener('mc-auth-change', syncAuth);
+    window.addEventListener('storage', syncAuth);
+    return () => {
+      window.removeEventListener('mc-auth-change', syncAuth);
+      window.removeEventListener('storage', syncAuth);
+    };
+  }, []);
+  const location = useLocation();
+  const isOpportunitiesTheme =
+    location.pathname.startsWith('/oportunidade') ||
+    location.pathname.startsWith('/search/opportunities');
+  const isAgentsTheme =
+    location.pathname.startsWith('/agente') ||
+    location.pathname.startsWith('/search/agents');
+  const isEventsTheme =
+    location.pathname.startsWith('/evento') ||
+    location.pathname.startsWith('/search/events');
+  const isSpacesTheme =
+    location.pathname.startsWith('/espaco') ||
+    location.pathname.startsWith('/search/spaces');
+  const isProjectsTheme =
+    location.pathname.startsWith('/projeto') ||
+    location.pathname.startsWith('/search/projects');
 
   return (
-    <header className="main-header" id="main-header">
+    <header
+      className={`main-header ${isOpportunitiesTheme ? 'main-header--opportunities' : ''} ${isAgentsTheme ? 'main-header--agents' : ''} ${isEventsTheme ? 'main-header--events' : ''} ${isSpacesTheme ? 'main-header--spaces' : ''} ${isProjectsTheme ? 'main-header--projects' : ''}`}
+      id="main-header"
+    >
       <div className="main-header__content">
         <ThemeLogo to="/" />
 
@@ -112,11 +142,15 @@ export default function MainHeader() {
         </nav>
 
         <div className="mc-header-menu-user">
-          <Link to="/painel" className="user-pill" title="Ir para o Painel de Controle">
+          <Link
+            to={authUser?.isLoggedIn ? '/painel' : '/login'}
+            className="user-pill"
+            title={authUser?.isLoggedIn ? 'Ir para o Painel de Controle' : 'Entrar na conta'}
+          >
             <span className="user-pill__avatar" aria-hidden="true">
               <McIcon name="accessibility" size={16} />
             </span>
-            <span>Painel de Controle</span>
+            <span>{authUser?.isLoggedIn ? 'Painel de Controle' : 'Entrar'}</span>
           </Link>
         </div>
       </div>

@@ -4,6 +4,21 @@ import McIcon from '../components/McIcon';
 import EntityCard from '../components/EntityCard';
 import InteractiveMap from '../components/InteractiveMap';
 import CreateEntityModal from '../components/CreateEntityModal';
+import {
+  CardCornerPetals,
+  OpportunitiesBottomWave,
+  AgentsTitleRays,
+  AgentsSideBotanicals,
+  AgentsBottomWave,
+  AgentsBannerBottomMask,
+  EventsTitleOrnament,
+  EventsBottomWave,
+} from '../components/DuneDecor';
+import quadrilhaAzulUrl from '../assets/quadrilha_azul.svg';
+import capoeiraLaranjaUrl from '../assets/capoeira_laranja.svg';
+import eventosSvgUrl from '../assets/eventos.svg';
+import pescadoresSvgUrl from '../assets/pescadores.svg';
+import cajuSvgUrl from '../assets/caju.svg';
 import { ENTITY_META, INITIAL_CONFIG, findEntities } from '../services/api';
 
 const OPP_FALLBACK_THUMBS = [
@@ -11,6 +26,19 @@ const OPP_FALLBACK_THUMBS = [
   '/artesanato-bolsa.jpg',
   '/jericoacoara-hero.jpg',
 ];
+
+function getEntityInitials(name, fallback = 'A') {
+  if (!name || typeof name !== 'string') return fallback;
+  const stopWords = new Set(['de', 'da', 'do', 'dos', 'das', 'e', 'em', 'na', 'no']);
+  const words = name
+    .replace(/[#()0-9-]/g, ' ')
+    .trim()
+    .split(/\s+/)
+    .filter((w) => w.length > 0 && !stopWords.has(w.toLowerCase()));
+  if (words.length === 0) return name.trim().charAt(0).toUpperCase() || fallback;
+  if (words.length === 1) return words[0].slice(0, 2).toUpperCase();
+  return (words[0].charAt(0) + words[1].charAt(0)).toUpperCase();
+}
 
 export default function SearchPage({ entityType = 'opportunity' }) {
   const [searchParams] = useSearchParams();
@@ -126,15 +154,29 @@ export default function SearchPage({ entityType = 'opportunity' }) {
   /* =========================================================
      LAYOUT CORDEL EXCLUSIVO PARA A PÁGINA DE OPORTUNIDADES
      ========================================================= */
-  if (entityType === 'opportunity' || entityType === 'agent' || entityType === 'event') {
+  if (
+    entityType === 'opportunity' ||
+    entityType === 'agent' ||
+    entityType === 'event' ||
+    entityType === 'space' ||
+    entityType === 'project'
+  ) {
     const hasMapView = entityType !== 'opportunity';
-    const themeSlug = entityType === 'event' ? 'events' : entityType === 'agent' ? 'agents' : 'opportunities';
+    const themeSlug =
+      entityType === 'project'
+        ? 'projects'
+        : entityType === 'space'
+          ? 'spaces'
+          : entityType === 'event'
+            ? 'events'
+            : entityType === 'agent'
+              ? 'agents'
+              : 'opportunities';
     const activeFilterCount = (selectedType ? 1 : 0) + (selectedArea ? 1 : 0);
     const hasFilterApplied = Boolean(keyword.trim() || selectedType || selectedArea);
-    const resultsCountLabel =
-      hasFilterApplied || hasMapView
-        ? `${entities.length} ${entities.length === 1 ? 'resultado encontrado' : 'resultados encontrados'}`
-        : `${Math.max(entities.length, 28)} resultados encontrados`;
+    const resultsCountLabel = `${entities.length} ${
+      entities.length === 1 ? 'resultado encontrado' : 'resultados encontrados'
+    }`;
     const lowerPlural = meta.pluralLabel.toLowerCase();
 
     return (
@@ -143,36 +185,169 @@ export default function SearchPage({ entityType = 'opportunity' }) {
       >
         {/* Banner Superior */}
         <header
-          className={`opp-cordel-banner ${hasMapView ? `opp-cordel-banner--${themeSlug}` : ''}`}
+          className={`opp-cordel-banner ${
+            entityType === 'agent'
+              ? 'opp-cordel-banner--agents opp-cordel-banner--capoeira'
+              : hasMapView
+                ? `opp-cordel-banner--${themeSlug}`
+                : 'opp-cordel-banner--quadrilha'
+          }`}
           aria-label={`Banner de ${meta.pluralLabel}`}
         >
-          {hasMapView ? (
-            <div className="opp-cordel-banner__media opp-cordel-banner__art-slot">
-              {/* Espaço reservado para a arte do banner (ex.: <img src="/banner-arte.svg" />) */}
-              <div className="opp-cordel-banner__art-placeholder" aria-hidden="true" />
-            </div>
-          ) : (
-            <div className="opp-cordel-banner__media" aria-hidden="true">
+          {entityType === 'agent' ? (
+            <div className="opp-quadrilha-banner opp-agents-banner">
               <img
-                src="/banner-oportunidades-cordel.svg"
-                alt=""
-                className="opp-cordel-banner__img"
+                src={capoeiraLaranjaUrl}
+                alt="Ilustração de Roda de Capoeira de Jijoca de Jericoacoara"
+                className="opp-quadrilha-banner__svg opp-agents-banner__svg"
                 fetchpriority="high"
               />
+              <AgentsBannerBottomMask />
+              <div className="opp-agents-banner__overlay">
+                <div className="opp-agents-banner__title-row">
+                  <AgentsTitleRays side="left" />
+                  <h1 className="opp-agents-banner__title">Agentes</h1>
+                  <AgentsTitleRays side="right" />
+                </div>
+                <p className="opp-agents-banner__subtitle">
+                  Conheça os agentes que fazem a cultura acontecer
+                  <br />
+                  em Jijoca de Jericoacoara.
+                </p>
+              </div>
+              <div className="opp-cordel-banner__inner opp-agents-banner__actions">
+                <button
+                  type="button"
+                  className="opp-cordel-create-btn opp-agents-create-btn"
+                  onClick={() => setIsCreateOpen(true)}
+                >
+                  <span className="opp-cordel-create-btn__plus" aria-hidden="true">+</span>
+                  <span>Criar Agente</span>
+                </button>
+              </div>
+            </div>
+          ) : entityType === 'event' ? (
+            <div className="opp-quadrilha-banner opp-events-banner">
+              <img
+                src={eventosSvgUrl}
+                alt="Ilustração de Eventos e Tradições Culturais de Jijoca de Jericoacoara"
+                className="opp-quadrilha-banner__svg opp-events-banner__svg"
+                fetchpriority="high"
+              />
+              <div className="opp-events-banner__overlay">
+                <div className="opp-events-banner__title-row">
+                  <h1 className="opp-events-banner__title">Eventos</h1>
+                </div>
+                <p className="opp-events-banner__subtitle">
+                  Descubra os eventos que celebram a cultura e as
+                  <br />
+                  tradições de Jijoca de Jericoacoara.
+                </p>
+              </div>
+              <div className="opp-cordel-banner__inner opp-agents-banner__actions opp-events-banner__actions">
+                <button
+                  type="button"
+                  className="opp-cordel-create-btn opp-agents-create-btn opp-events-create-btn"
+                  onClick={() => setIsCreateOpen(true)}
+                >
+                  <span className="opp-cordel-create-btn__plus" aria-hidden="true">+</span>
+                  <span>Criar Evento</span>
+                </button>
+              </div>
+            </div>
+          ) : entityType === 'space' ? (
+            <div className="opp-quadrilha-banner opp-events-banner opp-spaces-banner">
+              <img
+                src={pescadoresSvgUrl}
+                alt="Ilustração de Pescadores e Espaços Culturais de Jijoca de Jericoacoara"
+                className="opp-quadrilha-banner__svg opp-events-banner__svg opp-spaces-banner__svg"
+                fetchpriority="high"
+              />
+              <div className="opp-events-banner__overlay">
+                <div className="opp-events-banner__title-row">
+                  <h1 className="opp-events-banner__title opp-spaces-banner__title">Espaços</h1>
+                </div>
+                <p className="opp-events-banner__subtitle opp-spaces-banner__subtitle">
+                  Conheça os espaços culturais que preservam a memória e a
+                  <br />
+                  arte de Jijoca de Jericoacoara.
+                </p>
+              </div>
+              <div className="opp-cordel-banner__inner opp-agents-banner__actions opp-events-banner__actions">
+                <button
+                  type="button"
+                  className="opp-cordel-create-btn opp-agents-create-btn opp-spaces-create-btn"
+                  onClick={() => setIsCreateOpen(true)}
+                >
+                  <span className="opp-cordel-create-btn__plus" aria-hidden="true">+</span>
+                  <span>Criar Espaço</span>
+                </button>
+              </div>
+            </div>
+          ) : entityType === 'project' ? (
+            <div className="opp-quadrilha-banner opp-events-banner opp-projects-banner">
+              <img
+                src={cajuSvgUrl}
+                alt="Ilustração de Caju e Projetos Culturais de Jijoca de Jericoacoara"
+                className="opp-quadrilha-banner__svg opp-events-banner__svg opp-projects-banner__svg"
+                fetchpriority="high"
+              />
+              <div className="opp-events-banner__overlay">
+                <div className="opp-events-banner__title-row">
+                  <h1 className="opp-events-banner__title opp-projects-banner__title">Projetos</h1>
+                </div>
+                <p className="opp-events-banner__subtitle opp-projects-banner__subtitle">
+                  Explore os projetos e iniciativas culturais que fortalecem
+                  <br />
+                  Jijoca de Jericoacoara.
+                </p>
+              </div>
+              <div className="opp-cordel-banner__inner opp-agents-banner__actions opp-events-banner__actions">
+                <button
+                  type="button"
+                  className="opp-cordel-create-btn opp-agents-create-btn opp-projects-create-btn"
+                  onClick={() => setIsCreateOpen(true)}
+                >
+                  <span className="opp-cordel-create-btn__plus" aria-hidden="true">+</span>
+                  <span>Criar Projeto</span>
+                </button>
+              </div>
+            </div>
+          ) : (
+            <div className="opp-quadrilha-banner">
+              <img
+                src={quadrilhaAzulUrl}
+                alt="Ilustração do Festival de Quadrilhas de Jijoca de Jericoacoara"
+                className="opp-quadrilha-banner__svg"
+                fetchpriority="high"
+              />
+              <div className="opp-quadrilha-banner__overlay">
+                <h1 className="opp-quadrilha-banner__title">Oportunidades</h1>
+                <p className="opp-quadrilha-banner__subtitle">
+                  para a cultura de Jijoca de Jericoacoara
+                </p>
+                <p className="opp-quadrilha-banner__lead">
+                  Explore editais, prêmios, eventos e muito mais.
+                </p>
+              </div>
+              <div className="opp-cordel-banner__inner opp-agents-banner__actions opp-quadrilha-banner__actions">
+                <button
+                  type="button"
+                  className="opp-cordel-create-btn opp-agents-create-btn opp-quadrilha-create-btn"
+                  onClick={() => setIsCreateOpen(true)}
+                >
+                  <span className="opp-cordel-create-btn__plus" aria-hidden="true">+</span>
+                  <span>Criar Oportunidade</span>
+                </button>
+              </div>
             </div>
           )}
-          <div className="opp-cordel-banner__inner">
-            <h1 className="sr-only">{meta.pluralLabel}</h1>
-            <button
-              type="button"
-              className="opp-cordel-create-btn"
-              onClick={() => setIsCreateOpen(true)}
-            >
-              <span className="opp-cordel-create-btn__plus" aria-hidden="true">+</span>
-              <span>Criar {meta.label}</span>
-            </button>
-          </div>
         </header>
+
+        {(entityType === 'agent' ||
+          entityType === 'event' ||
+          entityType === 'space' ||
+          entityType === 'project') && <AgentsSideBotanicals />}
 
         {/* Corpo monocromático bege claro */}
         <div className="opp-page-body">
@@ -227,7 +402,10 @@ export default function SearchPage({ entityType = 'opportunity' }) {
               )}
             </div>
 
-            <div className="opp-toolbar__count">{resultsCountLabel}</div>
+            <div className="opp-toolbar__count">
+              <McIcon name="chart-bars" size={18} className="opp-toolbar__count-icon" />
+              <span>{resultsCountLabel}</span>
+            </div>
           </div>
 
           {/* Painel expansível de filtros (Tipo e Área de Atuação) */}
@@ -279,12 +457,16 @@ export default function SearchPage({ entityType = 'opportunity' }) {
 
           {/* Card branco principal */}
           <section className="opp-panel-card" aria-labelledby="opp-panel-heading">
+            {!hasMapView && <CardCornerPetals />}
             <h2 id="opp-panel-heading" className="opp-panel-card__title">
-              {hasMapView
-                ? viewMode === 'map'
-                  ? `Todos os ${meta.pluralLabel} no Mapa`
-                  : `Todos os ${meta.pluralLabel}`
-                : 'Todas as Oportunidades'}
+              <span className="opp-panel-card__title-bar" aria-hidden="true" />
+              <span>
+                {hasMapView
+                  ? viewMode === 'map'
+                    ? `Todos os ${meta.pluralLabel} no Mapa`
+                    : `Todos os ${meta.pluralLabel}`
+                  : 'Todas as Oportunidades'}
+              </span>
             </h2>
 
             {hasMapView && viewMode === 'map' ? (
@@ -332,12 +514,12 @@ export default function SearchPage({ entityType = 'opportunity' }) {
                                 <img
                                   src={thumb}
                                   alt=""
-                                  className="opp-project-item__thumb"
+                                  className={`opp-project-item__thumb ${hasMapView ? 'opp-project-item__thumb--circle' : ''}`}
                                   loading="lazy"
                                 />
                               ) : (
                                 <span className="opp-project-item__avatar" aria-hidden="true">
-                                  {entity.name ? entity.name.charAt(0).toUpperCase() : meta.label.charAt(0)}
+                                  {getEntityInitials(entity.name, meta.label.charAt(0))}
                                 </span>
                               )}
                               <Link to={singleUrl} className="opp-project-item__title">
@@ -346,14 +528,17 @@ export default function SearchPage({ entityType = 'opportunity' }) {
                             </div>
                           </td>
                           <td className="opp-table__type-cell">
-                            {entity.type?.name || meta.label}
+                            <span className="opp-type-pill">
+                              {entity.type?.name || meta.label}
+                            </span>
                           </td>
                           <td className="opp-table__areas-cell">
                             {(entity.terms?.area || []).join(', ') || '-'}
                           </td>
                           <td className="opp-table__actions-cell">
                             <Link to={singleUrl} className="opp-view-btn">
-                              Visualizar
+                              <McIcon name="eye" size={16} />
+                              <span>Visualizar</span>
                             </Link>
                           </td>
                         </tr>
@@ -365,6 +550,12 @@ export default function SearchPage({ entityType = 'opportunity' }) {
             )}
           </section>
         </div>
+
+        {!hasMapView && <OpportunitiesBottomWave />}
+        {entityType === 'agent' && <AgentsBottomWave />}
+        {(entityType === 'event' || entityType === 'space' || entityType === 'project') && (
+          <EventsBottomWave />
+        )}
 
         <CreateEntityModal
           entityType={entityType}

@@ -83,16 +83,12 @@ export const INITIAL_CONFIG = {
     projects: true,
     seals: true,
   },
-  userId: globalMapas?.userId || 1,
-  currentUserRoles: globalMapas?.currentUserRoles || ['admin'],
+  userId: globalMapas?.userId || null,
+  currentUserRoles: globalMapas?.currentUserRoles || [],
   user: globalMapas?.user || {
-    id: 1,
-    isLoggedIn: true,
-    profile: {
-      id: 53539,
-      name: 'Secretaria de Cultura de Jijoca de Jericoacoara',
-      singleUrl: '/agente/53539',
-    },
+    id: null,
+    isLoggedIn: false,
+    profile: null,
   },
   map: {
     center: JIJOCA_TERRITORY.center,
@@ -112,6 +108,7 @@ export const INITIAL_CONFIG = {
         'Artesanato',
         'Artes Visuais',
         'Audiovisual',
+        'Capoeira',
         'Cultura Popular',
         'Cultura Tradicional',
         'Dança',
@@ -328,6 +325,33 @@ function buildJijocaAgents() {
     },
   ];
 
+  const featuredAgents = [
+    {
+      name: 'Grupo de Capoeira Raízes do Jeri',
+      type: { id: 2, name: 'Coletivo' },
+      areas: ['Capoeira', 'Cultura Popular'],
+      thumbUrl: '/agent-raizes-jeri.jpg',
+    },
+    {
+      name: 'Mestra Cida do Jeri',
+      type: { id: 1, name: 'Individual' },
+      areas: ['Capoeira', 'Artesanato'],
+      thumbUrl: '/agent-mestra-cida.jpg',
+    },
+    {
+      name: 'Banda Flor de Jeri',
+      type: { id: 2, name: 'Coletivo' },
+      areas: ['Música', 'Cultura Tradicional'],
+      thumbUrl: '/agent-banda-flor.jpg',
+    },
+    {
+      name: 'Doutor Zé de Capoeira',
+      type: { id: 1, name: 'Individual' },
+      areas: ['Capoeira', 'Dança'],
+      thumbUrl: '/agent-doutor-ze.jpg',
+    },
+  ];
+
   const agents = [];
   let seq = 1001;
 
@@ -342,27 +366,33 @@ function buildJijocaAgents() {
       const mainArea = group.areas[i % group.areas.length];
       const secondArea = group.areas[(i + 1) % group.areas.length];
       const isCollective = i % 4 === 0 && group.count > 1;
+      const featured = agents.length < featuredAgents.length ? featuredAgents[agents.length] : null;
+      const agentAreas = featured ? featured.areas : Array.from(new Set([mainArea, secondArea]));
 
       agents.push({
         id,
         '@entityType': 'agent',
-        name:
-          id === 53539
+        name: featured
+          ? featured.name
+          : id === 53539
             ? 'Associação Cultural e Artística dos Fazedores de Cultura de Jijoca (#53539)'
             : `${roleTitle} ${group.count > 1 ? `#${i + 1}` : ''} - ${group.prefix}`,
-        type: isCollective
-          ? { id: 2, name: 'Coletivo' }
-          : { id: 1, name: 'Individual' },
-        shortDescription: `Agente cultural atuante em ${mainArea} e ${secondArea} na localidade de ${group.prefix}, município de Jijoca de Jericoacoara - CE (Recorte Mapa Cultural do Ceará).`,
-        longDescription: `<p>Cadastro integrante do mapeamento cultural do município de <strong>Jijoca de Jericoacoara - CE</strong>, com atuação comprovada em ${mainArea}, ${secondArea} e fortalecimento da identidade cultural jijoquense.</p>`,
+        type: featured
+          ? featured.type
+          : isCollective
+            ? { id: 2, name: 'Coletivo' }
+            : { id: 1, name: 'Individual' },
+        thumbUrl: featured ? featured.thumbUrl : undefined,
+        shortDescription: `Agente cultural atuante em ${agentAreas.join(' e ')} na localidade de ${group.prefix}, município de Jijoca de Jericoacoara - CE (Recorte Mapa Cultural do Ceará).`,
+        longDescription: `<p>Cadastro integrante do mapeamento cultural do município de <strong>Jijoca de Jericoacoara - CE</strong>, com atuação comprovada em ${agentAreas.join(', ')} e fortalecimento da identidade cultural jijoquense.</p>`,
         endereco: `${group.prefix} - Jijoca de Jericoacoara/CE`,
         En_Municipio: 'Jijoca de Jericoacoara',
         En_Estado: 'CE',
         telefonePublico: '(88) 3669-1133',
         emailPublico: 'cultura@jijocadejericoacoara.ce.gov.br',
         terms: {
-          area: Array.from(new Set([mainArea, secondArea])),
-          tag: ['JijocaDeJericoacoara', 'MapaCulturalCeará', mainArea.replace(/\s+/g, '')],
+          area: agentAreas,
+          tag: ['JijocaDeJericoacoara', 'MapaCulturalCeará', agentAreas[0].replace(/\s+/g, '')],
         },
         seals: [{ id: 1, name: 'Mapa Cultural do Ceará • Jijoca' }],
         location: {
@@ -378,208 +408,14 @@ function buildJijocaAgents() {
 }
 
 const SEED_DATA = {
-  agent: buildJijocaAgents(),
-  opportunity: [
-    {
-      id: 1,
-      '@entityType': 'opportunity',
-      name: 'Edital PNAB Jijoca de Jericoacoara - Fomento às Expressões Culturais Jijoquenses',
-      type: { id: 1, name: 'Edital' },
-      thumbUrl: '/artesanato-flores.jpg',
-      shortDescription:
-        'Seleção de projetos culturais de artistas, artesãos, músicos e coletivos residentes no município de Jijoca de Jericoacoara - CE.',
-      longDescription:
-        '<p>Edital municipal da Política Nacional Aldir Blanc (PNAB) voltado ao fomento direto de agentes culturais da sede de Jijoca, Vila de Jericoacoara e comunidades rurais do município.</p>',
-      registrationFrom: '2026-10-10',
-      registrationTo: '2026-12-20',
-      status: 1,
-      endereco: 'Centro, Jijoca de Jericoacoara - CE',
-      En_Municipio: 'Jijoca de Jericoacoara',
-      En_Estado: 'CE',
-      ownerEntity: {
-        id: 53539,
-        name: 'Secretaria de Cultura e Turismo de Jijoca de Jericoacoara',
-        '@entityType': 'agent',
-      },
-      terms: { area: ['Cultura Popular', 'Artesanato', 'Música', 'Patrimônio Cultural'] },
-      seals: [{ id: 1, name: 'Edital Municipal Jijoca - CE' }],
-      phases: [
-        { name: 'Inscrições Abertas', period: '10/10/2026 a 20/12/2026', status: 'current' },
-        { name: 'Avaliação de Mérito Cultural', period: '21/12/2026 a 15/01/2027', status: 'upcoming' },
-        { name: 'Resultado Final', period: '05/02/2027', status: 'upcoming' },
-      ],
-      location: { lat: -2.8665, lng: -40.474, city: 'Jijoca de Jericoacoara - CE' },
-    },
-    {
-      id: 2,
-      '@entityType': 'opportunity',
-      name: 'Prêmio Mestres da Cultura Tradicional e Artesanato de Jijoca de Jericoacoara',
-      type: { id: 3, name: 'Prêmio' },
-      thumbUrl: '/artesanato-bolsa.jpg',
-      shortDescription:
-        'Reconhecimento da trajetória de mestres do reisado, crocheteiras de Jericoacoara, pescadores artesãos e fazedores de cultura de Jijoca.',
-      longDescription:
-        '<p>Premiação destinada a valorizar os saberes tradicionais transmitidos entre gerações nas comunidades de Jijoca de Jericoacoara.</p>',
-      registrationFrom: '2026-10-20',
-      registrationTo: '2026-12-30',
-      status: 1,
-      endereco: 'Vila de Jericoacoara - Jijoca de Jericoacoara/CE',
-      En_Municipio: 'Jijoca de Jericoacoara',
-      En_Estado: 'CE',
-      terms: { area: ['Artesanato', 'Cultura Popular', 'Cultura Tradicional'] },
-      seals: [{ id: 1, name: 'Cultura Viva Jijoca' }],
-      location: { lat: -2.7955, lng: -40.5145, city: 'Vila de Jericoacoara - Jijoca/CE' },
-    },
-    {
-      id: 3,
-      '@entityType': 'opportunity',
-      name: 'Oficinas de Arte e Tradição Jijoquense 2026',
-      type: { id: 5, name: 'Oficina' },
-      thumbUrl: '/jericoacoara-hero.jpg',
-      shortDescription:
-        'Ciclo de oficinas formativas gratuitas de música regional, teatro popular e danças tradicionais nas comunidades de Jijoca de Jericoacoara.',
-      longDescription:
-        '<p>Oficinas práticas abertas a jovens e adultos da Sede, Vila de Jericoacoara, Lagoa do Paraíso e comunidades rurais.</p>',
-      registrationFrom: '2026-11-01',
-      registrationTo: '2026-12-15',
-      status: 1,
-      endereco: 'Sede - Jijoca de Jericoacoara/CE',
-      En_Municipio: 'Jijoca de Jericoacoara',
-      En_Estado: 'CE',
-      terms: { area: ['Música', 'Teatro', 'Dança'] },
-      seals: [{ id: 1, name: 'Formação Cultural Jijoca' }],
-      location: { lat: -2.8668, lng: -40.4738, city: 'Jijoca de Jericoacoara - CE' },
-    },
-  ],
-  space: [
-    {
-      id: 301,
-      '@entityType': 'space',
-      name: 'Centro Cultural e Biblioteca Pública Municipal de Jijoca de Jericoacoara',
-      type: { id: 30, name: 'Centro Cultural' },
-      shortDescription:
-        'Espaço público na sede de Jijoca equipado com auditório, biblioteca municipal, sala de oficinas de música e galeria de exposições.',
-      longDescription:
-        '<p>Principal equipamento cultural público da sede de Jijoca de Jericoacoara.</p>',
-      endereco: 'Sede - Jijoca de Jericoacoara/CE',
-      En_Municipio: 'Jijoca de Jericoacoara',
-      En_Estado: 'CE',
-      horario: 'Segunda a Sexta das 08h às 20h',
-      acessibilidade: 'Sim',
-      capacidade: 220,
-      terms: { area: ['Literatura', 'Teatro', 'Música', 'Artes Visuais'] },
-      seals: [{ id: 1, name: 'Equipamento Municipal de Jijoca' }],
-      location: { lat: -2.8668, lng: -40.4738, city: 'Jijoca de Jericoacoara - CE' },
-    },
-    {
-      id: 302,
-      '@entityType': 'space',
-      name: 'Polo Cultural e Casa do Artesão da Vila de Jericoacoara',
-      type: { id: 50, name: 'Ponto de Cultura' },
-      shortDescription:
-        'Espaço comunitário de exposição, oficinas e comercialização solidária do artesanato tradicional das crocheteiras e artistas da Vila de Jeri.',
-      longDescription: '<p>Localizado no coração da Vila de Jericoacoara.</p>',
-      endereco: 'Vila de Jericoacoara - Jijoca de Jericoacoara/CE',
-      En_Municipio: 'Jijoca de Jericoacoara',
-      En_Estado: 'CE',
-      horario: 'Todos os dias, das 09h às 21h',
-      acessibilidade: 'Sim',
-      capacidade: 100,
-      terms: { area: ['Artesanato', 'Cultura Tradicional', 'Artes Visuais'] },
-      seals: [{ id: 1, name: 'Ponto de Cultura de Jijoca' }],
-      location: { lat: -2.7958, lng: -40.5142, city: 'Vila de Jericoacoara - Jijoca/CE' },
-    },
-    {
-      id: 303,
-      '@entityType': 'space',
-      name: 'Espaço Cultural Comunitário Lagoa do Paraíso (Jijoca)',
-      type: { id: 20, name: 'Centro Comunitário' },
-      shortDescription:
-        'Espaço de convivência cultural, oficinas de percussão, dança regional e memória das famílias nativas do entorno da Lagoa de Jijoca.',
-      longDescription: '<p>Sedia encontros de mestres da cultura popular na Lagoa do Paraíso.</p>',
-      endereco: 'Lagoa do Paraíso - Jijoca de Jericoacoara/CE',
-      En_Municipio: 'Jijoca de Jericoacoara',
-      En_Estado: 'CE',
-      horario: 'Terça a Domingo, das 09h às 18h',
-      acessibilidade: 'Sim',
-      capacidade: 150,
-      terms: { area: ['Cultura Popular', 'Música', 'Dança'] },
-      seals: [{ id: 1, name: 'Espaço Verificado Jijoca' }],
-      location: { lat: -2.8515, lng: -40.4495, city: 'Lagoa do Paraíso - Jijoca/CE' },
-    },
-  ],
-  event: [
-    {
-      id: 201,
-      '@entityType': 'event',
-      name: 'Festival de Cultura, Artesanato e Música de Jijoca de Jericoacoara',
-      subTitle: 'Encontro das tradições da Sede, Lagoa do Paraíso e Vila de Jeri',
-      type: { id: 1, name: 'Presencial' },
-      classificacaoEtaria: 'Livre',
-      shortDescription:
-        'Programação gratuita na Praça Matriz de Jijoca com feira de artesanato local, apresentações de reisado, quadrilhas e shows de artistas jijoquenses.',
-      longDescription: '<p>Celebração anual da cultura de Jijoca de Jericoacoara.</p>',
-      endereco: 'Praça Matriz, Sede - Jijoca de Jericoacoara/CE',
-      En_Municipio: 'Jijoca de Jericoacoara',
-      En_Estado: 'CE',
-      acessibilidade: 'Sim',
-      occurrences: [
-        {
-          spaceName: 'Praça Matriz de Jijoca de Jericoacoara',
-          rule: 'Sexta a Domingo, às 18h00',
-          price: 'Gratuito',
-        },
-      ],
-      terms: { area: ['Cultura Popular', 'Música', 'Artesanato'] },
-      seals: [{ id: 1, name: 'Agenda Cultural de Jijoca' }],
-      location: { lat: -2.8662, lng: -40.4742, city: 'Jijoca de Jericoacoara - CE' },
-    },
-    {
-      id: 202,
-      '@entityType': 'event',
-      name: 'Mostra de Cinema ao Ar Livre e Roda de Capoeira na Vila de Jericoacoara',
-      subTitle: 'Exibição de curtas cearenses e roda cultural pôr do sol',
-      type: { id: 1, name: 'Presencial' },
-      classificacaoEtaria: 'Livre',
-      shortDescription:
-        'Sessão gratuita de cinema comunitário na Praça Principal da Vila de Jericoacoara antecedida pela tradicional roda de capoeira.',
-      longDescription: '<p>Mostra audiovisual comunitária de Jericoacoara.</p>',
-      endereco: 'Vila de Jericoacoara - Jijoca de Jericoacoara/CE',
-      En_Municipio: 'Jijoca de Jericoacoara',
-      En_Estado: 'CE',
-      acessibilidade: 'Sim',
-      occurrences: [
-        {
-          spaceName: 'Praça Principal da Vila de Jericoacoara',
-          rule: 'Sábados às 17h30',
-          price: 'Entrada Franca',
-        },
-      ],
-      terms: { area: ['Audiovisual', 'Cultura Popular'] },
-      seals: [{ id: 1, name: 'Circuito Cultural Jijoca' }],
-      location: { lat: -2.7952, lng: -40.5148, city: 'Vila de Jericoacoara - Jijoca/CE' },
-    },
-  ],
-  project: [
-    {
-      id: 401,
-      '@entityType': 'project',
-      name: 'Mapeamento e Inventário Participativo do Patrimônio Cultural de Jijoca de Jericoacoara',
-      type: { id: 3, name: 'Programa Cultural' },
-      shortDescription:
-        'Projeto permanente de identificação e registro dos agentes, espaços, festas tradicionais e mestres da cultura em todo o território de Jijoca.',
-      longDescription: '<p>Recorte municipal integrado ao Mapa Cultural do Ceará.</p>',
-      endereco: 'Sede - Jijoca de Jericoacoara/CE',
-      En_Municipio: 'Jijoca de Jericoacoara',
-      En_Estado: 'CE',
-      terms: { area: ['Patrimônio Cultural', 'Cultura Popular', 'Artesanato'] },
-      seals: [{ id: 1, name: 'Projeto Oficial Jijoca' }],
-      location: { lat: -2.8665, lng: -40.474, city: 'Jijoca de Jericoacoara - CE' },
-    },
-  ],
+  agent: [],
+  opportunity: [],
+  space: [],
+  event: [],
+  project: [],
 };
 
-const STORAGE_KEY = 'mapadacultura_jijoca_secultce_v3';
+const STORAGE_KEY = 'mapadacultura_jijoca_secultce_v6';
 
 function loadLocalStore() {
   try {
@@ -722,9 +558,9 @@ export async function createEntity(entityType, payload) {
       area: payload.area ? [payload.area] : ['Cultura Popular'],
       tag: payload.tags
         ? payload.tags
-            .split(',')
-            .map((s) => s.trim())
-            .filter(Boolean)
+          .split(',')
+          .map((s) => s.trim())
+          .filter(Boolean)
         : ['JijocaDeJericoacoara'],
     },
     seals: [{ id: 1, name: 'Cadastro Cultural Jijoca' }],
@@ -797,4 +633,116 @@ function normalizeEntity(entityType, raw) {
     terms: raw.terms || { area: [] },
     seals: raw.seals || [],
   };
+}
+
+
+/* =========================================================
+   AUTENTICAÇÃO LOCAL (Login / Cadastro para o Painel)
+   ========================================================= */
+const AUTH_STORAGE_KEY = 'mapadacultura_jijoca_auth_v1';
+const USERS_STORAGE_KEY = 'mapadacultura_jijoca_users_v1';
+
+export function getAuthUser() {
+  if (globalMapas?.user?.isLoggedIn) {
+    return globalMapas.user;
+  }
+  try {
+    const raw = localStorage.getItem(AUTH_STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed?.isLoggedIn) return parsed;
+    }
+  } catch (_) {
+    // ignore
+  }
+  return { id: null, isLoggedIn: false, profile: null };
+}
+
+function notifyAuthChange() {
+  if (typeof window !== 'undefined') {
+    window.dispatchEvent(new Event('mc-auth-change'));
+  }
+}
+
+export function loginUser({ email, password }) {
+  const cleanEmail = (email || '').trim().toLowerCase();
+  if (!cleanEmail || !password) {
+    throw new Error('Informe seu e-mail e senha.');
+  }
+
+  let users = [];
+  try {
+    users = JSON.parse(localStorage.getItem(USERS_STORAGE_KEY) || '[]');
+  } catch (_) {
+    users = [];
+  }
+
+  const found = users.find((u) => u.email === cleanEmail);
+  if (!found || found.password !== password) {
+    throw new Error('E-mail ou senha inválidos. Caso ainda não tenha conta, clique em "Criar Conta".');
+  }
+
+  const sessionUser = {
+    id: found.id,
+    isLoggedIn: true,
+    profile: {
+      id: found.id,
+      name: found.name,
+      email: found.email,
+      singleUrl: `/agente/${found.id}`,
+    },
+  };
+  localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(sessionUser));
+  notifyAuthChange();
+  return sessionUser;
+}
+
+export function registerUser({ name, email, password }) {
+  const cleanName = (name || '').trim();
+  const cleanEmail = (email || '').trim().toLowerCase();
+  if (!cleanName || !cleanEmail || !password) {
+    throw new Error('Preencha nome, e-mail e senha.');
+  }
+  if (password.length < 4) {
+    throw new Error('A senha deve ter pelo menos 4 caracteres.');
+  }
+
+  let users = [];
+  try {
+    users = JSON.parse(localStorage.getItem(USERS_STORAGE_KEY) || '[]');
+  } catch (_) {
+    users = [];
+  }
+
+  if (users.some((u) => u.email === cleanEmail)) {
+    throw new Error('Este e-mail já está cadastrado. Faça login na aba "Entrar".');
+  }
+
+  const newUser = {
+    id: Date.now(),
+    name: cleanName,
+    email: cleanEmail,
+    password,
+  };
+  users.push(newUser);
+  localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(users));
+
+  const sessionUser = {
+    id: newUser.id,
+    isLoggedIn: true,
+    profile: {
+      id: newUser.id,
+      name: newUser.name,
+      email: newUser.email,
+      singleUrl: `/agente/${newUser.id}`,
+    },
+  };
+  localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(sessionUser));
+  notifyAuthChange();
+  return sessionUser;
+}
+
+export function logoutUser() {
+  localStorage.removeItem(AUTH_STORAGE_KEY);
+  notifyAuthChange();
 }

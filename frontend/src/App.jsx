@@ -1,5 +1,5 @@
 import React from 'react';
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import MainHeader from './components/MainHeader';
 import MainFooter from './components/MainFooter';
 import HomePage from './pages/HomePage';
@@ -7,6 +7,17 @@ import SearchPage from './pages/SearchPage';
 import EntitySinglePage from './pages/EntitySinglePage';
 import PanelPage from './pages/PanelPage';
 import FaqPage from './pages/FaqPage';
+import LoginPage from './pages/LoginPage';
+import { getAuthUser } from './services/api';
+
+function RequireAuth({ children }) {
+  const location = useLocation();
+  const user = getAuthUser();
+  if (!user?.isLoggedIn) {
+    return <Navigate to="/login" state={{ from: location }} replace />;
+  }
+  return children;
+}
 
 export default function App() {
   return (
@@ -49,14 +60,17 @@ export default function App() {
           <Route path="/projeto/:id" element={<EntitySinglePage entityType="project" />} />
           <Route path="/project/single/:id" element={<EntitySinglePage entityType="project" />} />
 
-          {/* Painel de Controle */}
-          <Route path="/painel" element={<PanelPage section="index" />} />
-          <Route path="/panel" element={<PanelPage section="index" />} />
-          <Route path="/painel/oportunidades" element={<PanelPage section="oportunidades" />} />
-          <Route path="/painel/agentes" element={<PanelPage section="agentes" />} />
-          <Route path="/painel/espacos" element={<PanelPage section="espacos" />} />
-          <Route path="/painel/eventos" element={<PanelPage section="eventos" />} />
-          <Route path="/painel/projetos" element={<PanelPage section="projetos" />} />
+          {/* Login */}
+          <Route path="/login" element={<LoginPage />} />
+
+          {/* Painel de Controle (protegido por login) */}
+          <Route path="/painel" element={<RequireAuth><PanelPage section="index" /></RequireAuth>} />
+          <Route path="/panel" element={<RequireAuth><PanelPage section="index" /></RequireAuth>} />
+          <Route path="/painel/oportunidades" element={<RequireAuth><PanelPage section="oportunidades" /></RequireAuth>} />
+          <Route path="/painel/agentes" element={<RequireAuth><PanelPage section="agentes" /></RequireAuth>} />
+          <Route path="/painel/espacos" element={<RequireAuth><PanelPage section="espacos" /></RequireAuth>} />
+          <Route path="/painel/eventos" element={<RequireAuth><PanelPage section="eventos" /></RequireAuth>} />
+          <Route path="/painel/projetos" element={<RequireAuth><PanelPage section="projetos" /></RequireAuth>} />
 
           {/* FAQ */}
           <Route path="/duvidas-frequentes" element={<FaqPage />} />

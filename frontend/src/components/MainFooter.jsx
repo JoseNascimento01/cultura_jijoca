@@ -8,7 +8,16 @@ export default function MainFooter() {
   const { enabledEntities } = INITIAL_CONFIG;
   const location = useLocation();
   const isOpportunitiesPage =
-    location.pathname === '/oportunidades' || location.pathname === '/search/opportunities';
+    location.pathname === '/oportunidades' ||
+    location.pathname === '/search/opportunities' ||
+    location.pathname === '/agentes' ||
+    location.pathname === '/search/agents' ||
+    location.pathname === '/eventos' ||
+    location.pathname === '/search/events' ||
+    location.pathname === '/espacos' ||
+    location.pathname === '/search/spaces' ||
+    location.pathname === '/projetos' ||
+    location.pathname === '/search/projects';
 
   return (
     <footer className={`main-footer ${isOpportunitiesPage ? 'main-footer--compact' : ''}`}>

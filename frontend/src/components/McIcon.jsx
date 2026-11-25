@@ -85,6 +85,12 @@ const ICONS = {
   sliders: (
     <path d="M3 17v2h6v-2H3zM3 5v2h10V5H3zm10 16v-2h8v-2h-8v-2h-2v6h2zM7 9v2H3v2h4v2h2V9H7zm14 4v-2H11v2h10zm-6-4h2V7h4V5h-4V3h-2v6z" />
   ),
+  eye: (
+    <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z" />
+  ),
+  'chart-bars': (
+    <path d="M4 10h3v9H4v-9zm6.5-5h3v14h-3V5zM17 13h3v6h-3v-6zM5.5 6a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm13 3a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z" />
+  ),
 };
 
 export default function McIcon({ name = 'home', entity, size = 20, className = '' }) {

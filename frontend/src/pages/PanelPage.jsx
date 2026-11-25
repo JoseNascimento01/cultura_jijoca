@@ -1,17 +1,19 @@
 import React, { useEffect, useState } from 'react';
-import { Link, NavLink } from 'react-router-dom';
+import { Link, NavLink, useNavigate } from 'react-router-dom';
 import McIcon from '../components/McIcon';
 import EntityCard from '../components/EntityCard';
 import CreateEntityModal from '../components/CreateEntityModal';
 import {
   ENTITY_META,
-  INITIAL_CONFIG,
   findEntities,
+  getAuthUser,
   getCountsSummary,
+  logoutUser,
 } from '../services/api';
 
 export default function PanelPage({ section = 'index' }) {
-  const { user } = INITIAL_CONFIG;
+  const navigate = useNavigate();
+  const user = getAuthUser();
   const [counts, setCounts] = useState({
     opportunity: 0,
     event: 0,
