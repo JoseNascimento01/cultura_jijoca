@@ -6,6 +6,7 @@ import {
   findOneEntity,
   updateEntity,
   deleteEntity,
+  submitRegistration,
 } from '../services/api';
 
 export default function EntitySinglePage({ entityType = 'agent' }) {
@@ -284,7 +285,10 @@ export default function EntitySinglePage({ entityType = 'agent' }) {
                 <button
                   type="button"
                   className="button opportunity__background"
-                  onClick={() => setSubscribed(true)}
+                  onClick={() => {
+                    submitRegistration(entity);
+                    setSubscribed(true);
+                  }}
                 >
                   Fazer Inscrição neste Edital
                 </button>

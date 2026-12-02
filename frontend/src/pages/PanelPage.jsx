@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from 'react';
-import { Link, NavLink, useNavigate } from 'react-router-dom';
+import React, { useEffect, useRef, useState } from 'react';
+import { Link, NavLink, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import McIcon from '../components/McIcon';
 import EntityCard from '../components/EntityCard';
 import CreateEntityModal from '../components/CreateEntityModal';
@@ -7,22 +7,83 @@ import {
   ENTITY_META,
   findEntities,
   getAuthUser,
-  getCountsSummary,
+  getOwnedEntities,
+  getPanelCounts,
+  getUserRegistrations,
   logoutUser,
+  updateAuthProfile,
 } from '../services/api';
 
-export default function PanelPage({ section = 'index' }) {
-  const navigate = useNavigate();
-  const user = getAuthUser();
-  const [counts, setCounts] = useState({
-    opportunity: 0,
-    event: 0,
-    agent: 0,
-    space: 0,
-    project: 0,
+const DEFAULT_COVER = '/jericoacoara-hero.jpg';
+
+const SUMMARY_CARDS = [
+  { type: 'event', label: 'Eventos', route: '/painel/eventos', icon: 'event' },
+  { type: 'agent', label: 'Agentes', route: '/painel/agentes', icon: 'agent-1' },
+  { type: 'space', label: 'Espaços', route: '/painel/espacos', icon: 'space' },
+  { type: 'project', label: 'Projetos', route: '/painel/projetos', icon: 'document' },
+  { type: 'opportunity', label: 'Oportunidades', route: '/painel/oportunidades', icon: 'lightbulb' },
+];
+
+const SIDEBAR_ITEMS = [
+  { to: '/painel', label: 'Painel', icon: 'dashboard', end: true, accent: 'panel' },
+  { to: '/painel/meu-perfil', label: 'Meu Perfil', icon: 'agent-1', accent: 'profile' },
+  { to: '/painel/agentes', label: 'Meus Agentes', icon: 'agent-2' },
+  { to: '/painel/eventos', label: 'Meus Eventos', icon: 'event' },
+  { to: '/painel/espacos', label: 'Meus Espaços', icon: 'space' },
+  { to: '/painel/projetos', label: 'Meus Projetos', icon: 'project' },
+  { to: '/painel/oportunidades', label: 'Minhas Oportunidades', icon: 'pin' },
+  { to: '/painel/inscricoes', label: 'Minhas inscrições', icon: 'edit' },
+  { to: '/painel/recursos', label: 'Meus Recursos', icon: 'document' },
+  { to: '/painel/contrarrazoes', label: 'Minhas Contrarrazões', icon: 'agent-2' },
+  { to: '/painel/prestacoes', label: 'Prestações de Contas', icon: 'coin' },
+];
+
+function resizeImageFile(file, maxW, maxH) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = reject;
+    reader.onload = () => {
+      const img = new Image();
+      img.onerror = reject;
+      img.onload = () => {
+        const ratio = Math.min(maxW / img.width, maxH / img.height, 1);
+        const w = Math.max(1, Math.round(img.width * ratio));
+        const h = Math.max(1, Math.round(img.height * ratio));
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, w, h);
+        resolve(canvas.toDataURL('image/jpeg', 0.84));
+      };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
   });
+}
+
+export default function PanelPage({ section: propSection }) {
+  const params = useParams();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const navigate = useNavigate();
+  const activeSection = params.section || propSection || 'index';
+
+  const [user, setUser] = useState(() => getAuthUser());
+  const [panelCounts, setPanelCounts] = useState(() => getPanelCounts(getAuthUser()?.id));
+  const [registrations, setRegistrations] = useState(() => getUserRegistrations(getAuthUser()));
   const [items, setItems] = useState([]);
+  const [ownedItems, setOwnedItems] = useState([]);
   const [modalType, setModalType] = useState(null);
+  const [profileSaved, setProfileSaved] = useState(false);
+
+  const [profileForm, setProfileForm] = useState({
+    name: user?.profile?.name || '',
+    email: user?.profile?.email || '',
+    bio: user?.profile?.bio || 'Agente cultural atuante em Jijoca de Jericoacoara - CE.',
+  });
+
+  const avatarInputRef = useRef(null);
+  const coverInputRef = useRef(null);
 
   const sectionEntityType = {
     oportunidades: 'opportunity',
@@ -30,226 +91,495 @@ export default function PanelPage({ section = 'index' }) {
     agentes: 'agent',
     espacos: 'space',
     projetos: 'project',
-  }[section];
+  }[activeSection];
+
+  useEffect(() => {
+    const syncAuth = () => {
+      const current = getAuthUser();
+      setUser(current);
+      setProfileForm({
+        name: current?.profile?.name || '',
+        email: current?.profile?.email || '',
+        bio: current?.profile?.bio || 'Agente cultural atuante em Jijoca de Jericoacoara - CE.',
+      });
+    };
+    window.addEventListener('mc-auth-change', syncAuth);
+    return () => window.removeEventListener('mc-auth-change', syncAuth);
+  }, []);
+
+  useEffect(() => {
+    const quickCreate = searchParams.get('create');
+    if (quickCreate && ENTITY_META[quickCreate]) {
+      setModalType(quickCreate);
+      const next = new URLSearchParams(searchParams);
+      next.delete('create');
+      setSearchParams(next, { replace: true });
+    }
+  }, [searchParams, setSearchParams]);
 
   const loadPanel = async () => {
-    const summary = await getCountsSummary();
-    setCounts(summary);
+    const current = getAuthUser();
+    setPanelCounts(getPanelCounts(current?.id));
+    setRegistrations(getUserRegistrations(current));
 
     if (sectionEntityType) {
+      setOwnedItems(getOwnedEntities(sectionEntityType, current?.id));
       const list = await findEntities(sectionEntityType);
-      setItems(list);
-    } else {
-      const opps = await findEntities('opportunity');
-      const ags = await findEntities('agent');
-      setItems([...opps.slice(0, 2), ...ags.slice(0, 2)]);
+      setItems(list.slice(0, 12));
     }
   };
 
   useEffect(() => {
     loadPanel();
-  }, [section]);
+  }, [activeSection]);
+
+  const handleAvatarUpload = async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      const dataUrl = await resizeImageFile(file, 260, 260);
+      const updated = updateAuthProfile({ avatarUrl: dataUrl });
+      setUser(updated);
+    } catch (_) {
+      // ignore invalid image
+    }
+    e.target.value = '';
+  };
+
+  const handleCoverUpload = async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      const dataUrl = await resizeImageFile(file, 1400, 420);
+      const updated = updateAuthProfile({ coverUrl: dataUrl });
+      setUser(updated);
+    } catch (_) {
+      // ignore invalid image
+    }
+    e.target.value = '';
+  };
+
+  const handleResetCover = () => {
+    const updated = updateAuthProfile({ coverUrl: '' });
+    setUser(updated);
+  };
+
+  const handleSaveProfile = (e) => {
+    e.preventDefault();
+    const updated = updateAuthProfile({
+      name: profileForm.name.trim() || user?.profile?.name,
+      email: profileForm.email.trim() || user?.profile?.email,
+      bio: profileForm.bio,
+    });
+    setUser(updated);
+    setRegistrations(getUserRegistrations(updated));
+    setProfileSaved(true);
+    setTimeout(() => setProfileSaved(false), 3000);
+  };
+
+  const userName = user?.profile?.name || 'Agente Cultural';
+  const coverUrl = user?.profile?.coverUrl || DEFAULT_COVER;
+  const avatarUrl = user?.profile?.avatarUrl || '';
+  const initials = userName
+    .split(' ')
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((n) => n[0].toUpperCase())
+    .join('');
+
+  const renderRegistrationsList = () => (
+    <section className="agent-panel__registrations" aria-label="Inscrições enviadas">
+      <div className="agent-panel__section-head">
+        <h2 className="agent-panel__section-title">Inscrições enviadas</h2>
+        <Link to="/oportunidades" className="agent-panel__subtle-link">
+          Ver editais abertos →
+        </Link>
+      </div>
+
+      <div className="agent-panel__reg-list">
+        {registrations.map((reg) => (
+          <article key={reg.id} className="agent-reg-card">
+            <div className="agent-reg-card__thumb">
+              <img src={reg.thumbUrl || '/quadrilha_azul.svg'} alt="" />
+            </div>
+            <h3 className="agent-reg-card__title">
+              <Link to={`/oportunidade/${reg.opportunityId || 101}`}>
+                {reg.code} - {reg.title}
+              </Link>
+            </h3>
+            <dl className="agent-reg-card__meta">
+              <div>
+                <dt>RESPONSÁVEL:</dt>
+                <dd>{reg.responsible || userName}</dd>
+              </div>
+              <div>
+                <dt>INSTITUIÇÃO RESPONSÁVEL:</dt>
+                <dd>{reg.institution}</dd>
+              </div>
+              <div>
+                <dt>CATEGORIA:</dt>
+                <dd>{reg.category}</dd>
+              </div>
+            </dl>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+
+  const renderMainContent = () => {
+    if (activeSection === 'index') {
+      return (
+        <>
+          <section className="agent-panel__counts" aria-label="Resumo das entidades">
+            {SUMMARY_CARDS.map((card) => {
+              const stat = panelCounts[card.type] || { published: 0, draft: 0 };
+              return (
+                <div key={card.type} className="agent-count-card">
+                  <div className="agent-count-card__top">
+                    <Link to={card.route} className="agent-count-card__label">
+                      {card.label}
+                    </Link>
+                    <span className="agent-count-card__icon" aria-hidden="true">
+                      <McIcon name={card.icon} size={20} />
+                    </span>
+                  </div>
+                  <div className="agent-count-card__bottom">
+                    <Link
+                      to={card.route}
+                      className="agent-count-card__numbers"
+                      title={`${stat.published} publicado(s) e ${stat.draft} em rascunho`}
+                    >
+                      <span>{stat.published}</span>
+                      <span className="agent-count-card__sep">|</span>
+                      <span>{stat.draft}</span>
+                    </Link>
+                    <button
+                      type="button"
+                      className="agent-count-card__add"
+                      title={`Criar ${ENTITY_META[card.type].label}`}
+                      aria-label={`Criar ${ENTITY_META[card.type].label}`}
+                      onClick={() => setModalType(card.type)}
+                    >
+                      <McIcon name="add" size={16} />
+                    </button>
+                  </div>
+                </div>
+              );
+            })}
+          </section>
+
+          {renderRegistrationsList()}
+        </>
+      );
+    }
+
+    if (sectionEntityType) {
+      const meta = ENTITY_META[sectionEntityType];
+      const stat = panelCounts[sectionEntityType] || { published: 0, draft: 0 };
+      return (
+        <section className="agent-panel__subview">
+          <div className="agent-panel__subview-head">
+            <div>
+              <h2 className="agent-panel__section-title">Meus {meta.pluralLabel}</h2>
+              <p className="agent-panel__muted">
+                {stat.published} publicado(s) • {stat.draft} em rascunho
+              </p>
+            </div>
+            <button
+              type="button"
+              className="agent-panel__primary-btn"
+              onClick={() => setModalType(sectionEntityType)}
+            >
+              <McIcon name="add" size={17} /> Criar {meta.label}
+            </button>
+          </div>
+
+          {ownedItems.length > 0 && (
+            <div style={{ marginBottom: '2rem' }}>
+              <h3 className="agent-panel__subheading">Cadastrados por você</h3>
+              <div className="cards-grid">
+                {ownedItems.map((entity) => (
+                  <EntityCard
+                    key={`owned-${entity['@entityType']}-${entity.id}`}
+                    entity={entity}
+                  />
+                ))}
+              </div>
+            </div>
+          )}
+
+          <h3 className="agent-panel__subheading">
+            Registros em Jijoca de Jericoacoara ({meta.pluralLabel})
+          </h3>
+          <div className="cards-grid">
+            {items.map((entity) => (
+              <EntityCard key={`${entity['@entityType']}-${entity.id}`} entity={entity} />
+            ))}
+          </div>
+        </section>
+      );
+    }
+
+    if (activeSection === 'meu-perfil') {
+      return (
+        <section className="agent-panel__subview">
+          <div className="agent-panel__subview-head">
+            <h2 className="agent-panel__section-title">Meu Perfil de Agente</h2>
+            <Link to="/agentes" className="agent-panel__subtle-link">
+              Ver mapa de agentes →
+            </Link>
+          </div>
+
+          <form className="agent-panel__card-box" onSubmit={handleSaveProfile}>
+            <div className="agent-panel__form-grid">
+              <div className="agent-panel__field">
+                <label htmlFor="prof-name">Nome Artístico / Completo</label>
+                <input
+                  id="prof-name"
+                  type="text"
+                  required
+                  value={profileForm.name}
+                  onChange={(e) => setProfileForm({ ...profileForm, name: e.target.value })}
+                />
+              </div>
+              <div className="agent-panel__field">
+                <label htmlFor="prof-email">E-mail de Contato</label>
+                <input
+                  id="prof-email"
+                  type="email"
+                  required
+                  value={profileForm.email}
+                  onChange={(e) => setProfileForm({ ...profileForm, email: e.target.value })}
+                />
+              </div>
+              <div className="agent-panel__field agent-panel__field--full">
+                <label htmlFor="prof-bio">Apresentação / Atuação Cultural</label>
+                <textarea
+                  id="prof-bio"
+                  rows={3}
+                  value={profileForm.bio}
+                  onChange={(e) => setProfileForm({ ...profileForm, bio: e.target.value })}
+                />
+              </div>
+            </div>
+
+            <div className="agent-panel__photo-actions">
+              <button
+                type="button"
+                className="agent-panel__secondary-btn"
+                onClick={() => avatarInputRef.current?.click()}
+              >
+                <McIcon name="camera" size={16} /> Alterar foto de perfil
+              </button>
+              <button
+                type="button"
+                className="agent-panel__secondary-btn"
+                onClick={() => coverInputRef.current?.click()}
+              >
+                <McIcon name="camera" size={16} /> Alterar banner de capa
+              </button>
+              <button type="submit" className="agent-panel__primary-btn">
+                Salvar Perfil
+              </button>
+            </div>
+            {profileSaved && (
+              <p className="agent-panel__saved-msg">✔ Dados do perfil atualizados com sucesso!</p>
+            )}
+          </form>
+        </section>
+      );
+    }
+
+    if (activeSection === 'inscricoes') {
+      return renderRegistrationsList();
+    }
+
+    if (activeSection === 'minha-conta') {
+      return (
+        <section className="agent-panel__subview">
+          <h2 className="agent-panel__section-title">Minha Conta</h2>
+          <div className="agent-panel__card-box" style={{ marginTop: '1rem' }}>
+            <p className="agent-panel__muted" style={{ marginBottom: '0.75rem' }}>
+              <strong>Agente conectado:</strong> {userName} ({user?.profile?.email || 'sem e-mail'})
+            </p>
+            <p className="agent-panel__muted" style={{ marginBottom: '1.25rem' }}>
+              <strong>Município vinculado:</strong> Jijoca de Jericoacoara - CE (IBGE 2307254)
+            </p>
+            <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
+              <Link to="/painel/termos" className="agent-panel__secondary-btn">
+                Visualizar termos de uso
+              </Link>
+              <button
+                type="button"
+                className="agent-panel__danger-btn"
+                onClick={() => {
+                  logoutUser();
+                  navigate('/login');
+                }}
+              >
+                <McIcon name="logout" size={16} /> Sair da conta
+              </button>
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    if (activeSection === 'termos') {
+      return (
+        <section className="agent-panel__subview">
+          <h2 className="agent-panel__section-title">Termos de Uso e Privacidade (LGPD)</h2>
+          <div className="agent-panel__card-box" style={{ marginTop: '1rem' }}>
+            <p className="agent-panel__muted" style={{ lineHeight: 1.7 }}>
+              Ao utilizar o Painel Cultural do Mapa da Cultura de Jijoca de Jericoacoara - CE, seus
+              dados públicos de agente, espaços, eventos, projetos e inscrições em editais seguem as
+              diretrizes da Lei Geral de Proteção de Dados (Lei nº 13.709/2018) e do Sistema
+              Nacional de Informações e Indicadores Culturais.
+            </p>
+          </div>
+        </section>
+      );
+    }
+
+    const sectionTitles = {
+      recursos: 'Meus Recursos',
+      contrarrazoes: 'Minhas Contrarrazões',
+      prestacoes: 'Prestações de Contas',
+    };
+
+    return (
+      <section className="agent-panel__subview">
+        <div className="agent-panel__subview-head">
+          <h2 className="agent-panel__section-title">
+            {sectionTitles[activeSection] || 'Painel de Controle'}
+          </h2>
+          <Link to="/painel/inscricoes" className="agent-panel__subtle-link">
+            Ver minhas inscrições →
+          </Link>
+        </div>
+        <div className="agent-panel__card-box">
+          <p className="agent-panel__muted">
+            Nenhum registro pendente em <strong>{sectionTitles[activeSection] || activeSection}</strong>{' '}
+            para as inscrições enviadas até o momento.
+          </p>
+        </div>
+      </section>
+    );
+  };
 
   return (
-    <article className="panel">
-      {/* aside.panel__sidebar (substitui layouts/panel.php e panel--nav) */}
-      <aside className="panel__sidebar">
-        <nav className="panel-sidebar" aria-label="Menu do Painel de Controle">
-          <div className="panel-sidebar__group">
-            <div className="panel-sidebar__title">Painel de Controle</div>
-            <NavLink
-              to="/painel"
-              end
-              className={({ isActive }) =>
-                `panel-sidebar__link ${isActive ? 'active' : ''}`
-              }
-            >
-              <McIcon name="dashboard" size={18} /> Principal
-            </NavLink>
-          </div>
+    <div className="agent-panel">
+      {/* Inputs ocultos para personalização de foto de perfil e capa */}
+      <input
+        ref={avatarInputRef}
+        type="file"
+        accept="image/*"
+        hidden
+        onChange={handleAvatarUpload}
+      />
+      <input
+        ref={coverInputRef}
+        type="file"
+        accept="image/*"
+        hidden
+        onChange={handleCoverUpload}
+      />
 
-          <div className="panel-sidebar__group">
-            <div className="panel-sidebar__title">Editais e Oportunidades</div>
-            <NavLink
-              to="/painel/oportunidades"
-              className={({ isActive }) =>
-                `panel-sidebar__link ${isActive ? 'active' : ''}`
-              }
-            >
-              <McIcon name="opportunity" size={18} /> Minhas Oportunidades
-            </NavLink>
-          </div>
+      {/* Sidebar completa à esquerda */}
+      <aside className="agent-panel__sidebar">
+        <nav className="agent-sidebar" aria-label="Menu do Painel do Agente">
+          <ul className="agent-sidebar__list">
+            {SIDEBAR_ITEMS.map((item) => (
+              <li key={item.to}>
+                <NavLink
+                  to={item.to}
+                  end={item.end}
+                  className={({ isActive }) =>
+                    `agent-sidebar__link ${item.accent ? `agent-sidebar__link--${item.accent}` : ''} ${isActive ? 'is-active' : ''}`
+                  }
+                >
+                  <McIcon name={item.icon} size={18} />
+                  <span>{item.label}</span>
+                </NavLink>
+              </li>
+            ))}
+          </ul>
 
-          <div className="panel-sidebar__group">
-            <div className="panel-sidebar__title">Entidades Culturais</div>
+          <div className="agent-sidebar__footer">
             <NavLink
-              to="/painel/agentes"
+              to="/painel/minha-conta"
               className={({ isActive }) =>
-                `panel-sidebar__link ${isActive ? 'active' : ''}`
+                `agent-sidebar__link agent-sidebar__link--account ${isActive ? 'is-active' : ''}`
               }
             >
-              <McIcon name="agent-2" size={18} /> Meus Agentes
-            </NavLink>
-            <NavLink
-              to="/painel/espacos"
-              className={({ isActive }) =>
-                `panel-sidebar__link ${isActive ? 'active' : ''}`
-              }
-            >
-              <McIcon name="space" size={18} /> Meus Espaços
-            </NavLink>
-            <NavLink
-              to="/painel/eventos"
-              className={({ isActive }) =>
-                `panel-sidebar__link ${isActive ? 'active' : ''}`
-              }
-            >
-              <McIcon name="event" size={18} /> Meus Eventos
-            </NavLink>
-            <NavLink
-              to="/painel/projetos"
-              className={({ isActive }) =>
-                `panel-sidebar__link ${isActive ? 'active' : ''}`
-              }
-            >
-              <McIcon name="project" size={18} /> Meus Projetos
+              <span>Minha conta</span>
             </NavLink>
           </div>
         </nav>
       </aside>
 
-      {/* main.panel__main */}
-      <main className="panel__main">
-        <div className="panel-home">
-          <header className="panel-home__header">
-            <div className="panel-home__header--title">
-              <h1 className="title">
-                {sectionEntityType
-                  ? `Gerenciar ${ENTITY_META[sectionEntityType].pluralLabel}`
-                  : 'Painel de Controle'}
-              </h1>
-            </div>
-
-            <div className="panel-home__header--user">
-              <div className="panel-home__header--user-profile">
-                <span className="user-pill__avatar">
-                  {user?.profile?.name ? user.profile.name.charAt(0) : 'A'}
-                </span>
-                <span className="name">Olá, {user?.profile?.name || 'Agente Cultural'}</span>
-              </div>
-              <div className="panel-home__header--user-button">
-                <Link
-                  to="/agente/101"
-                  className="button button--primary button--sm"
+      {/* Área principal do Painel */}
+      <main className="agent-panel__main">
+        {/* Cabeçalho com banner de capa personalizável + foto de perfil sobreposta */}
+        <header className="agent-hero">
+          <div
+            className="agent-hero__cover"
+            style={{ backgroundImage: `url("${coverUrl}")` }}
+          >
+            <div className="agent-hero__cover-actions">
+              <button
+                type="button"
+                className="agent-hero__cover-btn"
+                onClick={() => coverInputRef.current?.click()}
+                title="Personalizar imagem de capa"
+              >
+                <McIcon name="camera" size={14} />
+                <span>Alterar capa</span>
+              </button>
+              {user?.profile?.coverUrl && (
+                <button
+                  type="button"
+                  className="agent-hero__cover-btn agent-hero__cover-btn--ghost"
+                  onClick={handleResetCover}
+                  title="Voltar para a capa padrão"
                 >
-                  <McIcon name="agent-1" size={16} /> Acessar meu perfil
-                </Link>
-              </div>
+                  Padrão
+                </button>
+              )}
             </div>
-          </header>
+          </div>
 
-          {/* Resumo de Entidades (panel--entities-summary) */}
-          <section className="panel-summary-grid" aria-label="Resumo das entidades">
-            <div
-              className="panel-summary-card"
-              style={{ borderLeftColor: 'var(--mc-opportunities-500)' }}
+          <div className="agent-hero__bar-wrap">
+            <button
+              type="button"
+              className="agent-hero__avatar"
+              onClick={() => avatarInputRef.current?.click()}
+              title="Clique para alterar sua foto de perfil"
+              aria-label="Alterar foto de perfil"
             >
-              <span className="panel-summary-card__count opportunity__color">
-                {counts.opportunity}
+              <span className="agent-hero__avatar-inner">
+                {avatarUrl ? (
+                  <img src={avatarUrl} alt={userName} />
+                ) : (
+                  <span className="agent-hero__avatar-placeholder">{initials}</span>
+                )}
+                <span className="agent-hero__avatar-edit" aria-hidden="true">
+                  <McIcon name="camera" size={14} />
+                </span>
               </span>
-              <span className="panel-summary-card__label">Oportunidades</span>
-              <button
-                type="button"
-                className="button button--sm opportunity__background"
-                style={{ marginTop: '0.5rem' }}
-                onClick={() => setModalType('opportunity')}
-              >
-                <McIcon name="add" size={15} /> Criar
-              </button>
-            </div>
+            </button>
 
-            <div
-              className="panel-summary-card"
-              style={{ borderLeftColor: 'var(--mc-agents-500)' }}
-            >
-              <span className="panel-summary-card__count agent__color">{counts.agent}</span>
-              <span className="panel-summary-card__label">Agentes</span>
-              <button
-                type="button"
-                className="button button--sm agent__background"
-                style={{ marginTop: '0.5rem' }}
-                onClick={() => setModalType('agent')}
-              >
-                <McIcon name="add" size={15} /> Criar
-              </button>
+            <div className="agent-hero__welcome">
+              <p>
+                Olá, <strong>{userName}</strong>, bem-vindo ao painel do Mapa da Cultura de Jijoca de
+                Jericoacoara!
+              </p>
             </div>
+          </div>
+        </header>
 
-            <div
-              className="panel-summary-card"
-              style={{ borderLeftColor: 'var(--mc-spaces-500)' }}
-            >
-              <span className="panel-summary-card__count space__color">{counts.space}</span>
-              <span className="panel-summary-card__label">Espaços</span>
-              <button
-                type="button"
-                className="button button--sm space__background"
-                style={{ marginTop: '0.5rem' }}
-                onClick={() => setModalType('space')}
-              >
-                <McIcon name="add" size={15} /> Criar
-              </button>
-            </div>
-
-            <div
-              className="panel-summary-card"
-              style={{ borderLeftColor: 'var(--mc-events-500)' }}
-            >
-              <span className="panel-summary-card__count event__color">{counts.event}</span>
-              <span className="panel-summary-card__label">Eventos</span>
-              <button
-                type="button"
-                className="button button--sm event__background"
-                style={{ marginTop: '0.5rem' }}
-                onClick={() => setModalType('event')}
-              >
-                <McIcon name="add" size={15} /> Criar
-              </button>
-            </div>
-
-            <div
-              className="panel-summary-card"
-              style={{ borderLeftColor: 'var(--mc-projects-500)' }}
-            >
-              <span className="panel-summary-card__count project__color">{counts.project}</span>
-              <span className="panel-summary-card__label">Projetos</span>
-              <button
-                type="button"
-                className="button button--sm project__background"
-                style={{ marginTop: '0.5rem' }}
-                onClick={() => setModalType('project')}
-              >
-                <McIcon name="add" size={15} /> Criar
-              </button>
-            </div>
-          </section>
-
-          {/* Listagem Recente ou da Seção Selecionada */}
-          <section className="entity-section-card">
-            <h3>
-              {sectionEntityType
-                ? `Todos os registros de ${ENTITY_META[sectionEntityType].pluralLabel}`
-                : 'Últimas Oportunidades e Cadastros Editados'}
-            </h3>
-            <div className="cards-grid">
-              {items.map((entity) => (
-                <EntityCard
-                  key={`${entity['@entityType']}-${entity.id}`}
-                  entity={entity}
-                />
-              ))}
-            </div>
-          </section>
-        </div>
+        <div className="agent-panel__body">{renderMainContent()}</div>
       </main>
 
       <CreateEntityModal
@@ -258,7 +588,6 @@ export default function PanelPage({ section = 'index' }) {
         onClose={() => setModalType(null)}
         onCreated={() => loadPanel()}
       />
-    </article>
+    </div>
   );
 }
-

@@ -66,11 +66,8 @@ export default function App() {
           {/* Painel de Controle (protegido por login) */}
           <Route path="/painel" element={<RequireAuth><PanelPage section="index" /></RequireAuth>} />
           <Route path="/panel" element={<RequireAuth><PanelPage section="index" /></RequireAuth>} />
-          <Route path="/painel/oportunidades" element={<RequireAuth><PanelPage section="oportunidades" /></RequireAuth>} />
-          <Route path="/painel/agentes" element={<RequireAuth><PanelPage section="agentes" /></RequireAuth>} />
-          <Route path="/painel/espacos" element={<RequireAuth><PanelPage section="espacos" /></RequireAuth>} />
-          <Route path="/painel/eventos" element={<RequireAuth><PanelPage section="eventos" /></RequireAuth>} />
-          <Route path="/painel/projetos" element={<RequireAuth><PanelPage section="projetos" /></RequireAuth>} />
+          <Route path="/painel/:section" element={<RequireAuth><PanelPage /></RequireAuth>} />
+          <Route path="/panel/:section" element={<RequireAuth><PanelPage /></RequireAuth>} />
 
           {/* FAQ */}
           <Route path="/duvidas-frequentes" element={<FaqPage />} />

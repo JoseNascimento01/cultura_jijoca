@@ -15,8 +15,8 @@ export default function CreateEntityModal({ entityType = 'agent', isOpen, onClos
 
   if (!isOpen) return null;
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
+  const handleSubmit = async (e, status = 1) => {
+    if (e) e.preventDefault();
     if (!name.trim()) return;
     setSaving(true);
     try {
@@ -27,6 +27,7 @@ export default function CreateEntityModal({ entityType = 'agent', isOpen, onClos
         shortDescription: shortDescription.trim(),
         endereco: endereco.trim(),
         tags,
+        status,
       });
       setName('');
       setShortDescription('');
@@ -137,6 +138,14 @@ export default function CreateEntityModal({ entityType = 'agent', isOpen, onClos
           <footer className="mc-modal__footer">
             <button type="button" className="button" onClick={onClose}>
               Cancelar
+            </button>
+            <button
+              type="button"
+              disabled={saving || !name.trim()}
+              className="button button--primary-outline"
+              onClick={() => handleSubmit(null, 0)}
+            >
+              Salvar Rascunho
             </button>
             <button
               type="submit"

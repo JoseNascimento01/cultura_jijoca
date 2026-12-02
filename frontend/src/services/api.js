@@ -533,6 +533,7 @@ export async function createEntity(entityType, payload) {
   const meta = ENTITY_META[entityType] || ENTITY_META.agent;
   const typeObj =
     meta.types.find((t) => String(t.id) === String(payload.type)) || meta.types[0];
+  const currentUser = getAuthUser();
 
   const nextId =
     Math.max(0, ...(memoryStore[entityType] || []).map((e) => Number(e.id) || 0)) + 1;
@@ -540,6 +541,7 @@ export async function createEntity(entityType, payload) {
   const newEntity = {
     id: nextId,
     '@entityType': entityType,
+    ownerUserId: currentUser?.id || 'local',
     name: payload.name,
     type: typeObj,
     shortDescription: payload.shortDescription || '',
@@ -553,7 +555,7 @@ export async function createEntity(entityType, payload) {
     emailPublico: payload.emailPublico || '',
     registrationFrom: payload.registrationFrom || '2026-11-09',
     registrationTo: payload.registrationTo || '2027-01-30',
-    status: 1,
+    status: payload.status !== undefined ? Number(payload.status) : 1,
     terms: {
       area: payload.area ? [payload.area] : ['Cultura Popular'],
       tag: payload.tags
@@ -689,6 +691,9 @@ export function loginUser({ email, password }) {
       id: found.id,
       name: found.name,
       email: found.email,
+      avatarUrl: found.avatarUrl || '',
+      coverUrl: found.coverUrl || '',
+      bio: found.bio || '',
       singleUrl: `/agente/${found.id}`,
     },
   };
@@ -734,12 +739,131 @@ export function registerUser({ name, email, password }) {
       id: newUser.id,
       name: newUser.name,
       email: newUser.email,
+      avatarUrl: '',
+      coverUrl: '',
+      bio: '',
       singleUrl: `/agente/${newUser.id}`,
     },
   };
   localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(sessionUser));
   notifyAuthChange();
   return sessionUser;
+}
+
+export function getPanelCounts(userId) {
+  const types = ['event', 'agent', 'space', 'project', 'opportunity'];
+  const result = {};
+  for (const t of types) {
+    const owned = (memoryStore[t] || []).filter(
+      (item) => item.ownerUserId && String(item.ownerUserId) === String(userId || 'local')
+    );
+    const published = owned.filter((item) => Number(item.status ?? 1) === 1).length;
+    const draft = owned.filter((item) => Number(item.status ?? 1) === 0).length;
+    // O perfil principal conta como 1 agente publicado por padrão caso ainda não tenha criado outros
+    result[t] = {
+      published: t === 'agent' ? Math.max(1, published + 1) : published,
+      draft,
+    };
+  }
+  return result;
+}
+
+export function getOwnedEntities(entityType, userId) {
+  return (memoryStore[entityType] || []).filter(
+    (item) => item.ownerUserId && String(item.ownerUserId) === String(userId || 'local')
+  );
+}
+
+const REGISTRATIONS_STORAGE_KEY = 'mapadacultura_jijoca_registrations_v1';
+
+export function getUserRegistrations(user) {
+  const defaultResponsible = user?.profile?.name || 'Agente Cultural';
+  const defaultSeed = [
+    {
+      id: 'on-1187025792',
+      code: 'on-1187025792',
+      opportunityId: 101,
+      title: 'EDITAL PARA FESTIVAIS REGIONAIS DE QUADRILHAS JUNINAS - 2026',
+      thumbUrl: '/quadrilha_azul.svg',
+      responsible: defaultResponsible,
+      institution: 'ASSOCIAÇÃO CULTURAL E ARTÍSTICA DOS FAZEDORES DE CULTURA DE JIJOCA DE JERICOACOARA',
+      category: 'Festival Regional - Litoral Norte / Extremo Oeste',
+      sentAt: '2026-11-28',
+      status: 'Enviada',
+    },
+  ];
+  try {
+    const raw = localStorage.getItem(REGISTRATIONS_STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+    }
+  } catch (_) {
+    // ignore
+  }
+  return defaultSeed;
+}
+
+export function submitRegistration(opportunity) {
+  const user = getAuthUser();
+  const current = getUserRegistrations(user);
+  const exists = current.find((r) => String(r.opportunityId) === String(opportunity?.id));
+  if (exists) return exists;
+
+  const code = `on-${String(Date.now()).slice(-10)}`;
+  const entry = {
+    id: code,
+    code,
+    opportunityId: opportunity?.id || 101,
+    title: (opportunity?.name || 'EDITAL MUNICIPAL DE CULTURA DE JIJOCA DE JERICOACOARA').toUpperCase(),
+    thumbUrl: opportunity?.thumbUrl || '/quadrilha_azul.svg',
+    responsible: user?.profile?.name || 'Agente Cultural',
+    institution: 'SECRETARIA DE CULTURA E TURISMO DE JIJOCA DE JERICOACOARA',
+    category: (opportunity?.terms?.area || ['Cultura Popular']).join(' / '),
+    sentAt: new Date().toISOString().slice(0, 10),
+    status: 'Enviada',
+  };
+  const updated = [entry, ...current];
+  try {
+    localStorage.setItem(REGISTRATIONS_STORAGE_KEY, JSON.stringify(updated));
+  } catch (_) {
+    // ignore
+  }
+  return entry;
+}
+
+export function updateAuthProfile(patch) {
+  const current = getAuthUser();
+  if (!current?.isLoggedIn) return current;
+
+  const updatedProfile = {
+    ...current.profile,
+    ...patch,
+  };
+  const updatedSession = {
+    ...current,
+    profile: updatedProfile,
+  };
+  try {
+    localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(updatedSession));
+    const users = JSON.parse(localStorage.getItem(USERS_STORAGE_KEY) || '[]');
+    const idx = users.findIndex((u) => String(u.id) === String(current.id));
+    if (idx !== -1) {
+      users[idx] = {
+        ...users[idx],
+        name: updatedProfile.name || users[idx].name,
+        email: updatedProfile.email || users[idx].email,
+        avatarUrl: updatedProfile.avatarUrl,
+        coverUrl: updatedProfile.coverUrl,
+        bio: updatedProfile.bio,
+      };
+      localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(users));
+    }
+  } catch (_) {
+    // ignore
+  }
+  notifyAuthChange();
+  return updatedSession;
 }
 
 export function logoutUser() {

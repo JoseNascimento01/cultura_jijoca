@@ -7,6 +7,9 @@ import { INITIAL_CONFIG } from '../services/api';
 export default function MainFooter() {
   const { enabledEntities } = INITIAL_CONFIG;
   const location = useLocation();
+  if (location.pathname.startsWith('/painel') || location.pathname.startsWith('/panel')) {
+    return null;
+  }
   const isOpportunitiesPage =
     location.pathname === '/oportunidades' ||
     location.pathname === '/search/opportunities' ||

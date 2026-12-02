@@ -1,12 +1,16 @@
-import React, { useEffect, useState } from 'react';
-import { NavLink, Link, useLocation } from 'react-router-dom';
+import React, { useEffect, useRef, useState } from 'react';
+import { NavLink, Link, useLocation, useNavigate } from 'react-router-dom';
 import McIcon from './McIcon';
 import ThemeLogo from './ThemeLogo';
-import { INITIAL_CONFIG, getAuthUser } from '../services/api';
+import { INITIAL_CONFIG, getAuthUser, logoutUser } from '../services/api';
 
 export default function MainHeader() {
   const { enabledEntities } = INITIAL_CONFIG;
   const [authUser, setAuthUser] = useState(() => getAuthUser());
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuRef = useRef(null);
+  const location = useLocation();
+  const navigate = useNavigate();
 
   useEffect(() => {
     const syncAuth = () => setAuthUser(getAuthUser());
@@ -17,7 +21,28 @@ export default function MainHeader() {
       window.removeEventListener('storage', syncAuth);
     };
   }, []);
-  const location = useLocation();
+
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [location.pathname, location.search]);
+
+  useEffect(() => {
+    const handleOutside = (e) => {
+      if (menuRef.current && !menuRef.current.contains(e.target)) {
+        setMenuOpen(false);
+      }
+    };
+    const handleKey = (e) => {
+      if (e.key === 'Escape') setMenuOpen(false);
+    };
+    document.addEventListener('mousedown', handleOutside);
+    document.addEventListener('keydown', handleKey);
+    return () => {
+      document.removeEventListener('mousedown', handleOutside);
+      document.removeEventListener('keydown', handleKey);
+    };
+  }, []);
+
   const isOpportunitiesTheme =
     location.pathname.startsWith('/oportunidade') ||
     location.pathname.startsWith('/search/opportunities');
@@ -33,6 +58,130 @@ export default function MainHeader() {
   const isProjectsTheme =
     location.pathname.startsWith('/projeto') ||
     location.pathname.startsWith('/search/projects');
+
+  const userInitials = (authUser?.profile?.name || 'A')
+    .split(' ')
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((p) => p[0].toUpperCase())
+    .join('');
+
+  const handleQuickCreate = (type) => {
+    setMenuOpen(false);
+    navigate(`/painel?create=${type}`);
+  };
+
+  const handleLogout = () => {
+    setMenuOpen(false);
+    logoutUser();
+    navigate('/login');
+  };
+
+  const renderUserDropdown = () => {
+    if (!menuOpen || !authUser?.isLoggedIn) return null;
+    return (
+      <div className="mc-user-dropdown" role="menu" aria-label="Menu do usuário">
+        <Link to="/painel" className="mc-user-dropdown__item" role="menuitem">
+          <span>Painel de Controle</span>
+        </Link>
+        <Link to="/painel/meu-perfil" className="mc-user-dropdown__item" role="menuitem">
+          <span>Meu Perfil</span>
+        </Link>
+
+        <div className="mc-user-dropdown__row">
+          <Link to="/painel/agentes" className="mc-user-dropdown__item" role="menuitem">
+            <span>Meus Agentes</span>
+          </Link>
+          <button
+            type="button"
+            className="mc-user-dropdown__action"
+            title="Criar Agente"
+            aria-label="Criar Agente"
+            onClick={() => handleQuickCreate('agent')}
+          >
+            <McIcon name="add" size={14} />
+          </button>
+        </div>
+
+        <div className="mc-user-dropdown__row">
+          <Link to="/painel/eventos" className="mc-user-dropdown__item" role="menuitem">
+            <span>Meus Eventos</span>
+          </Link>
+          <button
+            type="button"
+            className="mc-user-dropdown__action"
+            title="Criar Evento"
+            aria-label="Criar Evento"
+            onClick={() => handleQuickCreate('event')}
+          >
+            <McIcon name="add" size={14} />
+          </button>
+        </div>
+
+        <div className="mc-user-dropdown__row">
+          <Link to="/painel/espacos" className="mc-user-dropdown__item" role="menuitem">
+            <span>Meus Espaços</span>
+          </Link>
+          <button
+            type="button"
+            className="mc-user-dropdown__action"
+            title="Criar Espaço"
+            aria-label="Criar Espaço"
+            onClick={() => handleQuickCreate('space')}
+          >
+            <McIcon name="add" size={14} />
+          </button>
+        </div>
+
+        <div className="mc-user-dropdown__row">
+          <Link to="/painel/projetos" className="mc-user-dropdown__item" role="menuitem">
+            <span>Meus Projetos</span>
+          </Link>
+          <button
+            type="button"
+            className="mc-user-dropdown__action"
+            title="Criar Projeto"
+            aria-label="Criar Projeto"
+            onClick={() => handleQuickCreate('project')}
+          >
+            <McIcon name="add" size={14} />
+          </button>
+        </div>
+
+        <Link to="/painel/oportunidades" className="mc-user-dropdown__item" role="menuitem">
+          <span>Minhas Oportunidades</span>
+        </Link>
+        <Link to="/painel/inscricoes" className="mc-user-dropdown__item" role="menuitem">
+          <span>Minhas inscrições</span>
+        </Link>
+
+        <div className="mc-user-dropdown__row">
+          <Link to="/painel/termos" className="mc-user-dropdown__item" role="menuitem">
+            <span>Visualizar termos</span>
+          </Link>
+          <Link
+            to="/painel/termos"
+            className="mc-user-dropdown__action"
+            title="Visualizar termos"
+            aria-label="Visualizar termos"
+          >
+            <McIcon name="access" size={13} />
+          </Link>
+        </div>
+
+        <div className="mc-user-dropdown__divider" role="separator" />
+
+        <button
+          type="button"
+          className="mc-user-dropdown__item mc-user-dropdown__logout"
+          role="menuitem"
+          onClick={handleLogout}
+        >
+          <span>Sair</span>
+        </button>
+      </div>
+    );
+  };
 
   return (
     <header
@@ -148,20 +297,42 @@ export default function MainHeader() {
           </ul>
         </nav>
 
-        <div className="mc-header-menu-user">
-          <Link
-            to={authUser?.isLoggedIn ? '/painel' : '/login'}
-            className="user-pill"
-            title={authUser?.isLoggedIn ? 'Ir para o Painel de Controle' : 'Entrar na conta'}
-          >
-            <span className="user-pill__avatar" aria-hidden="true">
-              <McIcon name="accessibility" size={16} />
-            </span>
-            <span>{authUser?.isLoggedIn ? 'Painel de Controle' : 'Entrar'}</span>
-          </Link>
+        <div className="mc-header-menu-user" ref={menuRef}>
+          {authUser?.isLoggedIn ? (
+            <>
+              <button
+                type="button"
+                className="user-pill"
+                aria-expanded={menuOpen}
+                aria-haspopup="menu"
+                title="Menu do Agente Cultural"
+                onClick={() => setMenuOpen((v) => !v)}
+              >
+                <span className="user-pill__avatar" aria-hidden="true">
+                  {authUser.profile?.avatarUrl ? (
+                    <img
+                      src={authUser.profile.avatarUrl}
+                      alt=""
+                      style={{ width: '100%', height: '100%', borderRadius: '50%', objectFit: 'cover' }}
+                    />
+                  ) : (
+                    userInitials
+                  )}
+                </span>
+                <span>{authUser.profile?.name?.split(' ')[0] || 'Painel'}</span>
+              </button>
+              {renderUserDropdown()}
+            </>
+          ) : (
+            <Link to="/login" className="user-pill" title="Entrar na conta">
+              <span className="user-pill__avatar" aria-hidden="true">
+                <McIcon name="accessibility" size={16} />
+              </span>
+              <span>Entrar</span>
+            </Link>
+          )}
         </div>
       </div>
     </header>
   );
 }
-
