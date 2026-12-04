@@ -8,7 +8,11 @@ export default function MainHeader() {
   const { enabledEntities } = INITIAL_CONFIG;
   const [authUser, setAuthUser] = useState(() => getAuthUser());
   const [menuOpen, setMenuOpen] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [headerHidden, setHeaderHidden] = useState(false);
   const menuRef = useRef(null);
+  const mobileMenuRef = useRef(null);
+  const lastScrollY = useRef(0);
   const location = useLocation();
   const navigate = useNavigate();
 
@@ -24,16 +28,41 @@ export default function MainHeader() {
 
   useEffect(() => {
     setMenuOpen(false);
+    setMobileMenuOpen(false);
+    setHeaderHidden(false);
+    lastScrollY.current = window.scrollY || 0;
   }, [location.pathname, location.search]);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const currentY = window.scrollY || 0;
+      if (mobileMenuOpen || currentY <= 60) {
+        setHeaderHidden(false);
+      } else if (currentY > lastScrollY.current + 6) {
+        setHeaderHidden(true);
+      } else if (currentY < lastScrollY.current - 4) {
+        setHeaderHidden(false);
+      }
+      lastScrollY.current = currentY;
+    };
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, [mobileMenuOpen]);
 
   useEffect(() => {
     const handleOutside = (e) => {
       if (menuRef.current && !menuRef.current.contains(e.target)) {
         setMenuOpen(false);
       }
+      if (mobileMenuRef.current && !mobileMenuRef.current.contains(e.target)) {
+        setMobileMenuOpen(false);
+      }
     };
     const handleKey = (e) => {
-      if (e.key === 'Escape') setMenuOpen(false);
+      if (e.key === 'Escape') {
+        setMenuOpen(false);
+        setMobileMenuOpen(false);
+      }
     };
     document.addEventListener('mousedown', handleOutside);
     document.addEventListener('keydown', handleKey);
@@ -68,11 +97,13 @@ export default function MainHeader() {
 
   const handleQuickCreate = (type) => {
     setMenuOpen(false);
+    setMobileMenuOpen(false);
     navigate(`/painel?create=${type}`);
   };
 
   const handleLogout = () => {
     setMenuOpen(false);
+    setMobileMenuOpen(false);
     logoutUser();
     navigate('/login');
   };
@@ -81,93 +112,12 @@ export default function MainHeader() {
     if (!menuOpen || !authUser?.isLoggedIn) return null;
     return (
       <div className="mc-user-dropdown" role="menu" aria-label="Menu do usuário">
+        <Link to="/painel/configuracoes-privacidade" className="mc-user-dropdown__item" role="menuitem">
+          <span>Perfil e Privacidade</span>
+        </Link>
         <Link to="/painel" className="mc-user-dropdown__item" role="menuitem">
-          <span>Painel de Controle</span>
+          <span>Painel do Agente</span>
         </Link>
-        <Link to="/painel/meu-perfil" className="mc-user-dropdown__item" role="menuitem">
-          <span>Meu Perfil</span>
-        </Link>
-
-        <div className="mc-user-dropdown__row">
-          <Link to="/painel/agentes" className="mc-user-dropdown__item" role="menuitem">
-            <span>Meus Agentes</span>
-          </Link>
-          <button
-            type="button"
-            className="mc-user-dropdown__action"
-            title="Criar Agente"
-            aria-label="Criar Agente"
-            onClick={() => handleQuickCreate('agent')}
-          >
-            <McIcon name="add" size={14} />
-          </button>
-        </div>
-
-        <div className="mc-user-dropdown__row">
-          <Link to="/painel/eventos" className="mc-user-dropdown__item" role="menuitem">
-            <span>Meus Eventos</span>
-          </Link>
-          <button
-            type="button"
-            className="mc-user-dropdown__action"
-            title="Criar Evento"
-            aria-label="Criar Evento"
-            onClick={() => handleQuickCreate('event')}
-          >
-            <McIcon name="add" size={14} />
-          </button>
-        </div>
-
-        <div className="mc-user-dropdown__row">
-          <Link to="/painel/espacos" className="mc-user-dropdown__item" role="menuitem">
-            <span>Meus Espaços</span>
-          </Link>
-          <button
-            type="button"
-            className="mc-user-dropdown__action"
-            title="Criar Espaço"
-            aria-label="Criar Espaço"
-            onClick={() => handleQuickCreate('space')}
-          >
-            <McIcon name="add" size={14} />
-          </button>
-        </div>
-
-        <div className="mc-user-dropdown__row">
-          <Link to="/painel/projetos" className="mc-user-dropdown__item" role="menuitem">
-            <span>Meus Projetos</span>
-          </Link>
-          <button
-            type="button"
-            className="mc-user-dropdown__action"
-            title="Criar Projeto"
-            aria-label="Criar Projeto"
-            onClick={() => handleQuickCreate('project')}
-          >
-            <McIcon name="add" size={14} />
-          </button>
-        </div>
-
-        <Link to="/painel/oportunidades" className="mc-user-dropdown__item" role="menuitem">
-          <span>Minhas Oportunidades</span>
-        </Link>
-        <Link to="/painel/inscricoes" className="mc-user-dropdown__item" role="menuitem">
-          <span>Minhas inscrições</span>
-        </Link>
-
-        <div className="mc-user-dropdown__row">
-          <Link to="/painel/termos" className="mc-user-dropdown__item" role="menuitem">
-            <span>Visualizar termos</span>
-          </Link>
-          <Link
-            to="/painel/termos"
-            className="mc-user-dropdown__action"
-            title="Visualizar termos"
-            aria-label="Visualizar termos"
-          >
-            <McIcon name="access" size={13} />
-          </Link>
-        </div>
 
         <div className="mc-user-dropdown__divider" role="separator" />
 
@@ -185,7 +135,8 @@ export default function MainHeader() {
 
   return (
     <header
-      className={`main-header ${isOpportunitiesTheme ? 'main-header--opportunities' : ''} ${isAgentsTheme ? 'main-header--agents' : ''} ${isEventsTheme ? 'main-header--events' : ''} ${isSpacesTheme ? 'main-header--spaces' : ''} ${isProjectsTheme ? 'main-header--projects' : ''}`}
+      ref={mobileMenuRef}
+      className={`main-header ${headerHidden ? 'main-header--hidden-mobile' : ''} ${isOpportunitiesTheme ? 'main-header--opportunities' : ''} ${isAgentsTheme ? 'main-header--agents' : ''} ${isEventsTheme ? 'main-header--events' : ''} ${isSpacesTheme ? 'main-header--spaces' : ''} ${isProjectsTheme ? 'main-header--projects' : ''}`}
       id="main-header"
     >
       <div className="main-header__content">
@@ -332,7 +283,99 @@ export default function MainHeader() {
             </Link>
           )}
         </div>
+
+        <button
+          type="button"
+          className="mc-mobile-menu-btn"
+          aria-expanded={mobileMenuOpen}
+          aria-label={mobileMenuOpen ? 'Fechar menu' : 'Abrir menu de navegação'}
+          onClick={() => setMobileMenuOpen((v) => !v)}
+        >
+          <McIcon name={mobileMenuOpen ? 'close' : 'menu'} size={24} />
+        </button>
       </div>
+
+      {mobileMenuOpen && (
+        <div className="mc-mobile-drawer" role="dialog" aria-label="Menu mobile">
+          <nav className="mc-mobile-drawer__nav" aria-label="Navegação mobile">
+            <NavLink to="/" end className={({ isActive }) => `mc-mobile-drawer__link ${isActive ? 'active' : ''}`}>
+              <McIcon name="home" size={18} />
+              <span>Home</span>
+            </NavLink>
+            {enabledEntities.opportunities && (
+              <NavLink to="/oportunidades" className={({ isActive }) => `mc-mobile-drawer__link ${isActive ? 'active' : ''}`}>
+                <McIcon name="opportunity" size={18} />
+                <span>Oportunidades</span>
+              </NavLink>
+            )}
+            {enabledEntities.agents && (
+              <NavLink to="/agentes" className={({ isActive }) => `mc-mobile-drawer__link ${isActive ? 'active' : ''}`}>
+                <McIcon name="agent-2" size={18} />
+                <span>Agentes</span>
+              </NavLink>
+            )}
+            {enabledEntities.events && (
+              <NavLink to="/eventos" className={({ isActive }) => `mc-mobile-drawer__link ${isActive ? 'active' : ''}`}>
+                <McIcon name="event" size={18} />
+                <span>Eventos</span>
+              </NavLink>
+            )}
+            {enabledEntities.spaces && (
+              <NavLink to="/espacos" className={({ isActive }) => `mc-mobile-drawer__link ${isActive ? 'active' : ''}`}>
+                <McIcon name="space" size={18} />
+                <span>Espaços</span>
+              </NavLink>
+            )}
+            {enabledEntities.projects && (
+              <NavLink to="/projetos" className={({ isActive }) => `mc-mobile-drawer__link ${isActive ? 'active' : ''}`}>
+                <McIcon name="project" size={18} />
+                <span>Projetos</span>
+              </NavLink>
+            )}
+          </nav>
+
+          <div className="mc-mobile-drawer__divider" />
+
+          {authUser?.isLoggedIn ? (
+            <div className="mc-mobile-drawer__account">
+              <div className="mc-mobile-drawer__user">
+                <span className="user-pill__avatar" aria-hidden="true">
+                  {authUser.profile?.avatarUrl ? (
+                    <img
+                      src={authUser.profile.avatarUrl}
+                      alt=""
+                      style={{ width: '100%', height: '100%', borderRadius: '50%', objectFit: 'cover' }}
+                    />
+                  ) : (
+                    userInitials
+                  )}
+                </span>
+                <span>{authUser.profile?.name || 'Agente Cultural'}</span>
+              </div>
+
+              <Link to="/painel/configuracoes-privacidade" className="mc-mobile-drawer__link">
+                <McIcon name="agent-1" size={18} />
+                <span>Perfil e Privacidade</span>
+              </Link>
+              <Link to="/painel" className="mc-mobile-drawer__link">
+                <McIcon name="dashboard" size={18} />
+                <span>Painel do Agente</span>
+              </Link>
+              <button type="button" className="mc-mobile-drawer__link mc-mobile-drawer__logout" onClick={handleLogout}>
+                <McIcon name="logout" size={18} />
+                <span>Sair</span>
+              </button>
+            </div>
+          ) : (
+            <div className="mc-mobile-drawer__account">
+              <Link to="/login" className="button button--primary" style={{ width: '100%', justifyContent: 'center' }}>
+                <McIcon name="user-plus" size={18} />
+                <span>Entrar / Criar Conta</span>
+              </Link>
+            </div>
+          )}
+        </div>
+      )}
     </header>
   );
 }

@@ -16,33 +16,78 @@ export function SunMotif({ className = '' }) {
   );
 }
 
-/** Ondas orgânicas (dunas) que fecham o banner da Home. */
+const DUNE_INNER_EDGE =
+  'L1440,133 C1375,116 1285,94 1165,92 C1025,90 880,132 740,134 C620,136 535,110 405,106 C280,102 165,116 0,150 Z';
+
+const DUNE_BOTTOM_EDGE =
+  'L1440,139 C1375,123 1285,101 1165,99 C1025,97 880,139 740,141 C620,143 535,117 405,113 C280,109 165,123 0,157 Z';
+
+/** Transição completa entre o Hero creme (com carnaúbas) e a foto de fundo da seção seguinte. */
+export function DuneHeroTransition({ showPalms = true }) {
+  return (
+    <div className="dune-hero-transition" aria-hidden="true">
+      <svg
+        className="dune-hero-transition__cap"
+        viewBox="0 0 1440 160"
+        preserveAspectRatio="none"
+        focusable="false"
+      >
+        <path d={`M0,0 H1440 ${DUNE_INNER_EDGE}`} fill="#f6ead2" />
+      </svg>
+
+      {showPalms && <PalmDune className="dune-hero-transition__palms" />}
+
+      <svg
+        className="dune-hero-transition__ribbons"
+        viewBox="0 0 1440 160"
+        preserveAspectRatio="none"
+        focusable="false"
+      >
+        <path
+          d={`M0,100 C140,40 250,18 360,30 C490,44 590,96 720,94 C860,92 1010,34 1150,38 C1270,42 1365,84 1440,112 ${DUNE_INNER_EDGE}`}
+          fill="#e5d1a7"
+          opacity=".76"
+        />
+        <path
+          d={`M0,122 C150,72 260,52 380,62 C510,73 600,110 730,108 C870,106 1015,52 1155,54 C1275,56 1368,94 1440,118 ${DUNE_INNER_EDGE}`}
+          fill="#9aaf83"
+          opacity=".92"
+        />
+        <path
+          d={`M0,140 C160,98 270,82 395,88 C525,94 610,122 735,120 C875,118 1020,70 1160,72 C1280,74 1370,104 1440,126 ${DUNE_BOTTOM_EDGE}`}
+          fill="#C2E2F0"
+        />
+      </svg>
+    </div>
+  );
+}
+
+/** Ondas orgânicas (dunas) sobrepostas ao topo da seção de cadastro. */
 export function DuneWave({ className = '' }) {
+  const bottomEdge =
+    'L1440,80 C1370,66 1265,62 1140,82 C945,114 760,116 570,90 C385,64 205,60 0,92 Z';
+
   return (
     <svg
-      className={`dune-wave ${className}`}
-      viewBox="0 0 1440 140"
+      className={`dune-wave dune-wave--top ${className}`}
+      viewBox="0 0 1440 120"
       preserveAspectRatio="none"
       aria-hidden="true"
       focusable="false"
     >
       <path
-        d="M0 70C140 30 250 30 380 62s250 58 420 36 280-62 430-50c80 6 150 26 210 44V140H0Z"
-        fill="#e8d3ac"
-        opacity=".75"
-      />
-      <path
-        d="M0 92C120 62 230 58 360 80s240 38 410 20 300-52 450-40c90 7 160 30 220 48V140H0Z"
-        fill="#a7b58a"
+        d={`M0,18 C190,-6 370,-2 550,32 C740,68 930,70 1130,30 C1255,6 1365,10 1440,28 ${bottomEdge}`}
+        fill="#e5d1a7"
         opacity=".85"
       />
       <path
-        d="M0 112C150 88 260 92 400 104s260 22 430 4 300-34 450-26c60 4 110 16 160 28V140H0Z"
-        fill="#2f5d3a"
+        d={`M0,44 C195,12 375,16 560,46 C750,78 935,78 1135,42 C1260,20 1368,24 1440,40 ${bottomEdge}`}
+        fill="#9aaf83"
+        opacity=".94"
       />
       <path
-        d="M0 128C160 112 300 116 450 124s300 8 470-4 330-20 520-8V140H0Z"
-        fill="#fbf3e4"
+        d={`M0,68 C205,38 385,42 570,68 C760,94 945,92 1140,60 C1265,40 1370,44 1440,58 ${bottomEdge}`}
+        fill="#285835"
       />
     </svg>
   );

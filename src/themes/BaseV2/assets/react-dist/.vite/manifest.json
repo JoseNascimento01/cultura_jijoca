@@ -14,7 +14,8 @@
       "assets/capoeira_laranja.svg",
       "assets/eventos.svg",
       "assets/pescadores.svg",
-      "assets/caju.svg"
+      "assets/caju.svg",
+      "assets/fundo-informacoes.jpg"
     ]
   },
   "src/assets/caju.svg": {
@@ -32,6 +33,10 @@
   "src/assets/eventos.svg": {
     "file": "assets/eventos.svg",
     "src": "src/assets/eventos.svg"
+  },
+  "src/assets/fundo-informacoes.jpg": {
+    "file": "assets/fundo-informacoes.jpg",
+    "src": "src/assets/fundo-informacoes.jpg"
   },
   "src/assets/logo-jijoca.svg": {
     "file": "assets/logo-jijoca.svg",

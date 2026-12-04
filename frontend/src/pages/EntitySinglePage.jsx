@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import McIcon from '../components/McIcon';
+import { SkeletonEntityDetail } from '../components/Skeleton';
 import {
   ENTITY_META,
   findOneEntity,
@@ -66,11 +67,7 @@ export default function EntitySinglePage({ entityType = 'agent' }) {
   };
 
   if (loading) {
-    return (
-      <div className="mc-container" style={{ padding: '3rem 1.25rem' }}>
-        <div className="entity-section-card">Carregando dados de {meta.label}...</div>
-      </div>
-    );
+    return <SkeletonEntityDetail />;
   }
 
   if (!entity) {

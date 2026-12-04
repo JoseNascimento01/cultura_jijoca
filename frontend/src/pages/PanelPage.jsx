@@ -3,6 +3,7 @@ import { Link, NavLink, useNavigate, useParams, useSearchParams } from 'react-ro
 import McIcon from '../components/McIcon';
 import EntityCard from '../components/EntityCard';
 import CreateEntityModal from '../components/CreateEntityModal';
+import { Skeleton, SkeletonCardGrid } from '../components/Skeleton';
 import {
   ENTITY_META,
   findEntities,
@@ -31,10 +32,10 @@ const SIDEBAR_ITEMS = [
   { to: '/painel/eventos', label: 'Meus Eventos', icon: 'event' },
   { to: '/painel/espacos', label: 'Meus Espaços', icon: 'space' },
   { to: '/painel/projetos', label: 'Meus Projetos', icon: 'project' },
-  { to: '/painel/oportunidades', label: 'Minhas Oportunidades', icon: 'pin' },
+  { to: '/painel/oportunidades', label: 'Minhas Oportunidades', icon: 'opportunity' },
   { to: '/painel/inscricoes', label: 'Minhas inscrições', icon: 'edit' },
   { to: '/painel/recursos', label: 'Meus Recursos', icon: 'document' },
-  { to: '/painel/contrarrazoes', label: 'Minhas Contrarrazões', icon: 'agent-2' },
+  { to: '/painel/contrarrazoes', label: 'Minhas Contrarrazões', icon: 'chat' },
   { to: '/painel/prestacoes', label: 'Prestações de Contas', icon: 'coin' },
 ];
 
@@ -73,8 +74,28 @@ export default function PanelPage({ section: propSection }) {
   const [registrations, setRegistrations] = useState(() => getUserRegistrations(getAuthUser()));
   const [items, setItems] = useState([]);
   const [ownedItems, setOwnedItems] = useState([]);
+  const [loading, setLoading] = useState(true);
   const [modalType, setModalType] = useState(null);
   const [profileSaved, setProfileSaved] = useState(false);
+  const [coverMenuOpen, setCoverMenuOpen] = useState(false);
+  const [fabOpen, setFabOpen] = useState(false);
+  const [panelTheme, setPanelTheme] = useState(() => {
+    try {
+      return localStorage.getItem('mapadacultura_panel_theme') || 'light';
+    } catch (_) {
+      return 'light';
+    }
+  });
+
+  const togglePanelTheme = () => {
+    const next = panelTheme === 'dark' ? 'light' : 'dark';
+    setPanelTheme(next);
+    try {
+      localStorage.setItem('mapadacultura_panel_theme', next);
+    } catch (_) {
+      // ignore
+    }
+  };
 
   const [profileForm, setProfileForm] = useState({
     name: user?.profile?.name || '',
@@ -118,14 +139,19 @@ export default function PanelPage({ section: propSection }) {
   }, [searchParams, setSearchParams]);
 
   const loadPanel = async () => {
-    const current = getAuthUser();
-    setPanelCounts(getPanelCounts(current?.id));
-    setRegistrations(getUserRegistrations(current));
+    setLoading(true);
+    try {
+      const current = getAuthUser();
+      setPanelCounts(getPanelCounts(current?.id));
+      setRegistrations(getUserRegistrations(current));
 
-    if (sectionEntityType) {
-      setOwnedItems(getOwnedEntities(sectionEntityType, current?.id));
-      const list = await findEntities(sectionEntityType);
-      setItems(list.slice(0, 12));
+      if (sectionEntityType) {
+        setOwnedItems(getOwnedEntities(sectionEntityType, current?.id));
+        const list = await findEntities(sectionEntityType);
+        setItems(list.slice(0, 12));
+      }
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -312,10 +338,123 @@ export default function PanelPage({ section: propSection }) {
           <h3 className="agent-panel__subheading">
             Registros em Jijoca de Jericoacoara ({meta.pluralLabel})
           </h3>
-          <div className="cards-grid">
-            {items.map((entity) => (
-              <EntityCard key={`${entity['@entityType']}-${entity.id}`} entity={entity} />
-            ))}
+          {loading ? (
+            <div aria-busy="true">
+              <SkeletonCardGrid count={6} dark={panelTheme === 'dark'} />
+            </div>
+          ) : (
+            <div className="cards-grid mc-fade-in">
+              {items.map((entity) => (
+                <EntityCard key={`${entity['@entityType']}-${entity.id}`} entity={entity} />
+              ))}
+            </div>
+          )}
+        </section>
+      );
+    }
+
+    if (activeSection === 'configuracoes-privacidade') {
+      return (
+        <section className="agent-panel__subview">
+          <div className="agent-panel__subview-head">
+            <h2 className="agent-panel__section-title">Configurações e Privacidade</h2>
+            <Link to="/painel" className="agent-panel__subtle-link">
+              Voltar ao Painel →
+            </Link>
+          </div>
+
+          <form className="agent-panel__card-box" onSubmit={handleSaveProfile} style={{ marginBottom: '1.25rem' }}>
+            <h3 className="agent-panel__subheading">Informações Pessoais</h3>
+            <div className="agent-panel__form-grid">
+              <div className="agent-panel__field">
+                <label htmlFor="cfg-name">Nome Artístico / Completo</label>
+                <input
+                  id="cfg-name"
+                  type="text"
+                  required
+                  value={profileForm.name}
+                  onChange={(e) => setProfileForm({ ...profileForm, name: e.target.value })}
+                />
+              </div>
+              <div className="agent-panel__field">
+                <label htmlFor="cfg-email">E-mail de Contato</label>
+                <input
+                  id="cfg-email"
+                  type="email"
+                  required
+                  value={profileForm.email}
+                  onChange={(e) => setProfileForm({ ...profileForm, email: e.target.value })}
+                />
+              </div>
+              <div className="agent-panel__field agent-panel__field--full">
+                <label htmlFor="cfg-bio">Apresentação / Atuação Cultural</label>
+                <textarea
+                  id="cfg-bio"
+                  rows={3}
+                  value={profileForm.bio}
+                  onChange={(e) => setProfileForm({ ...profileForm, bio: e.target.value })}
+                />
+              </div>
+            </div>
+
+            <div className="agent-panel__photo-actions">
+              <button
+                type="button"
+                className="agent-panel__secondary-btn"
+                onClick={() => avatarInputRef.current?.click()}
+              >
+                <McIcon name="camera" size={16} /> Alterar foto de perfil
+              </button>
+              <button
+                type="button"
+                className="agent-panel__secondary-btn"
+                onClick={() => coverInputRef.current?.click()}
+              >
+                <McIcon name="camera" size={16} /> Alterar banner de capa
+              </button>
+              <button type="submit" className="agent-panel__primary-btn">
+                Salvar Informações
+              </button>
+            </div>
+            {profileSaved && (
+              <p className="agent-panel__saved-msg">✔ Informações pessoais atualizadas com sucesso!</p>
+            )}
+          </form>
+
+          <div className="agent-panel__card-box" style={{ marginBottom: '1.25rem' }}>
+            <h3 className="agent-panel__subheading">Segurança da Conta</h3>
+            <p className="agent-panel__muted" style={{ marginBottom: '0.6rem' }}>
+              <strong>Conta conectada:</strong> {userName} ({user?.profile?.email || 'sem e-mail'})
+            </p>
+            <p className="agent-panel__muted" style={{ marginBottom: '1rem' }}>
+              <strong>Município vinculado:</strong> Jijoca de Jericoacoara - CE (IBGE 2307254)
+            </p>
+            <button
+              type="button"
+              className="agent-panel__danger-btn"
+              onClick={() => {
+                logoutUser();
+                navigate('/login');
+              }}
+            >
+              <McIcon name="logout" size={16} /> Encerrar sessão (Sair)
+            </button>
+          </div>
+
+          <div className="agent-panel__card-box">
+            <h3 className="agent-panel__subheading">Termos, Condições de Uso e Privacidade</h3>
+            <p className="agent-panel__muted" style={{ marginBottom: '1rem', lineHeight: 1.6 }}>
+              Consulte os termos de uso, política de privacidade e diretrizes de proteção de dados
+              (LGPD) da plataforma.
+            </p>
+            <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
+              <Link to="/painel/termos" className="agent-panel__secondary-btn">
+                <McIcon name="document" size={16} /> Termos de Uso
+              </Link>
+              <Link to="/painel/termos" className="agent-panel__secondary-btn">
+                <McIcon name="seal" size={16} /> Condições de Uso e LGPD
+              </Link>
+            </div>
           </div>
         </section>
       );
@@ -469,7 +608,7 @@ export default function PanelPage({ section: propSection }) {
   };
 
   return (
-    <div className="agent-panel">
+    <div className={`agent-panel ${panelTheme === 'dark' ? 'agent-panel--dark' : ''}`}>
       {/* Inputs ocultos para personalização de foto de perfil e capa */}
       <input
         ref={avatarInputRef}
@@ -486,38 +625,41 @@ export default function PanelPage({ section: propSection }) {
         onChange={handleCoverUpload}
       />
 
-      {/* Sidebar completa à esquerda */}
-      <aside className="agent-panel__sidebar">
-        <nav className="agent-sidebar" aria-label="Menu do Painel do Agente">
-          <ul className="agent-sidebar__list">
-            {SIDEBAR_ITEMS.map((item) => (
-              <li key={item.to}>
-                <NavLink
-                  to={item.to}
-                  end={item.end}
-                  className={({ isActive }) =>
-                    `agent-sidebar__link ${item.accent ? `agent-sidebar__link--${item.accent}` : ''} ${isActive ? 'is-active' : ''}`
-                  }
-                >
+      {/* Menu flutuante no canto inferior direito (balões com as funções do painel) */}
+      <nav className={`agent-fab ${fabOpen ? 'is-open' : ''}`} aria-label="Menu do Painel do Agente">
+        {fabOpen && (
+          <div className="agent-fab__bubbles" role="menu">
+            {SIDEBAR_ITEMS.filter((item) => item.to !== '/painel/meu-perfil').map((item) => (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                end={item.end}
+                role="menuitem"
+                onClick={() => setFabOpen(false)}
+                className={({ isActive }) =>
+                  `agent-fab__bubble ${isActive ? 'is-active' : ''}`
+                }
+              >
+                <span className="agent-fab__bubble-label">{item.label}</span>
+                <span className="agent-fab__bubble-icon" aria-hidden="true">
                   <McIcon name={item.icon} size={18} />
-                  <span>{item.label}</span>
-                </NavLink>
-              </li>
+                </span>
+              </NavLink>
             ))}
-          </ul>
-
-          <div className="agent-sidebar__footer">
-            <NavLink
-              to="/painel/minha-conta"
-              className={({ isActive }) =>
-                `agent-sidebar__link agent-sidebar__link--account ${isActive ? 'is-active' : ''}`
-              }
-            >
-              <span>Minha conta</span>
-            </NavLink>
           </div>
-        </nav>
-      </aside>
+        )}
+
+        <button
+          type="button"
+          className="agent-fab__trigger"
+          onClick={() => setFabOpen((v) => !v)}
+          aria-expanded={fabOpen}
+          aria-label={fabOpen ? 'Fechar menu do painel' : 'Abrir menu do painel'}
+          title="Menu do Painel do Agente"
+        >
+          <McIcon name={fabOpen ? 'close' : 'dashboard'} size={22} />
+        </button>
+      </nav>
 
       {/* Área principal do Painel */}
       <main className="agent-panel__main">
@@ -530,23 +672,73 @@ export default function PanelPage({ section: propSection }) {
             <div className="agent-hero__cover-actions">
               <button
                 type="button"
-                className="agent-hero__cover-btn"
-                onClick={() => coverInputRef.current?.click()}
-                title="Personalizar imagem de capa"
+                className={`agent-theme-toggle ${panelTheme === 'dark' ? 'is-dark' : ''}`}
+                onClick={togglePanelTheme}
+                title={panelTheme === 'dark' ? 'Mudar para tema claro' : 'Mudar para tema escuro'}
+                aria-label={panelTheme === 'dark' ? 'Mudar para tema claro' : 'Mudar para tema escuro'}
               >
-                <McIcon name="camera" size={14} />
-                <span>Alterar capa</span>
+                <svg className="agent-theme-toggle__icon agent-theme-toggle__icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="4" />
+                  <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+                </svg>
+                <svg className="agent-theme-toggle__icon agent-theme-toggle__icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                </svg>
               </button>
-              {user?.profile?.coverUrl && (
+              <div className="agent-hero__cover-wrap">
                 <button
                   type="button"
-                  className="agent-hero__cover-btn agent-hero__cover-btn--ghost"
-                  onClick={handleResetCover}
-                  title="Voltar para a capa padrão"
+                  className="agent-hero__cover-btn"
+                  onClick={() => setCoverMenuOpen((v) => !v)}
+                  aria-expanded={coverMenuOpen}
+                  title="Opções da imagem de capa"
                 >
-                  Padrão
+                  <McIcon name="camera" size={14} />
+                  <span>Alterar capa</span>
                 </button>
-              )}
+
+                {coverMenuOpen && (
+                  <div className="agent-hero__cover-menu" role="menu" aria-label="Opções de capa">
+                    <button
+                      type="button"
+                      className="agent-hero__cover-menu-item"
+                      role="menuitem"
+                      onClick={() => {
+                        setCoverMenuOpen(false);
+                        coverInputRef.current?.click();
+                      }}
+                    >
+                      <McIcon name="add" size={14} />
+                      <span>Adicionar capa</span>
+                    </button>
+                    <button
+                      type="button"
+                      className="agent-hero__cover-menu-item"
+                      role="menuitem"
+                      onClick={() => {
+                        handleResetCover();
+                        setCoverMenuOpen(false);
+                      }}
+                    >
+                      <McIcon name="sliders" size={14} />
+                      <span>Capa padrão</span>
+                    </button>
+                    <button
+                      type="button"
+                      className="agent-hero__cover-menu-item agent-hero__cover-menu-item--danger"
+                      role="menuitem"
+                      disabled={!user?.profile?.coverUrl}
+                      onClick={() => {
+                        handleResetCover();
+                        setCoverMenuOpen(false);
+                      }}
+                    >
+                      <McIcon name="trash" size={14} />
+                      <span>Excluir capa</span>
+                    </button>
+                  </div>
+                )}
+              </div>
             </div>
           </div>
 

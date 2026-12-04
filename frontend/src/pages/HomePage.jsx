@@ -3,7 +3,8 @@ import { Link } from 'react-router-dom';
 import McIcon from '../components/McIcon';
 import EntityCard from '../components/EntityCard';
 import InteractiveMap from '../components/InteractiveMap';
-import { SunMotif, DuneWave, PalmDune, RegisterDuneCorner } from '../components/DuneDecor';
+import { SunMotif, DuneWave, DuneHeroTransition, RegisterDuneCorner } from '../components/DuneDecor';
+import { Skeleton, SkeletonMapPlaceholder } from '../components/Skeleton';
 import { INITIAL_CONFIG, findEntities } from '../services/api';
 
 export default function HomePage() {
@@ -14,21 +15,25 @@ export default function HomePage() {
   const [events, setEvents] = useState([]);
   const [spaces, setSpaces] = useState([]);
   const [projects, setProjects] = useState([]);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    setLoading(true);
     Promise.all([
       findEntities('opportunity'),
       findEntities('agent'),
       findEntities('event'),
       findEntities('space'),
       findEntities('project'),
-    ]).then(([opps, ags, evs, sps, prjs]) => {
-      setOpportunities(opps);
-      setAgents(ags);
-      setEvents(evs);
-      setSpaces(sps);
-      setProjects(prjs);
-    });
+    ])
+      .then(([opps, ags, evs, sps, prjs]) => {
+        setOpportunities(opps);
+        setAgents(ags);
+        setEvents(evs);
+        setSpaces(sps);
+        setProjects(prjs);
+      })
+      .finally(() => setLoading(false));
   }, []);
 
   return (
@@ -37,11 +42,26 @@ export default function HomePage() {
       <section className="home-header">
         <div className="home-header__media" aria-hidden="true">
           <img
-            src="/logo-desfocado.png"
+            src="/praia.png"
             alt=""
             className="home-header__photo"
             fetchpriority="high"
           />
+          <svg
+            className="home-header__media-wave"
+            viewBox="0 0 1440 90"
+            preserveAspectRatio="none"
+          >
+            <path
+              d="M0,26 C260,84 520,68 760,36 C1010,4 1230,66 1440,22 L1440,90 L0,90 Z"
+              fill="#e6d2a8"
+              opacity=".72"
+            />
+            <path
+              d="M0,48 C270,94 530,82 770,54 C1020,24 1235,78 1440,42 L1440,90 L0,90 Z"
+              fill="#fbf3e4"
+            />
+          </svg>
         </div>
         <SunMotif className="home-header__sun" />
 
@@ -51,7 +71,13 @@ export default function HomePage() {
               <span className="home-header__title-lead">Boas-vindas ao Mapa da Cultura de</span>
               <span className="home-header__title-main">Jijoca de Jericoacoara</span>
             </h1>
-            <p className="home-header__description">
+            <span className="home-header__divider" aria-hidden="true"><i /></span>
+            <p className="home-header__description home-header__description--short">
+              Plataforma municipal de mapeamento cultural de Jijoca de Jericoacoara - CE. Encontre e
+              cadastre agentes, editais, espaços, eventos e projetos de todas as comunidades do
+              município.
+            </p>
+            <p className="home-header__description home-header__description--full">
               Plataforma municipal de gestão e mapeamento cultural de Jijoca de Jericoacoara - CE,
               integrada ao Sistema Nacional de Informações e Indicadores Culturais (MinC). Aqui
               você encontra e cadastra agentes culturais, editais e oportunidades, espaços,
@@ -65,9 +91,6 @@ export default function HomePage() {
             </a>
           </div>
         </div>
-
-        <PalmDune className="home-header__palms" />
-        <DuneWave />
       </section>
 
       {/* 2. home-opportunities */}
@@ -97,6 +120,7 @@ export default function HomePage() {
 
       {/* 3. home-entities */}
       <section className="home-entities">
+        <DuneHeroTransition />
         <div className="home-entities__content">
           <div className="home-entities__content--header">
             <h2 className="section-title">
@@ -108,7 +132,7 @@ export default function HomePage() {
             </p>
           </div>
 
-          <div className="home-entities__content--cards">
+          <div className="home-entities__content--cards" aria-busy={loading}>
             {enabledEntities.opportunities && (
               <div className="card">
                 <div className="card__left">
@@ -120,9 +144,13 @@ export default function HomePage() {
                       <span className="title">Oportunidades</span>
                     </div>
                   </div>
-                  <span style={{ fontSize: '2rem', fontWeight: 800 }} className="opportunity__color">
-                    {opportunities.length} ativas
-                  </span>
+                  {loading ? (
+                    <Skeleton variant="title" dark width="96px" height="28px" />
+                  ) : (
+                    <span style={{ fontSize: '2rem', fontWeight: 800 }} className="opportunity__color mc-fade-in">
+                      {opportunities.length} ativas
+                    </span>
+                  )}
                 </div>
                 <div className="card__right">
                   <p>
@@ -149,9 +177,13 @@ export default function HomePage() {
                       <span className="title">Eventos</span>
                     </div>
                   </div>
-                  <span style={{ fontSize: '2rem', fontWeight: 800 }} className="event__color">
-                    {events.length} na agenda
-                  </span>
+                  {loading ? (
+                    <Skeleton variant="title" dark width="110px" height="28px" />
+                  ) : (
+                    <span style={{ fontSize: '2rem', fontWeight: 800 }} className="event__color mc-fade-in">
+                      {events.length} na agenda
+                    </span>
+                  )}
                 </div>
                 <div className="card__right">
                   <p>
@@ -178,9 +210,13 @@ export default function HomePage() {
                       <span className="title">Espaços</span>
                     </div>
                   </div>
-                  <span style={{ fontSize: '2rem', fontWeight: 800 }} className="space__color">
-                    {spaces.length} mapeados
-                  </span>
+                  {loading ? (
+                    <Skeleton variant="title" dark width="115px" height="28px" />
+                  ) : (
+                    <span style={{ fontSize: '2rem', fontWeight: 800 }} className="space__color mc-fade-in">
+                      {spaces.length} mapeados
+                    </span>
+                  )}
                 </div>
                 <div className="card__right">
                   <p>
@@ -207,9 +243,13 @@ export default function HomePage() {
                       <span className="title">Agentes</span>
                     </div>
                   </div>
-                  <span style={{ fontSize: '2rem', fontWeight: 800 }} className="agent__color">
-                    {agents.length} inscritos
-                  </span>
+                  {loading ? (
+                    <Skeleton variant="title" dark width="105px" height="28px" />
+                  ) : (
+                    <span style={{ fontSize: '2rem', fontWeight: 800 }} className="agent__color mc-fade-in">
+                      {agents.length} inscritos
+                    </span>
+                  )}
                 </div>
                 <div className="card__right">
                   <p>
@@ -230,6 +270,7 @@ export default function HomePage() {
 
       {/* 5. home-register */}
       <section className="home-register">
+        <DuneWave className="home-register__wave-top" />
         <div className="home-register__media" aria-hidden="true">
           <img
             src="/artesanato-bolsa.jpg"
@@ -284,8 +325,14 @@ export default function HomePage() {
             endereços, encontre-os aqui:
           </p>
         </div>
-        <div className="home-map__content">
-          <InteractiveMap entities={[...spaces, ...agents, ...events]} height={460} />
+        <div className="home-map__content" aria-busy={loading}>
+          {loading ? (
+            <SkeletonMapPlaceholder height="460px" />
+          ) : (
+            <div className="mc-fade-in">
+              <InteractiveMap entities={[...spaces, ...agents, ...events]} height={460} />
+            </div>
+          )}
         </div>
       </section>
 

@@ -4,6 +4,7 @@ import McIcon from '../components/McIcon';
 import EntityCard from '../components/EntityCard';
 import InteractiveMap from '../components/InteractiveMap';
 import CreateEntityModal from '../components/CreateEntityModal';
+import { SkeletonCardGrid } from '../components/Skeleton';
 import {
   CardCornerPetals,
   OpportunitiesBottomWave,
@@ -479,7 +480,9 @@ export default function SearchPage({ entityType = 'opportunity' }) {
                 />
               </div>
             ) : loading ? (
-              <div className="opp-panel-card__empty">Carregando {lowerPlural}...</div>
+              <div aria-busy="true" aria-label={`Carregando ${lowerPlural}`}>
+                <SkeletonCardGrid count={6} />
+              </div>
             ) : entities.length === 0 ? (
               <div className="opp-panel-card__empty">
                 <p>Nenhum registro encontrado para os filtros selecionados.</p>
@@ -701,11 +704,9 @@ export default function SearchPage({ entityType = 'opportunity' }) {
             {renderFilterFields()}
           </aside>
 
-          <section>
+          <section aria-busy={loading}>
             {loading ? (
-              <div className="entity-section-card">
-                Carregando {meta.pluralLabel.toLowerCase()}...
-              </div>
+              <SkeletonCardGrid count={6} />
             ) : entities.length === 0 ? (
               <div className="entity-section-card">
                 <h3>Nenhum resultado encontrado</h3>
