@@ -702,7 +702,17 @@ export function loginUser({ email, password }) {
   return sessionUser;
 }
 
-export function registerUser({ name, email, password }) {
+export function registerUser({
+  name,
+  email,
+  password,
+  accountType = 'visitor',
+  agentKind = 'individual',
+  area = '',
+  bio = '',
+  avatarUrl = '',
+  coverUrl = '',
+}) {
   const cleanName = (name || '').trim();
   const cleanEmail = (email || '').trim().toLowerCase();
   if (!cleanName || !cleanEmail || !password) {
@@ -728,6 +738,12 @@ export function registerUser({ name, email, password }) {
     name: cleanName,
     email: cleanEmail,
     password,
+    accountType,
+    agentKind,
+    area,
+    bio,
+    avatarUrl,
+    coverUrl,
   };
   users.push(newUser);
   localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(users));
@@ -739,9 +755,12 @@ export function registerUser({ name, email, password }) {
       id: newUser.id,
       name: newUser.name,
       email: newUser.email,
-      avatarUrl: '',
-      coverUrl: '',
-      bio: '',
+      accountType,
+      agentKind,
+      area,
+      avatarUrl,
+      coverUrl,
+      bio,
       singleUrl: `/agente/${newUser.id}`,
     },
   };

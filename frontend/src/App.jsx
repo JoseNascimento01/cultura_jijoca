@@ -2,6 +2,7 @@ import React from 'react';
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import MainHeader from './components/MainHeader';
 import MainFooter from './components/MainFooter';
+import PublicExploreFab from './components/PublicExploreFab';
 import HomePage from './pages/HomePage';
 import SearchPage from './pages/SearchPage';
 import EntitySinglePage from './pages/EntitySinglePage';
@@ -78,6 +79,7 @@ export default function App() {
         </Routes>
       </section>
       <MainFooter />
+      <PublicExploreFab />
     </BrowserRouter>
   );
 }

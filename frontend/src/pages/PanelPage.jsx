@@ -6,6 +6,7 @@ import CreateEntityModal from '../components/CreateEntityModal';
 import { Skeleton, SkeletonCardGrid } from '../components/Skeleton';
 import {
   ENTITY_META,
+  INITIAL_CONFIG,
   findEntities,
   getAuthUser,
   getOwnedEntities,
@@ -97,14 +98,29 @@ export default function PanelPage({ section: propSection }) {
     }
   };
 
-  const [profileForm, setProfileForm] = useState({
-    name: user?.profile?.name || '',
-    email: user?.profile?.email || '',
-    bio: user?.profile?.bio || 'Agente cultural atuante em Jijoca de Jericoacoara - CE.',
+  const areas = INITIAL_CONFIG.taxonomies?.area?.terms || ['Cultura Popular', 'Música', 'Artesanato'];
+
+  const buildProfileState = (u) => ({
+    name: u?.profile?.name || '',
+    email: u?.profile?.email || '',
+    agentKind: u?.profile?.agentKind || 'individual',
+    area: u?.profile?.area || areas[0] || 'Cultura Popular',
+    bio: u?.profile?.bio || 'Agente cultural atuante em Jijoca de Jericoacoara - CE.',
+    longDescription: u?.profile?.longDescription || '',
+    website: u?.profile?.website || '',
+    instagram: u?.profile?.instagram || '',
+    facebook: u?.profile?.facebook || '',
+    youtube: u?.profile?.youtube || '',
+    portfolioUrl: u?.profile?.portfolioUrl || '',
+    extraLinks: u?.profile?.extraLinks || '',
+    attachments: u?.profile?.attachments || [],
   });
+
+  const [profileForm, setProfileForm] = useState(() => buildProfileState(user));
 
   const avatarInputRef = useRef(null);
   const coverInputRef = useRef(null);
+  const filesInputRef = useRef(null);
 
   const sectionEntityType = {
     oportunidades: 'opportunity',
@@ -118,11 +134,7 @@ export default function PanelPage({ section: propSection }) {
     const syncAuth = () => {
       const current = getAuthUser();
       setUser(current);
-      setProfileForm({
-        name: current?.profile?.name || '',
-        email: current?.profile?.email || '',
-        bio: current?.profile?.bio || 'Agente cultural atuante em Jijoca de Jericoacoara - CE.',
-      });
+      setProfileForm(buildProfileState(current));
     };
     window.addEventListener('mc-auth-change', syncAuth);
     return () => window.removeEventListener('mc-auth-change', syncAuth);
@@ -195,12 +207,37 @@ export default function PanelPage({ section: propSection }) {
     const updated = updateAuthProfile({
       name: profileForm.name.trim() || user?.profile?.name,
       email: profileForm.email.trim() || user?.profile?.email,
+      agentKind: profileForm.agentKind,
+      area: profileForm.area,
       bio: profileForm.bio,
+      longDescription: profileForm.longDescription,
+      website: profileForm.website.trim(),
+      instagram: profileForm.instagram.trim(),
+      facebook: profileForm.facebook.trim(),
+      youtube: profileForm.youtube.trim(),
+      portfolioUrl: profileForm.portfolioUrl.trim(),
+      extraLinks: profileForm.extraLinks.trim(),
+      attachments: profileForm.attachments,
     });
     setUser(updated);
     setRegistrations(getUserRegistrations(updated));
     setProfileSaved(true);
     setTimeout(() => setProfileSaved(false), 3000);
+  };
+
+  const handleAttachmentUpload = (e) => {
+    const picked = Array.from(e.target.files || []).map((f) => ({
+      id: `${Date.now()}-${f.name}`,
+      name: f.name,
+      size: f.size,
+    }));
+    if (picked.length > 0) {
+      setProfileForm((prev) => ({
+        ...prev,
+        attachments: [...(prev.attachments || []), ...picked],
+      }));
+    }
+    e.target.value = '';
   };
 
   const userName = user?.profile?.name || 'Agente Cultural';
@@ -386,14 +423,136 @@ export default function PanelPage({ section: propSection }) {
                   onChange={(e) => setProfileForm({ ...profileForm, email: e.target.value })}
                 />
               </div>
+              <div className="agent-panel__field">
+                <label htmlFor="cfg-kind">Tipo de Agente</label>
+                <select
+                  id="cfg-kind"
+                  value={profileForm.agentKind}
+                  onChange={(e) => setProfileForm({ ...profileForm, agentKind: e.target.value })}
+                >
+                  <option value="individual">Individual</option>
+                  <option value="collective">Coletivo / Grupo</option>
+                </select>
+              </div>
+              <div className="agent-panel__field">
+                <label htmlFor="cfg-area">Área de Atuação</label>
+                <select
+                  id="cfg-area"
+                  value={profileForm.area}
+                  onChange={(e) => setProfileForm({ ...profileForm, area: e.target.value })}
+                >
+                  {areas.map((a) => (
+                    <option key={a} value={a}>
+                      {a}
+                    </option>
+                  ))}
+                </select>
+              </div>
               <div className="agent-panel__field agent-panel__field--full">
-                <label htmlFor="cfg-bio">Apresentação / Atuação Cultural</label>
+                <label htmlFor="cfg-bio">Descrição Curta / Apresentação</label>
                 <textarea
                   id="cfg-bio"
-                  rows={3}
+                  rows={2}
                   value={profileForm.bio}
                   onChange={(e) => setProfileForm({ ...profileForm, bio: e.target.value })}
                 />
+              </div>
+              <div className="agent-panel__field agent-panel__field--full">
+                <label htmlFor="cfg-long-desc">Descrição Longa / Trajetória Cultural</label>
+                <textarea
+                  id="cfg-long-desc"
+                  rows={4}
+                  placeholder="Detalhe sua trajetória, projetos realizados, premiações e atuação cultural..."
+                  value={profileForm.longDescription}
+                  onChange={(e) => setProfileForm({ ...profileForm, longDescription: e.target.value })}
+                />
+              </div>
+              <div className="agent-panel__field">
+                <label htmlFor="cfg-site">Site Oficial</label>
+                <input
+                  id="cfg-site"
+                  type="url"
+                  placeholder="https://seusite.com.br"
+                  value={profileForm.website}
+                  onChange={(e) => setProfileForm({ ...profileForm, website: e.target.value })}
+                />
+              </div>
+              <div className="agent-panel__field">
+                <label htmlFor="cfg-portfolio">Link do Portfólio</label>
+                <input
+                  id="cfg-portfolio"
+                  type="url"
+                  placeholder="https://drive.google.com/... ou Behance"
+                  value={profileForm.portfolioUrl}
+                  onChange={(e) => setProfileForm({ ...profileForm, portfolioUrl: e.target.value })}
+                />
+              </div>
+              <div className="agent-panel__field">
+                <label htmlFor="cfg-ig">Instagram</label>
+                <input
+                  id="cfg-ig"
+                  type="text"
+                  placeholder="@seuusuario"
+                  value={profileForm.instagram}
+                  onChange={(e) => setProfileForm({ ...profileForm, instagram: e.target.value })}
+                />
+              </div>
+              <div className="agent-panel__field">
+                <label htmlFor="cfg-fb">Facebook / YouTube</label>
+                <input
+                  id="cfg-fb"
+                  type="text"
+                  placeholder="Link ou @perfil"
+                  value={profileForm.facebook}
+                  onChange={(e) => setProfileForm({ ...profileForm, facebook: e.target.value })}
+                />
+              </div>
+              <div className="agent-panel__field agent-panel__field--full">
+                <label htmlFor="cfg-links">Outros Links (separados por vírgula)</label>
+                <input
+                  id="cfg-links"
+                  type="text"
+                  placeholder="https://..., https://..."
+                  value={profileForm.extraLinks}
+                  onChange={(e) => setProfileForm({ ...profileForm, extraLinks: e.target.value })}
+                />
+              </div>
+              <div className="agent-panel__field agent-panel__field--full">
+                <label>Arquivos e Anexos do Portfólio</label>
+                <input
+                  ref={filesInputRef}
+                  type="file"
+                  multiple
+                  hidden
+                  onChange={handleAttachmentUpload}
+                />
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', alignItems: 'center' }}>
+                  <button
+                    type="button"
+                    className="agent-panel__secondary-btn"
+                    onClick={() => filesInputRef.current?.click()}
+                  >
+                    <McIcon name="add" size={15} /> Adicionar arquivos
+                  </button>
+                  {(profileForm.attachments || []).map((att) => (
+                    <span key={att.id} className="mc-tag" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}>
+                      {att.name}
+                      <button
+                        type="button"
+                        aria-label={`Remover ${att.name}`}
+                        style={{ border: 'none', background: 'transparent', cursor: 'pointer', fontWeight: 700 }}
+                        onClick={() =>
+                          setProfileForm((prev) => ({
+                            ...prev,
+                            attachments: prev.attachments.filter((a) => a.id !== att.id),
+                          }))
+                        }
+                      >
+                        ×
+                      </button>
+                    </span>
+                  ))}
+                </div>
               </div>
             </div>
 
