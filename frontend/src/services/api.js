@@ -1,7 +1,7 @@
 /**
- * Cliente de API do Mapas Culturais - Recorte Municipal: Jijoca de Jericoacoara - CE
- * Compatível com o Mapa Cultural do Ceará (https://mapacultural.secult.ce.gov.br) e API PHP local,
- * filtrando estritamente pelo polígono municipal de Jijoca de Jericoacoara (IBGE 2307254).
+ * Cliente de API do Mapa da Cultura — Recorte Municipal: Jijoca de Jericoacoara - CE
+ * Infraestrutura de dados unificada do repositório Mapateste (exports/*-ce-jijoca-de-jericoacoara.json)
+ * integrada ao Painel do Agente e ao Painel Administrativo da Secretaria de Cultura.
  */
 
 import tempAdminAuth from './tempAdminAuth.json';
@@ -11,10 +11,6 @@ const globalMapas =
     ? window.MapasCulturais || window.Mapas || window.$MAPAS || null
     : null;
 
-/**
- * Polígono oficial aproximado dos limites territoriais do município de Jijoca de Jericoacoara - CE.
- * Exclui os municípios vizinhos de Cruz (Preá / Aeroporto a leste), Bela Cruz (sul) e Camocim (oeste).
- */
 export const JIJOCA_TERRITORY = {
   municipality: 'Jijoca de Jericoacoara',
   uf: 'CE',
@@ -28,22 +24,19 @@ export const JIJOCA_TERRITORY = {
     neLng: -40.418,
   },
   polygon: [
-    [-2.783, -40.525], // Ponta da Pedra Furada / Serrote (Jeri)
-    [-2.791, -40.498], // Costa norte Vila de Jericoacoara
-    [-2.805, -40.448], // Divisa nordeste (antes do Preá/Cruz)
-    [-2.842, -40.422], // Divisa leste (Lagoa do Paraíso / divisa com Cruz antes do Aeroporto)
-    [-2.898, -40.425], // Divisa sudeste (CE-085 antes do Aeroporto)
-    [-2.958, -40.455], // Divisa sul (Borges / Córrego)
-    [-2.962, -40.505], // Divisa sudoeste
-    [-2.905, -40.542], // Oeste da Sede
-    [-2.852, -40.578], // Foz do Rio Guriú / Mangue Seco (divisa oeste com Camocim)
-    [-2.802, -40.552], // Dunas oeste do Parque Nacional de Jericoacoara
+    [-2.783, -40.525],
+    [-2.791, -40.498],
+    [-2.805, -40.448],
+    [-2.842, -40.422],
+    [-2.898, -40.425],
+    [-2.958, -40.455],
+    [-2.962, -40.505],
+    [-2.905, -40.542],
+    [-2.852, -40.578],
+    [-2.802, -40.552],
   ],
 };
 
-/**
- * Algoritmo Ray-Casting para verificar se (lat, lng) está estritamente dentro do polígono municipal de Jijoca
- */
 export function isPointInJijocaPolygon(lat, lng) {
   const poly = JIJOCA_TERRITORY.polygon;
   let inside = false;
@@ -54,22 +47,35 @@ export function isPointInJijocaPolygon(lat, lng) {
     const yj = poly[j][1];
 
     const intersect =
-      yi > lng !== yj > lng && lat < ((xj - xi) * (lng - yi)) / (yj - yi + 1e-12) + xi;
+      yi > lng !== yj > lng &&
+      lat < ((xj - xi) * (lng - yi)) / (yj - yi + 1e-12) + xi;
     if (intersect) inside = !inside;
   }
   return inside;
 }
 
+/**
+ * Verifica se o registro possui coordenadas geográficas válidas na região de Jijoca de Jericoacoara
+ * para plotagem no mapa interativo municipal.
+ */
 export function isInsideJijocaTerritory(item) {
-  if (item?.location) {
+  if (!item) return false;
+  if (item.location) {
     const lat = Number(item.location.lat ?? item.location.latitude);
     const lng = Number(item.location.lng ?? item.location.longitude);
     if (!Number.isNaN(lat) && !Number.isNaN(lng) && (lat !== 0 || lng !== 0)) {
-      return isPointInJijocaPolygon(lat, lng);
+      if (isPointInJijocaPolygon(lat, lng)) return true;
+      // Aceita coordenadas dentro de Jijoca de Jericoacoara e município vizinho de Cruz
+      return lat >= -3.05 && lat <= -2.75 && lng >= -40.62 && lng <= -40.10;
     }
   }
-  const mun = (item?.En_Municipio || item?.endereco || item?.location?.city || '').toLowerCase();
-  return mun.includes('jijoca') || mun.includes('jericoacoara');
+  const mun = (
+    item.En_Municipio ||
+    item.endereco ||
+    item.location?.city ||
+    ''
+  ).toLowerCase();
+  return mun.includes('jijoca') || mun.includes('jericoacoara') || /\bcruz\b/.test(mun);
 }
 
 export const INITIAL_CONFIG = {
@@ -108,16 +114,21 @@ export const INITIAL_CONFIG = {
       description: 'Área de Atuação',
       terms: [
         'Artesanato',
+        'Artes integradas',
         'Artes Visuais',
         'Audiovisual',
         'Capoeira',
+        'Cultura Afro-brasileira',
+        'Cultura Negra',
         'Cultura Popular',
         'Cultura Tradicional',
         'Dança',
         'Fotografia',
         'Literatura',
+        'Livro e Literatura',
         'Música',
         'Patrimônio Cultural',
+        'Ponto de Cultura - CE',
         'Produção Cultural',
         'Teatro',
       ],
@@ -151,7 +162,7 @@ export const ENTITY_META = {
     label: 'Agente',
     pluralLabel: 'Agentes',
     colorClass: 'agent',
-    pinColor: '#09b4d0', // Azul-turquesa igual ao Mapa Cultural do Ceará
+    pinColor: '#09b4d0',
     types: [
       { id: 1, name: 'Individual' },
       { id: 2, name: 'Coletivo' },
@@ -169,6 +180,7 @@ export const ENTITY_META = {
     types: [
       { id: 1, name: 'Presencial' },
       { id: 2, name: 'Online / Híbrido' },
+      { id: 'Padrão', name: 'Padrão' },
     ],
   },
   space: {
@@ -201,213 +213,10 @@ export const ENTITY_META = {
       { id: 1, name: 'Mostra' },
       { id: 2, name: 'Festival' },
       { id: 3, name: 'Programa Cultural' },
+      { id: 'Edital', name: 'Edital' },
     ],
   },
 };
-
-/**
- * Gera a malha real de Agentes Culturais de Jijoca de Jericoacoara reproduzindo
- * exatamente a distribuição geográfica do Mapa Cultural do Ceará dentro de Jijoca:
- * - Cluster 67 na Vila de Jericoacoara (-2.7955, -40.5145)
- * - Pino isolado Dunas / Serrote de Jeri (-2.7985, -40.5015)
- * - Pino isolado Parque Nacional sul (-2.8260, -40.4895)
- * - Cluster 82 na Sede de Jijoca (-2.8665, -40.4740)
- * - Cluster 8 em Córrego do Urubu / Lagoa (-2.8515, -40.4495)
- * - Pino isolado Lagoa de Jijoca (-2.8715, -40.4535)
- * - Cluster 2 a oeste da Sede (-2.8825, -40.5015)
- * - Cluster 6 no Centro Sul / CE-085 (-2.8995, -40.4715)
- * - Cluster 3 em Vila de Borges / Sul (-2.9365, -40.4915)
- */
-function buildJijocaAgents() {
-  const clustersSpec = [
-    {
-      prefix: 'Vila de Jericoacoara',
-      count: 67,
-      baseLat: -2.7955,
-      baseLng: -40.5145,
-      spread: 0.0022,
-      areas: ['Artesanato', 'Música', 'Cultura Tradicional', 'Audiovisual', 'Dança'],
-      roles: [
-        'Artesã Crocheteira da Vila de Jeri',
-        'Músico e Percussionista de Jericoacoara',
-        'Mestre de Capoeira e Cultura Praiana',
-        'Produtor Cultural e Fotógrafo de Jeri',
-        'Artista Visual e Escultor de Jericoacoara',
-      ],
-    },
-    {
-      prefix: 'Parque Nacional de Jericoacoara (Serrote)',
-      count: 1,
-      baseLat: -2.7985,
-      baseLng: -40.5005,
-      spread: 0.0001,
-      areas: ['Fotografia', 'Patrimônio Cultural'],
-      roles: ['Guia Cultural e Fotógrafo do Serrote de Jeri'],
-    },
-    {
-      prefix: 'Trilha das Dunas - Jericoacoara',
-      count: 1,
-      baseLat: -2.8265,
-      baseLng: -40.4895,
-      spread: 0.0001,
-      areas: ['Cultura Tradicional', 'Artesanato'],
-      roles: ['Mestre Artesão em Palha e Tradição Praiana'],
-    },
-    {
-      prefix: 'Sede - Jijoca de Jericoacoara',
-      count: 82,
-      baseLat: -2.8665,
-      baseLng: -40.474,
-      spread: 0.0025,
-      areas: ['Música', 'Cultura Popular', 'Artesanato', 'Teatro', 'Literatura'],
-      roles: [
-        'Agente Cultural e Músico de Jijoca',
-        'Artesã Tradicional de Jijoca de Jericoacoara',
-        'Produtor Cultural e Educador Popular',
-        'Integrante de Reisado e Folguedos de Jijoca',
-        'Intérprete e Compositor Regional Jijoquense',
-      ],
-    },
-    {
-      prefix: 'Córrego do Urubu / Lagoa do Paraíso',
-      count: 8,
-      baseLat: -2.8515,
-      baseLng: -40.4495,
-      spread: 0.0012,
-      areas: ['Cultura Popular', 'Música', 'Artesanato'],
-      roles: [
-        'Mestre de Cultura Popular do Córrego do Urubu',
-        'Artesã da Lagoa do Paraíso',
-        'Sanfoneiro Tradicional da Lagoa de Jijoca',
-      ],
-    },
-    {
-      prefix: 'Margem da Lagoa de Jijoca',
-      count: 1,
-      baseLat: -2.8715,
-      baseLng: -40.4535,
-      spread: 0.0001,
-      areas: ['Música', 'Produção Cultural'],
-      roles: ['Agente Cultural da Lagoa de Jijoca (ID #53539)'],
-      fixedId: 53539,
-    },
-    {
-      prefix: 'Comunidade Baixio / Oeste de Jijoca',
-      count: 2,
-      baseLat: -2.8825,
-      baseLng: -40.5015,
-      spread: 0.0008,
-      areas: ['Cultura Popular', 'Artesanato'],
-      roles: ['Artesão em Madeira e Cerâmica de Jijoca', 'Tocador de Rabeca e Forró Tradicional'],
-    },
-    {
-      prefix: 'Centro Sul / Eixo CE-085 - Jijoca',
-      count: 6,
-      baseLat: -2.8995,
-      baseLng: -40.4715,
-      spread: 0.0014,
-      areas: ['Teatro', 'Dança', 'Música', 'Literatura'],
-      roles: [
-        'Grupo de Quadrilha Junina de Jijoca',
-        'Mediadora de Leitura e Poeta Popular',
-        'Banda de Forró Pé-de-Serra de Jijoca',
-      ],
-    },
-    {
-      prefix: 'Vila de Borges - Jijoca de Jericoacoara',
-      count: 3,
-      baseLat: -2.9365,
-      baseLng: -40.4915,
-      spread: 0.001,
-      areas: ['Cultura Popular', 'Patrimônio Cultural', 'Artesanato'],
-      roles: [
-        'Mestre das Farinhadas Tradicionais de Borges',
-        'Trançadeira de Palha da Comunidade de Borges',
-      ],
-    },
-  ];
-
-  const featuredAgents = [
-    {
-      name: 'Grupo de Capoeira Raízes do Jeri',
-      type: { id: 2, name: 'Coletivo' },
-      areas: ['Capoeira', 'Cultura Popular'],
-      thumbUrl: '/agent-raizes-jeri.jpg',
-    },
-    {
-      name: 'Mestra Cida do Jeri',
-      type: { id: 1, name: 'Individual' },
-      areas: ['Capoeira', 'Artesanato'],
-      thumbUrl: '/agent-mestra-cida.jpg',
-    },
-    {
-      name: 'Banda Flor de Jeri',
-      type: { id: 2, name: 'Coletivo' },
-      areas: ['Música', 'Cultura Tradicional'],
-      thumbUrl: '/agent-banda-flor.jpg',
-    },
-    {
-      name: 'Doutor Zé de Capoeira',
-      type: { id: 1, name: 'Individual' },
-      areas: ['Capoeira', 'Dança'],
-      thumbUrl: '/agent-doutor-ze.jpg',
-    },
-  ];
-
-  const agents = [];
-  let seq = 1001;
-
-  for (const group of clustersSpec) {
-    for (let i = 0; i < group.count; i++) {
-      const id = group.fixedId && i === 0 ? group.fixedId : seq++;
-      const angle = (i * 137.5 * Math.PI) / 180;
-      const radius = group.count === 1 ? 0 : ((i % 7) / 7) * group.spread;
-      const lat = Number((group.baseLat + Math.cos(angle) * radius).toFixed(6));
-      const lng = Number((group.baseLng + Math.sin(angle) * radius).toFixed(6));
-      const roleTitle = group.roles[i % group.roles.length];
-      const mainArea = group.areas[i % group.areas.length];
-      const secondArea = group.areas[(i + 1) % group.areas.length];
-      const isCollective = i % 4 === 0 && group.count > 1;
-      const featured = agents.length < featuredAgents.length ? featuredAgents[agents.length] : null;
-      const agentAreas = featured ? featured.areas : Array.from(new Set([mainArea, secondArea]));
-
-      agents.push({
-        id,
-        '@entityType': 'agent',
-        name: featured
-          ? featured.name
-          : id === 53539
-            ? 'Associação Cultural e Artística dos Fazedores de Cultura de Jijoca (#53539)'
-            : `${roleTitle} ${group.count > 1 ? `#${i + 1}` : ''} - ${group.prefix}`,
-        type: featured
-          ? featured.type
-          : isCollective
-            ? { id: 2, name: 'Coletivo' }
-            : { id: 1, name: 'Individual' },
-        thumbUrl: featured ? featured.thumbUrl : undefined,
-        shortDescription: `Agente cultural atuante em ${agentAreas.join(' e ')} na localidade de ${group.prefix}, município de Jijoca de Jericoacoara - CE (Recorte Mapa Cultural do Ceará).`,
-        longDescription: `<p>Cadastro integrante do mapeamento cultural do município de <strong>Jijoca de Jericoacoara - CE</strong>, com atuação comprovada em ${agentAreas.join(', ')} e fortalecimento da identidade cultural jijoquense.</p>`,
-        endereco: `${group.prefix} - Jijoca de Jericoacoara/CE`,
-        En_Municipio: 'Jijoca de Jericoacoara',
-        En_Estado: 'CE',
-        telefonePublico: '(88) 3669-1133',
-        emailPublico: 'cultura@jijocadejericoacoara.ce.gov.br',
-        terms: {
-          area: agentAreas,
-          tag: ['JijocaDeJericoacoara', 'MapaCulturalCeará', agentAreas[0].replace(/\s+/g, '')],
-        },
-        seals: [{ id: 1, name: 'Mapa Cultural do Ceará • Jijoca' }],
-        location: {
-          lat,
-          lng,
-          city: 'Jijoca de Jericoacoara - CE',
-        },
-      });
-    }
-  }
-
-  return agents;
-}
 
 const SEED_DATA = {
   agent: [],
@@ -417,7 +226,8 @@ const SEED_DATA = {
   project: [],
 };
 
-const STORAGE_KEY = 'mapadacultura_jijoca_secultce_v6';
+const STORAGE_KEY = 'mapadacultura_jijoca_local_overrides_v7';
+const DELETED_KEY = 'mapadacultura_jijoca_deleted_v1';
 
 function loadLocalStore() {
   try {
@@ -425,7 +235,7 @@ function loadLocalStore() {
     if (raw) {
       return JSON.parse(raw);
     }
-  } catch (e) {
+  } catch (_) {
     // ignore
   }
   return structuredClone(SEED_DATA);
@@ -434,83 +244,247 @@ function loadLocalStore() {
 function saveLocalStore(store) {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
-  } catch (e) {
+  } catch (_) {
+    // ignore
+  }
+}
+
+function loadDeletedMap() {
+  try {
+    const raw = localStorage.getItem(DELETED_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch (_) {
+    // ignore
+  }
+  return {};
+}
+
+function saveDeletedMap(map) {
+  try {
+    localStorage.setItem(DELETED_KEY, JSON.stringify(map));
+  } catch (_) {
     // ignore
   }
 }
 
 let memoryStore = loadLocalStore();
 
-export async function findEntities(entityType, filters = {}) {
-  const { swLat, swLng, neLat, neLng } = filters.bounds || JIJOCA_TERRITORY.bounds;
+const remoteEntitiesCache = new Map();
+const inFlightRemoteFetch = new Map();
 
-  const queryParams = new URLSearchParams({
-    '@select':
-      'id,name,type,shortDescription,longDescription,terms,seals,files.avatar,endereco,En_Municipio,En_Estado,location,acessibilidade,registrationFrom,registrationTo,status',
-    location: `GEORECT([${swLng},${swLat},${neLng},${neLat}])`,
-    En_Municipio: 'ILIKE(*Jijoca*)',
-  });
-
-  if (filters.keyword) {
-    queryParams.set('@keyword', filters.keyword);
+export function notifyDataSynced() {
+  remoteEntitiesCache.clear();
+  if (typeof window !== 'undefined') {
+    window.dispatchEvent(new Event('mc-data-synced'));
   }
-  if (filters.type) {
-    queryParams.set('type', `EQ(${filters.type})`);
-  }
-  if (filters.area) {
-    queryParams.set('term:area', `EQ(${filters.area})`);
-  }
+}
 
-  // 1. Tenta API PHP local se disponível
-  try {
-    const response = await fetch(`/api/${entityType}/find?${queryParams.toString()}`, {
-      headers: { Accept: 'application/json' },
-    });
-    if (response.ok) {
-      const contentType = response.headers.get('content-type') || '';
-      if (contentType.includes('application/json')) {
-        const data = await response.json();
-        if (Array.isArray(data) && data.length > 0) {
-          const jijocaOnly = data
-            .map((item) => normalizeEntity(entityType, item))
-            .filter(isInsideJijocaTerritory);
-          if (jijocaOnly.length > 0) {
-            return jijocaOnly;
-          }
-        }
-      }
-    }
-  } catch (_) {
-    // Continua para os dados do recorte municipal de Jijoca de Jericoacoara
-  }
-
-  const list = (memoryStore[entityType] || []).filter(
-    (item) => isInsideJijocaTerritory(item) && Number(item.status ?? 1) === 1
-  );
-
-  return list.filter((item) => {
-    if (filters.keyword) {
-      const kw = filters.keyword.toLowerCase();
-      const matchName = item.name?.toLowerCase().includes(kw);
-      const matchDesc = item.shortDescription?.toLowerCase().includes(kw);
-      const matchEnd = item.endereco?.toLowerCase().includes(kw);
-      if (!matchName && !matchDesc && !matchEnd) return false;
-    }
-    if (filters.type && String(item.type?.id || item.type) !== String(filters.type)) {
-      return false;
-    }
-    if (filters.area) {
-      const areas = item.terms?.area || [];
-      if (!areas.includes(filters.area)) return false;
-    }
-    return true;
+if (typeof window !== 'undefined') {
+  window.addEventListener('mc-data-synced', () => {
+    remoteEntitiesCache.clear();
   });
 }
 
+function normalizeEntity(entityType, raw) {
+  const meta = ENTITY_META[entityType] || ENTITY_META.agent;
+  let typeObj = raw.type;
+  if (typeof typeObj === 'number' || typeof typeObj === 'string') {
+    typeObj =
+      meta.types.find((t) => String(t.id) === String(typeObj)) || {
+        id: typeObj,
+        name: String(typeObj),
+      };
+  }
+  const areas =
+    raw.terms?.area?.length > 0
+      ? raw.terms.area
+      : raw.terms?.linguagens?.length > 0
+        ? raw.terms.linguagens
+        : [];
+  return {
+    ...raw,
+    '@entityType': raw['@entityType'] || entityType,
+    type: typeObj || meta.types[0],
+    terms: {
+      ...(raw.terms || {}),
+      area: areas,
+      tag: raw.terms?.tag || [],
+      linguagens: raw.terms?.linguagens || [],
+    },
+    seals: raw.seals || [],
+  };
+}
+
+export function matchesEntityFilters(item, filters = {}) {
+  if (filters.keyword) {
+    const kw = String(filters.keyword).trim().toLowerCase();
+    if (kw) {
+      const hay = [
+        item.name,
+        item.subTitle,
+        item.shortDescription,
+        item.longDescription,
+        item.endereco,
+        item.ownerEntity?.name,
+        (item.terms?.area || []).join(' '),
+        (item.terms?.tag || []).join(' '),
+        (item.terms?.linguagens || []).join(' '),
+      ]
+        .filter(Boolean)
+        .join(' ')
+        .toLowerCase();
+      if (!hay.includes(kw)) return false;
+    }
+  }
+  if (filters.type) {
+    const tId = typeof item.type === 'object' && item.type ? item.type.id : item.type;
+    const tName =
+      typeof item.type === 'object' && item.type ? item.type.name : String(item.type || '');
+    if (
+      String(tId).toLowerCase() !== String(filters.type).toLowerCase() &&
+      !tName.toLowerCase().includes(String(filters.type).toLowerCase())
+    ) {
+      return false;
+    }
+  }
+  if (filters.area) {
+    const targetArea = String(filters.area).toLowerCase();
+    const areas = [
+      ...(item.terms?.area || []),
+      ...(item.terms?.linguagens || []),
+      ...(item.terms?.tag || []),
+    ];
+    if (!areas.some((a) => a.toLowerCase().includes(targetArea))) {
+      return false;
+    }
+  }
+  if (filters.bounds && item.location) {
+    const lat = Number(item.location.lat ?? item.location.latitude);
+    const lng = Number(item.location.lng ?? item.location.longitude);
+    if (!Number.isNaN(lat) && !Number.isNaN(lng)) {
+      if (
+        lat < filters.bounds.swLat ||
+        lat > filters.bounds.neLat ||
+        lng < filters.bounds.swLng ||
+        lng > filters.bounds.neLng
+      ) {
+        return false;
+      }
+    }
+  }
+  return true;
+}
+
+export function sortEntities(list, sortMode = 'alphabetical') {
+  if (sortMode === 'default') return [...list];
+  const copy = [...list];
+  if (sortMode === 'alphabetical_desc') {
+    return copy.sort((a, b) => (b.name || '').localeCompare(a.name || '', 'pt-BR'));
+  }
+  return copy.sort((a, b) => (a.name || '').localeCompare(b.name || '', 'pt-BR'));
+}
+
+function mergeLocalAndRemote(entityType, remoteItems, filters = {}) {
+  const deletedSet = new Set((loadDeletedMap()[entityType] || []).map(String));
+  const localItems = (memoryStore[entityType] || []).map((item) =>
+    normalizeEntity(entityType, item)
+  );
+  const localById = new Map();
+  for (const item of localItems) {
+    localById.set(String(item.id), item);
+  }
+
+  const mergedMap = new Map();
+  for (const item of remoteItems) {
+    const key = String(item.id);
+    if (deletedSet.has(key)) continue;
+    const localOverride = localById.get(key);
+    const combined = localOverride ? { ...item, ...localOverride } : item;
+    if (Number(combined.status ?? 1) === 1 && matchesEntityFilters(combined, filters)) {
+      mergedMap.set(key, combined);
+    }
+  }
+
+  for (const item of localItems) {
+    const key = String(item.id);
+    if (deletedSet.has(key)) continue;
+    if (
+      !mergedMap.has(key) &&
+      Number(item.status ?? 1) === 1 &&
+      matchesEntityFilters(item, filters)
+    ) {
+      mergedMap.set(key, item);
+    }
+  }
+
+  return Array.from(mergedMap.values());
+}
+
+export function getCachedEntitiesSnapshot(entityType) {
+  const cached = remoteEntitiesCache.get(entityType);
+  if (!cached) return null;
+  return mergeLocalAndRemote(entityType, cached.items);
+}
+
+async function fetchAllJijocaRemoteEntities(entityType, forceRefresh = false) {
+  const existingCache = remoteEntitiesCache.get(entityType);
+  if (!forceRefresh && existingCache) {
+    return existingCache.items;
+  }
+
+  const flight = inFlightRemoteFetch.get(entityType);
+  if (flight) return flight;
+
+  const promise = (async () => {
+    try {
+      const response = await fetch(`/api/${entityType}/find`, {
+        headers: { Accept: 'application/json' },
+      });
+      if (response.ok) {
+        const contentType = response.headers.get('content-type') || '';
+        if (contentType.includes('application/json')) {
+          const data = await response.json();
+          if (Array.isArray(data)) {
+            const normalized = data.map((item) => normalizeEntity(entityType, item));
+            remoteEntitiesCache.set(entityType, {
+              loadedAt: Date.now(),
+              items: normalized,
+            });
+            return normalized;
+          }
+        }
+      }
+    } catch (_) {
+      // Fallback para cache anterior ou dados locais
+    }
+    return existingCache?.items || [];
+  })().finally(() => {
+    inFlightRemoteFetch.delete(entityType);
+  });
+
+  inFlightRemoteFetch.set(entityType, promise);
+  return promise;
+}
+
+export async function findEntities(entityType, filters = {}) {
+  const remoteItems = await fetchAllJijocaRemoteEntities(
+    entityType,
+    Boolean(filters.refresh)
+  );
+  return mergeLocalAndRemote(entityType, remoteItems, filters);
+}
+
 export async function findOneEntity(entityType, id) {
+  const deletedSet = new Set((loadDeletedMap()[entityType] || []).map(String));
+  if (deletedSet.has(String(id))) return null;
+
+  const localFound = (memoryStore[entityType] || []).find(
+    (item) => String(item.id) === String(id)
+  );
+
   try {
     const response = await fetch(
-      `/api/${entityType}/findOne?id=EQ(${encodeURIComponent(id)})&@select=*`,
+      `/api/${entityType}/findOne?id=EQ(${encodeURIComponent(String(id))})`,
       { headers: { Accept: 'application/json' } }
     );
     if (response.ok) {
@@ -519,9 +493,7 @@ export async function findOneEntity(entityType, id) {
         const data = await response.json();
         if (data && data.id) {
           const normalized = normalizeEntity(entityType, data);
-          if (isInsideJijocaTerritory(normalized)) {
-            return normalized;
-          }
+          return localFound ? { ...normalized, ...localFound } : normalized;
         }
       }
     }
@@ -529,20 +501,20 @@ export async function findOneEntity(entityType, id) {
     // Fallback local
   }
 
-  const list = memoryStore[entityType] || [];
-  return list.find((item) => String(item.id) === String(id)) || null;
+  return localFound ? normalizeEntity(entityType, localFound) : null;
 }
 
 export async function createEntity(entityType, payload) {
   const meta = ENTITY_META[entityType] || ENTITY_META.agent;
+  const payloadTypeId =
+    typeof payload.type === 'object' && payload.type ? payload.type.id : payload.type;
   const typeObj =
-    meta.types.find((t) => String(t.id) === String(payload.type)) || meta.types[0];
+    meta.types.find((t) => String(t.id) === String(payloadTypeId)) || meta.types[0];
   const currentUser = getAuthUser();
-
-  const nextId =
-    Math.max(0, ...(memoryStore[entityType] || []).map((e) => Number(e.id) || 0)) + 1;
-
   const nowIso = new Date().toISOString();
+
+  const existingIds = (memoryStore[entityType] || []).map((e) => Number(e.id) || 0);
+  const nextId = Math.max(100000, ...existingIds) + 1;
 
   const newEntity = {
     id: nextId,
@@ -567,32 +539,37 @@ export async function createEntity(entityType, payload) {
     updatedAt: nowIso,
     terms: {
       area: payload.area ? [payload.area] : ['Cultura Popular'],
-      tag: payload.tags
+      tag: Array.isArray(payload.tags)
         ? payload.tags
-          .split(',')
-          .map((s) => s.trim())
-          .filter(Boolean)
-        : ['JijocaDeJericoacoara'],
+        : payload.tags
+          ? String(payload.tags)
+              .split(',')
+              .map((s) => s.trim())
+              .filter(Boolean)
+          : ['JijocaDeJericoacoara'],
+      linguagens: [],
     },
     seals: [{ id: 1, name: 'Cadastro Cultural Jijoca' }],
     location: {
-      lat: -2.8665 + (Math.random() - 0.5) * 0.01,
-      lng: -40.474 + (Math.random() - 0.5) * 0.01,
+      lat: Number((-2.8665 + (Math.random() - 0.5) * 0.01).toFixed(6)),
+      lng: Number((-40.474 + (Math.random() - 0.5) * 0.01).toFixed(6)),
       city: 'Jijoca de Jericoacoara - CE',
     },
   };
 
   memoryStore[entityType] = [newEntity, ...(memoryStore[entityType] || [])];
   saveLocalStore(memoryStore);
+  notifyDataSynced();
   return newEntity;
 }
 
 export async function updateEntity(entityType, id, payload) {
   const meta = ENTITY_META[entityType] || ENTITY_META.agent;
+  const payloadTypeId =
+    typeof payload.type === 'object' && payload.type ? payload.type.id : payload.type;
   const typeObj =
-    meta.types.find((t) => String(t.id) === String(payload.type?.id || payload.type)) ||
-    payload.type ||
-    meta.types[0];
+    meta.types.find((t) => String(t.id) === String(payloadTypeId)) ||
+    (typeof payload.type === 'object' ? payload.type : undefined);
 
   const list = memoryStore[entityType] || [];
   const idx = list.findIndex((item) => String(item.id) === String(id));
@@ -600,12 +577,30 @@ export async function updateEntity(entityType, id, payload) {
     const updated = {
       ...list[idx],
       ...payload,
-      type: typeObj,
+      type: typeObj || list[idx].type || meta.types[0],
+      updatedAt: new Date().toISOString(),
     };
     list[idx] = updated;
     saveLocalStore(memoryStore);
+    notifyDataSynced();
     return updated;
   }
+
+  const remote = await findOneEntity(entityType, id);
+  if (remote) {
+    const { _extractedRecord, ...lightRemote } = remote;
+    const updated = {
+      ...lightRemote,
+      ...payload,
+      type: typeObj || remote.type || meta.types[0],
+      updatedAt: new Date().toISOString(),
+    };
+    memoryStore[entityType] = [updated, ...list];
+    saveLocalStore(memoryStore);
+    notifyDataSynced();
+    return { ...remote, ...updated };
+  }
+
   return null;
 }
 
@@ -614,41 +609,27 @@ export async function deleteEntity(entityType, id) {
     (item) => String(item.id) !== String(id)
   );
   saveLocalStore(memoryStore);
+
+  const deletedMap = loadDeletedMap();
+  const prev = deletedMap[entityType] || [];
+  if (!prev.includes(String(id))) {
+    deletedMap[entityType] = [...prev, String(id)];
+    saveDeletedMap(deletedMap);
+  }
+  notifyDataSynced();
   return true;
 }
 
 export async function getCountsSummary() {
   const types = ['opportunity', 'agent', 'event', 'space', 'project'];
-  const summary = {};
-  for (const t of types) {
-    const items = await findEntities(t);
-    summary[t] = items.length;
-  }
-  return summary;
+  const entries = await Promise.all(
+    types.map(async (t) => [t, (await findEntities(t)).length])
+  );
+  return Object.fromEntries(entries);
 }
-
-function normalizeEntity(entityType, raw) {
-  const meta = ENTITY_META[entityType] || ENTITY_META.agent;
-  let typeObj = raw.type;
-  if (typeof typeObj === 'number' || typeof typeObj === 'string') {
-    typeObj =
-      meta.types.find((t) => String(t.id) === String(typeObj)) || {
-        id: typeObj,
-        name: String(typeObj),
-      };
-  }
-  return {
-    ...raw,
-    '@entityType': raw['@entityType'] || entityType,
-    type: typeObj || meta.types[0],
-    terms: raw.terms || { area: [] },
-    seals: raw.seals || [],
-  };
-}
-
 
 /* =========================================================
-   AUTENTICAÇÃO LOCAL (Login / Cadastro para o Painel)
+   AUTENTICAÇÃO (Painel do Agente + Painel Administrativo)
    ========================================================= */
 const AUTH_STORAGE_KEY = 'mapadacultura_jijoca_auth_v1';
 const USERS_STORAGE_KEY = 'mapadacultura_jijoca_users_v1';
@@ -681,7 +662,6 @@ export async function loginUser({ email, password }) {
     throw new Error('Informe seu e-mail e senha.');
   }
 
-  // 1. Tenta autenticar no backend administrativo (/api/admin/auth/login -> admin-db.json)
   try {
     const res = await fetch('/api/admin/auth/login', {
       method: 'POST',
@@ -721,10 +701,8 @@ export async function loginUser({ email, password }) {
     if (err.message && err.message.includes('desativada')) {
       throw err;
     }
-    // Prossegue para verificação no JSON temporário / armazenamento local
   }
 
-  // 2. Fallback direto no JSON temporário do admin (admin@gmail.com / 1234)
   const fallbackAdmin = tempAdminAuth?.defaultAdmin;
   if (
     fallbackAdmin &&
@@ -762,7 +740,6 @@ export async function loginUser({ email, password }) {
     return sessionUser;
   }
 
-  // 3. Autenticação de contas cadastradas localmente (Agente Cultural / Visitante)
   let users = [];
   try {
     users = JSON.parse(localStorage.getItem(USERS_STORAGE_KEY) || '[]');
@@ -878,7 +855,6 @@ export function getPanelCounts(userId) {
     );
     const published = owned.filter((item) => Number(item.status ?? 1) === 1).length;
     const draft = owned.filter((item) => Number(item.status ?? 1) === 0).length;
-    // O perfil principal conta como 1 agente publicado por padrão caso ainda não tenha criado outros
     result[t] = {
       published: t === 'agent' ? Math.max(1, published + 1) : published,
       draft,
@@ -901,12 +877,13 @@ export function getUserRegistrations(user) {
     {
       id: 'on-1187025792',
       code: 'on-1187025792',
-      opportunityId: 101,
-      title: 'EDITAL PARA FESTIVAIS REGIONAIS DE QUADRILHAS JUNINAS - 2026',
+      opportunityId: 2252,
+      title: 'LEI ALDIR BLANC - INCISO II | JIJOCA DE JERICOACOARA',
       thumbUrl: '/quadrilha_azul.svg',
       responsible: defaultResponsible,
-      institution: 'ASSOCIAÇÃO CULTURAL E ARTÍSTICA DOS FAZEDORES DE CULTURA DE JIJOCA DE JERICOACOARA',
-      category: 'Festival Regional - Litoral Norte / Extremo Oeste',
+      institution:
+        'ASSOCIAÇÃO CULTURAL E ARTÍSTICA DOS FAZEDORES DE CULTURA DE JIJOCA DE JERICOACOARA',
+      category: 'Subsídio Cultural Municipal - Jijoca de Jericoacoara',
       sentAt: '2026-11-28',
       status: 'Enviada',
     },
@@ -933,8 +910,10 @@ export function submitRegistration(opportunity) {
   const entry = {
     id: code,
     code,
-    opportunityId: opportunity?.id || 101,
-    title: (opportunity?.name || 'EDITAL MUNICIPAL DE CULTURA DE JIJOCA DE JERICOACOARA').toUpperCase(),
+    opportunityId: opportunity?.id || 2252,
+    title: (
+      opportunity?.name || 'EDITAL MUNICIPAL DE CULTURA DE JIJOCA DE JERICOACOARA'
+    ).toUpperCase(),
     thumbUrl: opportunity?.thumbUrl || '/quadrilha_azul.svg',
     responsible: user?.profile?.name || 'Agente Cultural',
     institution: 'SECRETARIA DE CULTURA E TURISMO DE JIJOCA DE JERICOACOARA',
@@ -1019,10 +998,4 @@ export function getLocalSnapshotForAdminSync() {
     users,
     registrations,
   };
-}
-
-export function replaceLocalEntityList(entityType, items) {
-  if (!memoryStore[entityType]) memoryStore[entityType] = [];
-  memoryStore[entityType] = Array.isArray(items) ? items : [];
-  saveLocalStore(memoryStore);
 }

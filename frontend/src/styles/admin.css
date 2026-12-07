@@ -412,12 +412,21 @@
   right: 0;
   top: calc(100% + 8px);
   min-width: 260px;
+  max-width: min(320px, calc(100vw - 32px));
+  max-height: 70vh;
+  overflow-y: auto;
   background: #fffdf9;
   border: 1px solid #dfd2b9;
   border-radius: 12px;
   box-shadow: 0 12px 30px rgba(42, 33, 24, 0.14);
   padding: 8px;
-  z-index: 60;
+  z-index: 120;
+  box-sizing: border-box;
+}
+
+.adm-dropdown--align-left {
+  left: 0;
+  right: auto;
 }
 
 .adm-dropdown__head {
@@ -831,14 +840,26 @@
 /* ---------- Linha Inferior: Pendências + Atividades Recentes ---------- */
 .adm-bottom-grid {
   display: grid;
-  grid-template-columns: 1.75fr 1fr;
+  grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
   gap: 16px;
   align-items: start;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.adm-bottom-grid > .adm-panel-card {
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
 }
 
 .adm-table-wrap {
   width: 100%;
+  max-width: 100%;
   overflow-x: auto;
+  box-sizing: border-box;
 }
 
 .adm-table {
@@ -971,6 +992,14 @@
   gap: 11px;
   padding-bottom: 12px;
   border-bottom: 1px solid #efe6d5;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.adm-activity-item > div {
+  flex: 1;
+  min-width: 0;
 }
 
 .adm-activity-item:last-child {
@@ -1001,12 +1030,16 @@
   font-weight: 600;
   color: #241f18;
   line-height: 1.35;
+  overflow-wrap: break-word;
+  word-break: break-word;
 }
 
 .adm-activity-item__time {
   font-size: 0.74rem;
   color: #7c6f5c;
   margin-top: 2px;
+  overflow-wrap: break-word;
+  word-break: break-word;
 }
 
 /* ---------- Barra de Ferramentas dos Módulos ---------- */
@@ -1276,5 +1309,99 @@
 
   .adm-barchart__xlabels {
     font-size: 0.68rem;
+  }
+}
+
+/* Mobile (< 768px): Pendências Administrativas em cards empilhados e zero overflow */
+@media (max-width: 767px) {
+  .adm-main,
+  .adm-bottom-grid,
+  .adm-panel-card {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  .adm-bottom-grid .adm-table-wrap {
+    overflow-x: hidden;
+  }
+
+  .adm-bottom-grid .adm-table,
+  .adm-bottom-grid .adm-table tbody {
+    display: block;
+    width: 100%;
+  }
+
+  .adm-bottom-grid .adm-table thead {
+    display: none;
+  }
+
+  .adm-bottom-grid .adm-table tbody tr {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+    padding: 12px 0;
+    border-bottom: 1px solid #efe6d5;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .adm-bottom-grid .adm-table tbody tr:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .adm-bottom-grid .adm-table td {
+    display: block;
+    padding: 0;
+    border-bottom: none;
+    font-size: 0.82rem;
+    color: #5c4f3e;
+    min-width: 0;
+  }
+
+  .adm-bottom-grid .adm-table td:first-child {
+    flex: 1 1 100%;
+    width: 100%;
+    color: #241f18;
+    font-size: 0.9rem;
+  }
+
+  .adm-bottom-grid .adm-table td:first-child strong {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    overflow-wrap: break-word;
+    word-break: break-word;
+    line-height: 1.35;
+  }
+
+  .adm-bottom-grid .adm-table td:last-child {
+    flex: 1 1 100%;
+    width: 100%;
+    padding-top: 4px;
+  }
+
+  .adm-bottom-grid .adm-row-actions {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+}
+
+@media (max-width: 639px) {
+  .adm-dropdown--notif {
+    position: fixed;
+    top: var(--adm-notif-top, 72px);
+    left: 16px;
+    right: 16px;
+    width: auto;
+    min-width: 0;
+    max-width: calc(100vw - 32px);
+    max-height: 70vh;
+    overflow-y: auto;
+    z-index: 120;
   }
 }

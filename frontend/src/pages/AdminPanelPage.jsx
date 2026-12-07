@@ -314,6 +314,8 @@ export default function AdminPanelPage() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [globalQuery, setGlobalQuery] = useState('');
   const [notifOpen, setNotifOpen] = useState(false);
+  const [notifAlignLeft, setNotifAlignLeft] = useState(false);
+  const [notifMobileTop, setNotifMobileTop] = useState(72);
   const [exportOpen, setExportOpen] = useState(false);
   const [toast, setToast] = useState('');
 
@@ -323,6 +325,8 @@ export default function AdminPanelPage() {
 
   // Estado de módulos de entidades
   const [moduleItems, setModuleItems] = useState([]);
+  const [modulePage, setModulePage] = useState(1);
+  const [recentRecordsFallback, setRecentRecordsFallback] = useState([]);
   const [loadingModule, setLoadingModule] = useState(false);
   const [statusFilter, setStatusFilter] = useState('all');
   const [localityFilter, setLocalityFilter] = useState('');
@@ -376,9 +380,36 @@ export default function AdminPanelPage() {
       if (notifRef.current && !notifRef.current.contains(e.target)) setNotifOpen(false);
       if (exportRef.current && !exportRef.current.contains(e.target)) setExportOpen(false);
     };
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        setNotifOpen(false);
+        setExportOpen(false);
+      }
+    };
     document.addEventListener('mousedown', onOutside);
-    return () => document.removeEventListener('mousedown', onOutside);
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', onOutside);
+      document.removeEventListener('keydown', onKeyDown);
+    };
   }, []);
+
+  useEffect(() => {
+    if (!notifOpen) return;
+    const updateNotifPosition = () => {
+      if (!notifRef.current) return;
+      const rect = notifRef.current.getBoundingClientRect();
+      setNotifAlignLeft(rect.right < 320);
+      setNotifMobileTop(Math.max(56, Math.round(rect.bottom + 8)));
+    };
+    updateNotifPosition();
+    window.addEventListener('resize', updateNotifPosition);
+    window.addEventListener('scroll', updateNotifPosition, true);
+    return () => {
+      window.removeEventListener('resize', updateNotifPosition);
+      window.removeEventListener('scroll', updateNotifPosition, true);
+    };
+  }, [notifOpen]);
 
   // Validação de acesso no cliente + backend
   useEffect(() => {
@@ -416,6 +447,24 @@ export default function AdminPanelPage() {
     try {
       const data = await fetchAdminOverview(q);
       setOverview(data);
+      if ((data?.pendingItems || []).length === 0) {
+        const [ags, evs, sps, opps] = await Promise.all([
+          fetchAdminEntities('agent', { q }),
+          fetchAdminEntities('event', { q }),
+          fetchAdminEntities('space', { q }),
+          fetchAdminEntities('opportunity', { q }),
+        ]);
+        const combined = [...opps, ...evs, ...sps, ...ags.slice(0, 12)]
+          .sort(
+            (a, b) =>
+              new Date(b.updatedAt || b.createdAt || 0).getTime() -
+              new Date(a.updatedAt || a.createdAt || 0).getTime()
+          )
+          .slice(0, 6);
+        setRecentRecordsFallback(combined);
+      } else {
+        setRecentRecordsFallback([]);
+      }
     } catch (err) {
       showToast(err.message || 'Falha ao carregar indicadores.');
     } finally {
@@ -459,6 +508,10 @@ export default function AdminPanelPage() {
     if (!sessionState.allowed) return;
     refreshOverview(globalQuery);
   }, [sessionState.allowed, globalQuery]);
+
+  useEffect(() => {
+    setModulePage(1);
+  }, [activeModule, statusFilter, localityFilter, globalQuery]);
 
   useEffect(() => {
     if (!sessionState.allowed) return;
@@ -897,13 +950,71 @@ export default function AdminPanelPage() {
                 </thead>
                 <tbody>
                   {pendingItems.length === 0 ? (
-                    <tr>
-                      <td colSpan={6} className="adm-empty">
-                        {loadingOverview
-                          ? 'Carregando pendências...'
-                          : 'Nenhum cadastro pendente de aprovação no momento.'}
-                      </td>
-                    </tr>
+                    recentRecordsFallback.length > 0 ? (
+                      recentRecordsFallback.map((rec) => {
+                        const eType = rec['@entityType'] || 'agent';
+                        const typeLabels = {
+                          agent: 'Agentes',
+                          event: 'Eventos',
+                          space: 'Espaços',
+                          project: 'Projetos',
+                          opportunity: 'Editais',
+                        };
+                        const singlePaths = {
+                          agent: '/agente',
+                          event: '/evento',
+                          space: '/espaco',
+                          project: '/projeto',
+                          opportunity: '/oportunidade',
+                        };
+                        return (
+                          <tr key={`${eType}-${rec.id}`}>
+                            <td>
+                              <strong>{rec.name}</strong>
+                            </td>
+                            <td>{typeLabels[eType] || eType}</td>
+                            <td>{rec.locality || 'Sede de Jijoca'}</td>
+                            <td>{formatPtDate(rec.createdAt)}</td>
+                            <td>
+                              <span className="adm-badge adm-badge--approved">Publicado</span>
+                            </td>
+                            <td>
+                              <div className="adm-row-actions">
+                                <button
+                                  type="button"
+                                  className="adm-btn-ghost"
+                                  onClick={() =>
+                                    setDetailModal({
+                                      ...rec,
+                                      entityType: eType,
+                                      typeLabel: typeLabels[eType] || eType,
+                                      area: (rec.terms?.area || [])[0] || '',
+                                    })
+                                  }
+                                >
+                                  Detalhes
+                                </button>
+                                <Link
+                                  to={`${singlePaths[eType]}/${rec.id}`}
+                                  className="adm-btn-approve"
+                                  style={{ textDecoration: 'none' }}
+                                >
+                                  Abrir
+                                </Link>
+                              </div>
+                            </td>
+                          </tr>
+                        );
+                      })
+                    ) : (
+                      <tr>
+                        <td colSpan={6} className="adm-empty">
+                          {loadingOverview
+                            ? 'Carregando pendências...'
+                            : 'Nenhum cadastro pendente de aprovação no momento.'}
+                        </td>
+                      </tr>
+                    )
                   ) : (
                     pendingItems.slice(0, 8).map((item) => (
                       <tr key={`${item.entityType}-${item.id}`}>
@@ -1007,6 +1118,13 @@ export default function AdminPanelPage() {
       project: '/projeto',
       opportunity: '/oportunidade',
     };
+    const PAGE_SIZE = 25;
+    const totalPages = Math.max(1, Math.ceil(moduleItems.length / PAGE_SIZE));
+    const safePage = Math.min(modulePage, totalPages);
+    const pagedItems = moduleItems.slice(
+      (safePage - 1) * PAGE_SIZE,
+      safePage * PAGE_SIZE
+    );
 
     return (
       <div className="adm-panel-card">
@@ -1179,16 +1297,45 @@ export default function AdminPanelPage() {
                     </td>
                   </tr>
                 ) : (
-                  moduleItems.map((item) => {
+                  pagedItems.map((item) => {
                     const st = Number(item.status ?? 1);
+                    const thumb = item.thumbUrl || item.files?.avatar?.url || '';
                     return (
                       <tr key={item.id}>
                         <td>#{item.id}</td>
                         <td>
-                          <strong>{item.name}</strong>
+                          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                            {thumb ? (
+                              <img
+                                src={thumb}
+                                alt=""
+                                referrerPolicy="no-referrer"
+                                onError={(e) => {
+                                  e.currentTarget.style.display = 'none';
+                                }}
+                                style={{
+                                  width: 34,
+                                  height: 34,
+                                  borderRadius: '50%',
+                                  objectFit: 'cover',
+                                  flexShrink: 0,
+                                  border: '1px solid #dfd3bc',
+                                }}
+                                loading="lazy"
+                              />
+                            ) : null}
+                            <div>
+                              <strong>{item.name}</strong>
+                              {item.endereco && (
+                                <div style={{ fontSize: '0.74rem', color: '#6f6250' }}>
+                                  {item.endereco}
+                                </div>
+                              )}
+                            </div>
+                          </div>
                         </td>
                         <td>{item.type?.name || 'Padrão'}</td>
-                        <td>{(item.terms?.area || []).join(', ') || '—'}</td>
+                        <td>{(item.terms?.area || []).slice(0, 3).join(', ') || '—'}</td>
                         <td>{item.locality || 'Sede de Jijoca'}</td>
                         <td>{formatPtDate(item.createdAt)}</td>
                         <td>
@@ -1215,6 +1362,20 @@ export default function AdminPanelPage() {
                                 Aprovar
                               </button>
                             )}
+                            <button
+                              type="button"
+                              className="adm-btn-ghost"
+                              onClick={() =>
+                                setDetailModal({
+                                  ...item,
+                                  entityType: activeEntityType,
+                                  typeLabel: currentNav.label,
+                                  area: (item.terms?.area || []).join(', '),
+                                })
+                              }
+                            >
+                              Detalhes
+                            </button>
                             {st === 1 && (
                               <Link
                                 to={`${singleRouteMap[activeEntityType]}/${item.id}`}
@@ -1255,6 +1416,48 @@ export default function AdminPanelPage() {
                 )}
               </tbody>
             </table>
+
+            {moduleItems.length > PAGE_SIZE && (
+              <div
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  padding: '14px 10px 4px',
+                  fontSize: '0.82rem',
+                  color: '#5b4e3d',
+                  flexWrap: 'wrap',
+                  gap: 10,
+                }}
+              >
+                <span>
+                  Exibindo {(safePage - 1) * PAGE_SIZE + 1}–
+                  {Math.min(safePage * PAGE_SIZE, moduleItems.length)} de{' '}
+                  <strong>{moduleItems.length}</strong> registros reais
+                </span>
+                <div className="adm-row-actions">
+                  <button
+                    type="button"
+                    className="adm-btn-ghost"
+                    disabled={safePage <= 1}
+                    onClick={() => setModulePage((p) => Math.max(1, p - 1))}
+                  >
+                    ← Anterior
+                  </button>
+                  <span style={{ padding: '0 8px', fontWeight: 700 }}>
+                    Página {safePage} de {totalPages}
+                  </span>
+                  <button
+                    type="button"
+                    className="adm-btn-ghost"
+                    disabled={safePage >= totalPages}
+                    onClick={() => setModulePage((p) => Math.min(totalPages, p + 1))}
+                  >
+                    Próxima →
+                  </button>
+                </div>
+              </div>
+            )}
           </div>
         )}
       </div>
@@ -1810,7 +2013,7 @@ export default function AdminPanelPage() {
       </aside>
 
       {/* CONTEÚDO PRINCIPAL */}
-      <main className="adm-main">
+      <div className="adm-main">
         <MainDecorWaves />
 
         <div className="adm-content-wrap">
@@ -1863,12 +2066,21 @@ export default function AdminPanelPage() {
                   onClick={() => setNotifOpen((v) => !v)}
                   aria-label="Notificações administrativas"
                   aria-expanded={notifOpen}
+                  aria-haspopup="true"
+                  aria-controls="adm-notif-popover"
                 >
                   <AdminOutlineIcon name="bell" size={19} />
                   {notifications.length > 0 && <span className="adm-icon-btn__dot" />}
                 </button>
                 {notifOpen && (
-                  <div className="adm-dropdown" role="menu">
+                  <div
+                    className={`adm-dropdown adm-dropdown--notif ${
+                      notifAlignLeft ? 'adm-dropdown--align-left' : ''
+                    }`}
+                    style={{ '--adm-notif-top': `${notifMobileTop}px` }}
+                    id="adm-notif-popover"
+                    role="menu"
+                  >
                     <div className="adm-dropdown__head">
                       Notificações ({notifications.length})
                     </div>
@@ -1941,7 +2153,7 @@ export default function AdminPanelPage() {
           {activeModule === 'relatorios' && renderReports()}
           {activeModule === 'auditoria' && renderAudit()}
         </div>
-      </main>
+      </div>
 
       {/* MODAL CRIAR / EDITAR ENTIDADE */}
       {entityModal && (
@@ -1957,12 +2169,12 @@ export default function AdminPanelPage() {
         />
       )}
 
-      {/* MODAL DE DETALHES DA PENDÊNCIA */}
+      {/* MODAL DE DETALHES DO CADASTRO */}
       {detailModal && (
         <div className="adm-modal-backdrop" role="dialog" aria-modal="true">
           <div className="adm-modal">
             <div className="adm-modal__head">
-              <h3>Detalhes do Cadastro</h3>
+              <h3>Detalhes do Registro #{detailModal.id}</h3>
               <button type="button" className="adm-btn-ghost" onClick={() => setDetailModal(null)}>
                 ✕
               </button>
@@ -1974,26 +2186,71 @@ export default function AdminPanelPage() {
               </div>
               <div className="adm-field">
                 <label>Módulo / Categoria</label>
-                <div>{detailModal.typeLabel} {detailModal.area ? `• ${detailModal.area}` : ''}</div>
+                <div>
+                  {detailModal.typeLabel}
+                  {detailModal.type?.name ? ` • ${detailModal.type.name}` : ''}
+                  {detailModal.area ? ` • ${detailModal.area}` : ''}
+                </div>
               </div>
               <div className="adm-field">
-                <label>Localidade</label>
-                <div>{detailModal.locality} ({detailModal.endereco || 'Jijoca de Jericoacoara - CE'})</div>
+                <label>Localidade e Endereço</label>
+                <div>{detailModal.locality} — {detailModal.endereco || 'Jijoca de Jericoacoara - CE'}</div>
               </div>
+              {(detailModal.telefonePublico || detailModal.emailPublico) && (
+                <div className="adm-field">
+                  <label>Contato Público</label>
+                  <div>
+                    {[detailModal.telefonePublico, detailModal.emailPublico]
+                      .filter(Boolean)
+                      .join(' • ')}
+                  </div>
+                </div>
+              )}
+              {(detailModal.registrationFrom || detailModal.registrationTo) && (
+                <div className="adm-field">
+                  <label>Período de Inscrição</label>
+                  <div>
+                    {formatPtDate(detailModal.registrationFrom)} até{' '}
+                    {formatPtDate(detailModal.registrationTo)}
+                  </div>
+                </div>
+              )}
               <div className="adm-field">
-                <label>Data de Envio</label>
+                <label>Data de Registro</label>
                 <div>{formatPtDate(detailModal.createdAt)}</div>
               </div>
               <div className="adm-field">
                 <label>Descrição</label>
                 <div>{detailModal.shortDescription || 'Sem descrição complementar informada.'}</div>
               </div>
+              {detailModal.linkOriginal && (
+                <div className="adm-field">
+                  <a
+                    href={detailModal.linkOriginal}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="adm-btn-ghost"
+                    style={{ alignSelf: 'flex-start' }}
+                  >
+                    ↗ Ver registro original no Mapa Cultural do Ceará
+                  </a>
+                </div>
+              )}
             </div>
             <div className="adm-modal__foot">
               <button type="button" className="adm-btn-ghost" onClick={() => setDetailModal(null)}>
                 Fechar
               </button>
-              {hasPerm('entities.approve') && (
+              {hasPerm('entities.approve') && Number(detailModal.status ?? 1) === 1 && (
+                <button
+                  type="button"
+                  className="adm-btn-ghost"
+                  onClick={() => handleSetPendingEntity(detailModal.entityType, detailModal.id, 0)}
+                >
+                  Mover p/ Revisão
+                </button>
+              )}
+              {hasPerm('entities.approve') && Number(detailModal.status ?? 1) !== 1 && (
                 <>
                   <button
                     type="button"

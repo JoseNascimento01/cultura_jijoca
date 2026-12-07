@@ -108,47 +108,74 @@ export function PalmDune({ className = '' }) {
 }
 
 /** Dunas e coqueiros no canto inferior direito da seção de cadastro. */
-export function RegisterDuneCorner({ className = '' }) {
+export function RegisterEmbroideryCorner({ className = '' }) {
   return (
     <svg
-      className={`register-dune-corner ${className}`}
-      viewBox="0 0 680 180"
-      preserveAspectRatio="none"
+      className={`register-embroidery-corner ${className}`}
+      viewBox="0 0 240 150"
+      fill="none"
       aria-hidden="true"
       focusable="false"
     >
-      {/* Dunas suaves subindo para a direita */}
+      {/* Caule principal em ponto haste */}
       <path
-        d="M0 180 C180 175 340 120 490 95 C570 82 635 88 680 105 L680 180 Z"
-        fill="#d6bc8b"
-        opacity="0.85"
+        d="M228 140 C192 118 156 104 114 96 C82 90 54 96 26 112"
+        stroke="#1D4B2C"
+        strokeWidth="2.4"
+        strokeLinecap="round"
+        strokeDasharray="6 3"
       />
       <path
-        d="M80 180 C250 165 410 112 555 88 C610 79 652 84 680 96 L680 180 Z"
-        fill="#708948"
-        opacity="0.9"
+        d="M174 112 C164 86 154 64 136 42"
+        stroke="#1D4B2C"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeDasharray="5 3"
       />
-      <path
-        d="M210 180 C360 155 495 110 610 92 C642 87 665 90 680 98 L680 180 Z"
-        fill="#396032"
-      />
-      {/* Coqueiros estilizados à direita */}
-      <g stroke="#2d5027" strokeWidth="3.5" strokeLinecap="round" fill="none">
-        <path d="M555 128 C553 108 550 92 544 76" />
-        <path d="M606 112 C608 86 614 64 622 42" />
-        <path d="M648 118 C650 98 655 82 662 66" />
+      {/* Folhinhas em ponto cheio verde-musgo */}
+      <g fill="#2F5D3A" stroke="#1D4B2C" strokeWidth="1.2">
+        <path d="M188 122 C176 110 176 96 190 92 C198 104 198 114 188 122 Z" />
+        <path d="M158 106 C142 98 138 84 148 76 C160 84 164 96 158 106 Z" />
+        <path d="M124 98 C108 86 106 72 118 66 C128 76 130 88 124 98 Z" />
+        <path d="M90 96 C78 82 80 68 92 66 C100 76 98 88 90 96 Z" />
+        <path d="M152 72 C138 64 136 50 146 44 C156 52 158 64 152 72 Z" />
+        <path d="M166 84 C178 72 192 70 198 80 C188 90 176 90 166 84 Z" />
+        <path d="M110 104 C98 116 84 120 76 112 C86 102 98 100 110 104 Z" />
+        <path d="M150 114 C140 128 126 134 118 126 C128 114 140 110 150 114 Z" />
       </g>
-      <g fill="#3f6a34">
-        {/* Copa 1 (esquerda) */}
-        <path d="M544 76c-14-6-26-4-34 2 11-2 22-1 34-2Zm0 0c12-9 24-11 33-6-10 1-21 2-33 6Zm0 0c-6-12-4-22 3-28-2 9-2 18-3 28Zm0 0c-14 2-24 9-28 17 8-6 17-12 28-17Zm0 0c12 2 22 8 27 16-8-6-16-11-27-16Z" />
-        {/* Copa 2 (central maior) */}
-        <path d="M622 42c-18-8-34-5-44 3 14-3 29-2 44-3Zm0 0c16-11 31-13 42-6-13 1-27 2-42 6Zm0 0c-7-15-4-28 5-35-3 12-4 23-5 35Zm0 0c-18 3-31 12-36 22 10-8 22-16 36-22Zm0 0c15 3 28 10 34 20-10-8-21-14-34-20Zm0 0c4-14 14-24 25-27-9 7-17 16-25 27Z" />
-        {/* Copa 3 (direita) */}
-        <path d="M662 66c-13-6-24-4-31 2 10-2 20-1 31-2Zm0 0c11-8 22-10 30-5-9 1-19 2-30 5Zm0 0c-5-11-3-20 3-25-2 8-2 16-3 25Zm0 0c-12 2-21 8-25 15 7-5 15-10 25-15Z" />
+      {/* Nervuras sutis em ponto alinhavo */}
+      <g stroke="#F3E9D8" strokeWidth="1" strokeLinecap="round" opacity="0.75">
+        <path d="M188 116 L189 98" />
+        <path d="M154 100 L149 83" />
+        <path d="M122 92 L119 73" />
+        <path d="M90 90 L91 73" />
+      </g>
+      {/* Pequenas flores bordadas em terracota */}
+      <g fill="#A64B2A">
+        {/* Flor superior */}
+        <circle cx="132" cy="34" r="5" />
+        <circle cx="141" cy="39" r="5" />
+        <circle cx="137" cy="48" r="5" />
+        <circle cx="127" cy="48" r="5" />
+        <circle cx="123" cy="39" r="5" />
+        <circle cx="132" cy="42" r="3.4" fill="#F3E9D8" />
+        {/* Flor esquerda */}
+        <circle cx="24" cy="108" r="4.2" />
+        <circle cx="31" cy="113" r="4.2" />
+        <circle cx="28" cy="121" r="4.2" />
+        <circle cx="19" cy="121" r="4.2" />
+        <circle cx="16" cy="113" r="4.2" />
+        <circle cx="24" cy="115" r="2.8" fill="#F3E9D8" />
+        {/* Botões terracota */}
+        <circle cx="206" cy="106" r="4" />
+        <circle cx="174" cy="54" r="3.5" />
+        <circle cx="64" cy="86" r="3.2" />
       </g>
     </svg>
   );
 }
+
+export const RegisterDuneCorner = RegisterEmbroideryCorner;
 
 /**
  * Arte em estilo Xilogravura / Cordel (papel envelhecido) para o banner superior de Oportunidades.

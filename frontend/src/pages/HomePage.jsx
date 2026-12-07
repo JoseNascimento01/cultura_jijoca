@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import McIcon from '../components/McIcon';
 import EntityCard from '../components/EntityCard';
@@ -17,8 +17,8 @@ export default function HomePage() {
   const [projects, setProjects] = useState([]);
   const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    setLoading(true);
+  const loadAll = useCallback((showSkeleton = true) => {
+    if (showSkeleton) setLoading(true);
     Promise.all([
       findEntities('opportunity'),
       findEntities('agent'),
@@ -35,6 +35,23 @@ export default function HomePage() {
       })
       .finally(() => setLoading(false));
   }, []);
+
+  useEffect(() => {
+    loadAll(true);
+    const handleSync = () => loadAll(false);
+    window.addEventListener('mc-data-synced', handleSync);
+
+    if (
+      window.location.hash === '#home-map' ||
+      new URLSearchParams(window.location.search).get('tab') === 'map'
+    ) {
+      requestAnimationFrame(() => {
+        document.getElementById('home-map')?.scrollIntoView({ behavior: 'smooth' });
+      });
+    }
+
+    return () => window.removeEventListener('mc-data-synced', handleSync);
+  }, [loadAll]);
 
   return (
     <div className="home-page">
@@ -92,31 +109,6 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-
-      {/* 2. home-opportunities */}
-      {enabledEntities.opportunities && opportunities.length > 0 && (
-        <section className="home-opportunities">
-          <div className="home-opportunities__header">
-            <div className="home-opportunities__heading">
-              <h2 className="section-title section-title--bar">Oportunidades do momento</h2>
-              <p className="section-description">
-                Cadastre-se, participe de editais e oportunidades e concorra aos benefícios sem
-                sair de casa
-              </p>
-            </div>
-            <Link to="/oportunidades" className="button button--outline-dark button--rounded">
-              Ver todas as oportunidades <McIcon name="chevron" size={18} />
-            </Link>
-          </div>
-          <div className="home-opportunities__content">
-            <div className="cards-grid cards-grid--featured">
-              {opportunities.slice(0, 2).map((opp) => (
-                <EntityCard key={opp.id} entity={opp} variant="featured" />
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
 
       {/* 3. home-entities */}
       <section className="home-entities">
@@ -313,8 +305,10 @@ export default function HomePage() {
           </div>
         </div>
 
-        <RegisterDuneCorner className="home-register__dunes" />
+        <RegisterDuneCorner className="home-register__embroidery-corner" />
       </section>
+
+      <div className="home-embroidery-divider" aria-hidden="true" />
 
       {/* 6. home-map */}
       <section className="home-map" id="home-map">
@@ -330,7 +324,10 @@ export default function HomePage() {
             <SkeletonMapPlaceholder height="460px" />
           ) : (
             <div className="mc-fade-in">
-              <InteractiveMap entities={[...spaces, ...agents, ...events]} height={460} />
+              <InteractiveMap
+                entities={[...spaces, ...agents, ...events, ...projects]}
+                height={460}
+              />
             </div>
           )}
         </div>

@@ -77,7 +77,11 @@ export default function MainHeader() {
     location.pathname.startsWith('/search/opportunities');
   const isAgentsTheme =
     location.pathname.startsWith('/agente') ||
+    location.pathname.startsWith('/agent/single') ||
     location.pathname.startsWith('/search/agents');
+  const isAgentPanelRoute =
+    location.pathname.startsWith('/painel') ||
+    location.pathname.startsWith('/panel');
   const isEventsTheme =
     location.pathname.startsWith('/evento') ||
     location.pathname.startsWith('/search/events');
@@ -108,6 +112,10 @@ export default function MainHeader() {
     navigate('/login');
   };
 
+  const isAdminAccount =
+    ['admin', 'gestor', 'avaliador'].includes(authUser?.role) ||
+    authUser?.profile?.email?.toLowerCase() === 'admin@gmail.com';
+
   const renderUserDropdown = () => {
     if (!menuOpen || !authUser?.isLoggedIn) return null;
     return (
@@ -115,8 +123,12 @@ export default function MainHeader() {
         <Link to="/painel/configuracoes-privacidade" className="mc-user-dropdown__item" role="menuitem">
           <span>Perfil e Privacidade</span>
         </Link>
-        <Link to="/painel" className="mc-user-dropdown__item" role="menuitem">
-          <span>Painel do Agente</span>
+        <Link
+          to={isAdminAccount ? '/painel/admin' : '/painel'}
+          className="mc-user-dropdown__item"
+          role="menuitem"
+        >
+          <span>{isAdminAccount ? 'Painel Administrativo' : 'Painel do Agente'}</span>
         </Link>
 
         <div className="mc-user-dropdown__divider" role="separator" />
@@ -136,7 +148,7 @@ export default function MainHeader() {
   return (
     <header
       ref={mobileMenuRef}
-      className={`main-header ${headerHidden ? 'main-header--hidden-mobile' : ''} ${isOpportunitiesTheme ? 'main-header--opportunities' : ''} ${isAgentsTheme ? 'main-header--agents' : ''} ${isEventsTheme ? 'main-header--events' : ''} ${isSpacesTheme ? 'main-header--spaces' : ''} ${isProjectsTheme ? 'main-header--projects' : ''}`}
+      className={`main-header ${headerHidden ? 'main-header--hidden-mobile' : ''} ${isOpportunitiesTheme ? 'main-header--opportunities' : ''} ${isAgentsTheme ? 'main-header--agents' : ''} ${isAgentPanelRoute ? 'main-header--agent-panel' : ''} ${isEventsTheme ? 'main-header--events' : ''} ${isSpacesTheme ? 'main-header--spaces' : ''} ${isProjectsTheme ? 'main-header--projects' : ''}`}
       id="main-header"
     >
       <div className="main-header__content">
@@ -357,9 +369,9 @@ export default function MainHeader() {
                 <McIcon name="agent-1" size={18} />
                 <span>Perfil e Privacidade</span>
               </Link>
-              <Link to="/painel" className="mc-mobile-drawer__link">
+              <Link to={isAdminAccount ? '/painel/admin' : '/painel'} className="mc-mobile-drawer__link">
                 <McIcon name="dashboard" size={18} />
-                <span>Painel do Agente</span>
+                <span>{isAdminAccount ? 'Painel Administrativo' : 'Painel do Agente'}</span>
               </Link>
               <button type="button" className="mc-mobile-drawer__link mc-mobile-drawer__logout" onClick={handleLogout}>
                 <McIcon name="logout" size={18} />

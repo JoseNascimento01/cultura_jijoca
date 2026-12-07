@@ -1,0 +1,2565 @@
+{
+  "metadata": {
+    "fonte": "https://mapacultural.secult.ce.gov.br",
+    "categoria": "eventos",
+    "categoriaTitulo": "Eventos",
+    "entidadeApi": "event",
+    "uf": "CE",
+    "ufNome": "Ceará",
+    "cidade": "Jijoca de Jericoacoara",
+    "arquivo": "eventos-ce-jijoca-de-jericoacoara.json",
+    "extraidoEm": "2026-12-04T17:03:41.945Z",
+    "totalRegistros": 10
+  },
+  "registros": [
+    {
+      "id": 4387,
+      "categoria": "eventos",
+      "nome": "Noite Cultural",
+      "subtitulo": "Ala 2019",
+      "tipo": "Padrão",
+      "status": 1,
+      "descricaoCurta": "Noite Cultural promovida pela quadrilha Lagoa Azul.",
+      "descricaoLonga": null,
+      "atuacao": {
+        "areas": [],
+        "linguagens": [
+          "Dança",
+          "Cultura Tradicional"
+        ],
+        "tags": [],
+        "todas": [
+          "Dança",
+          "Cultura Tradicional"
+        ]
+      },
+      "imagens": {
+        "avatarGrande": "https://mapacultural.secult.ce.gov.br/files/event/4387/file/866486/blob-2-20321fcce5d390581e6b294278b7e143.png",
+        "avatarMedia": "https://mapacultural.secult.ce.gov.br/files/event/4387/file/866486/blob-2-e22b88d0ef4c8ebedec3c3b7d9eb224d.png",
+        "capa": "https://mapacultural.secult.ce.gov.br/files/event/4387/file/866484/blob-2265edf998a42ac71ccb6737f4ee57ec.png",
+        "galeria": [],
+        "galeriaDetalhes": [],
+        "principal": "https://mapacultural.secult.ce.gov.br/files/event/4387/file/866486/blob-2-20321fcce5d390581e6b294278b7e143.png"
+      },
+      "videos": [],
+      "anexos": [],
+      "anexosDetalhes": [],
+      "endereco": {
+        "completo": null,
+        "logradouro": null,
+        "numero": null,
+        "complemento": null,
+        "bairro": null,
+        "cep": null,
+        "municipio": "Jijoca de Jericoacoara",
+        "estado": "CE",
+        "pais": null
+      },
+      "geolocalizacao": {
+        "latitude": -2.7956223,
+        "longitude": -40.5142274,
+        "regiao": null,
+        "mesorregiao": null,
+        "microrregiao": null,
+        "codigoIbgeMunicipio": null
+      },
+      "contatos": {
+        "emailPublico": null,
+        "emailPrivado": null,
+        "telefonePublico": null,
+        "telefone1": null,
+        "telefone2": null
+      },
+      "redesSociais": {
+        "site": null,
+        "facebook": null,
+        "instagram": null,
+        "twitter": null,
+        "youtube": null,
+        "linkedin": null,
+        "spotify": null,
+        "pinterest": null
+      },
+      "detalhes": {
+        "criadoEm": "2019-04-18 18:02:47.000000",
+        "atualizadoEm": "2019-04-18 18:03:53.000000",
+        "inscricoesDe": null,
+        "inscricoesAte": null,
+        "horario": null,
+        "capacidade": null,
+        "classificacaoEtaria": "Livre",
+        "preco": null,
+        "valor": null,
+        "acessibilidade": null,
+        "acessibilidadeFisica": null,
+        "traducaoLibras": null,
+        "descricaoSonora": null,
+        "nomeCompleto": null,
+        "nomeSocial": null,
+        "escolaridade": null,
+        "genero": null,
+        "raca": null,
+        "comunidadesTradicional": null,
+        "artista": null,
+        "organizador": null,
+        "publico": null,
+        "ocorrencias": []
+      },
+      "responsavel": {
+        "id": 29800,
+        "nome": "Arraiá Lagoa Azul",
+        "municipio": "Jijoca de Jericoacoara",
+        "estado": "CE",
+        "url": "https://mapacultural.secult.ce.gov.br/agente/29800/"
+      },
+      "responsaveis": [
+        {
+          "id": 29800,
+          "nome": "Arraiá Lagoa Azul",
+          "papel": "Responsável principal",
+          "municipio": "Jijoca de Jericoacoara",
+          "estado": "CE",
+          "url": "https://mapacultural.secult.ce.gov.br/agente/29800/"
+        }
+      ],
+      "agenda": [],
+      "vinculos": {
+        "projeto": null,
+        "objetoTipo": null,
+        "objetoId": null,
+        "pai": null,
+        "espacos": [],
+        "eventos": [],
+        "projetos": [],
+        "oportunidades": []
+      },
+      "linkOriginal": "https://mapacultural.secult.ce.gov.br/evento/4387/",
+      "dadosCompletosApi": {
+        "id": 4387,
+        "name": "Noite Cultural",
+        "shortDescription": "Noite Cultural promovida pela quadrilha Lagoa Azul.",
+        "longDescription": "",
+        "rules": null,
+        "createTimestamp": {
+          "date": "2019-04-18 18:02:47.000000",
+          "timezone_type": 3,
+          "timezone": "America/Fortaleza"
+        },
+        "status": 1,
+        "updateTimestamp": {
+          "date": "2019-04-18 18:03:53.000000",
+          "timezone_type": 3,
+          "timezone": "America/Fortaleza"
+        },
+        "owner": {
+          "id": 29800,
+          "name": "Arraiá Lagoa Azul",
+          "location": {
+            "latitude": "-2.7956223",
+            "longitude": "-40.5142274"
+          },
+          "En_Estado": "CE",
+          "En_Municipio": "Jijoca de Jericoacoara",
+          "singleUrl": "https://mapacultural.secult.ce.gov.br/agente/29800/"
+        },
+        "project": null,
+        "subTitle": "Ala 2019",
+        "classificacaoEtaria": "Livre",
+        "occurrences": [],
+        "@files:header": {
+          "url": "https://mapacultural.secult.ce.gov.br/files/event/4387/blob.png"
+        },
+        "@files:header.header": {
+          "url": "https://mapacultural.secult.ce.gov.br/files/event/4387/file/866484/blob-2265edf998a42ac71ccb6737f4ee57ec.png"
+        },
+        "@files:avatar": {
+          "url": "https://mapacultural.secult.ce.gov.br/files/event/4387/blob-2.png"
+        },
+        "@files:avatar.avatarMedium": {
+          "url": "https://mapacultural.secult.ce.gov.br/files/event/4387/file/866486/blob-2-e22b88d0ef4c8ebedec3c3b7d9eb224d.png"
+        },
+        "@files:avatar.avatarBig": {
+          "url": "https://mapacultural.secult.ce.gov.br/files/event/4387/file/866486/blob-2-20321fcce5d390581e6b294278b7e143.png"
+        },
+        "terms": {
+          "tag": [],
+          "linguagem": [
+            "Dança",
+            "Cultura Tradicional"
+          ]
+        },
+        "singleUrl": "https://mapacultural.secult.ce.gov.br/evento/4387/",
+        "type": {
+          "id": 1,
+          "name": "Padrão"
+        },
+        "registrationInfo": null,
+        "telefonePublico": null,
+        "preco": null,
+        "traducaoLibras": null,
+        "descricaoSonora": null,
+        "site": null,
+        "facebook": null,
+        "twitter": null,
+        "instagram": null,
+        "linkedin": null,
+        "spotify": null,
+        "youtube": null,
+        "pinterest": null,
+        "artista": null,
+        "organizador": null,
+        "publico": null,
+        "event_attendance": null,
+        "__agentRelations": null
+      }
+    },
+    {
+      "id": 6887,
+      "categoria": "eventos",
+      "nome": "Feira do Mangaio Jeri",
+      "subtitulo": "Feira Autoral Consciente",
+      "tipo": "Padrão",
+      "status": 1,
+      "descricaoCurta": "Feira Autoral consciente Jericoacoara\nQueremos Incentivar as Mentes criativas, Propiciar o Comercio Justo e fomentar a Economia Solidaria e colaborativa\nQueremos Produtos feitos com Amor, dedicação e Paixão. e Colaborar com um Mundo mais Harmonioso, incentivando o Consumo consciente... a vida simples ... o respeito a Natureza... e o Slow Mode para aprender a desfrutar dos pequenos momentos simples",
+      "descricaoLonga": "A idealização da Feira do Mangaio surgiu da falta de espaços culturais em Jeri , vilarejo que cresceu e se desenvolveu como um dos maiores Destinos Turísticos do Brasil, mas carece das Oportunidades que as Grandes cidades oferecem para Novos Designers, Artistas e produtores pequenos.\nO Alto valor imobiliário dos locais comerciais em Jeri impedem que Novas pequenas marcas emergentes, se estabeleçam no mercado.\nA Hiperativa oferta comercial de Jeri, com cada dia mais lojas, mais marquesinhas, mais poluição visual, afeta o desenvolvimento de pequenas Marcas que querem fazer prevalecer o Design e a qualidade, frente a oferta industrial dos produto criados em escala ou em massa.\nEm contrapartida Jeri oferece olhos para o Mundo inteiro, sendo um ótimo espaço para semear e desabrochar Novas mentes criativas e resgatar o Charme tradicional que foi se perdendo com a comercialização massiva.\nAcreditamos que tem turistas que ainda vem a Jeri procurando aquele Produto diferenciado... bem cuidado... feito diretamente pelo seu criador.... feito com dedicação e carinho.",
+      "atuacao": {
+        "areas": [],
+        "linguagens": [
+          "Artes Integradas"
+        ],
+        "tags": [],
+        "todas": [
+          "Artes Integradas"
+        ]
+      },
+      "imagens": {
+        "avatarGrande": "https://mapacultural.secult.ce.gov.br/files/event/6887/file/2937543/blob-f36daa112ec8b4c892f0ccc667685969.png",
+        "avatarMedia": "https://mapacultural.secult.ce.gov.br/files/event/6887/file/2937543/blob-c9cc1e429c1d88addfd194137966e5cc.png",
+        "capa": "https://mapacultural.secult.ce.gov.br/files/event/6887/file/2937711/blob-2-33cdba36356798881f58a32e1d555899.png",
+        "galeria": [
+          "https://mapacultural.secult.ce.gov.br/files/event/6887/feira_do_mangaio_jeri.jpeg",
+          "https://mapacultural.secult.ce.gov.br/files/event/6887/feira_do_mangaio_jeri_5.jpeg",
+          "https://mapacultural.secult.ce.gov.br/files/event/6887/feira_1.jpeg",
+          "https://mapacultural.secult.ce.gov.br/files/event/6887/feira_2.jpeg",
+          "https://mapacultural.secult.ce.gov.br/files/event/6887/feira_3.jpeg",
+          "https://mapacultural.secult.ce.gov.br/files/event/6887/feira.jpeg",
+          "https://mapacultural.secult.ce.gov.br/files/event/6887/feira_4.jpeg"
+        ],
+        "galeriaDetalhes": [
+          {
+            "url": "https://mapacultural.secult.ce.gov.br/files/event/6887/feira_do_mangaio_jeri.jpeg",
+            "titulo": null
+          },
+          {
+            "url": "https://mapacultural.secult.ce.gov.br/files/event/6887/feira_do_mangaio_jeri_5.jpeg",
+            "titulo": null
+          },
+          {
+            "url": "https://mapacultural.secult.ce.gov.br/files/event/6887/feira_1.jpeg",
+            "titulo": null
+          },
+          {
+            "url": "https://mapacultural.secult.ce.gov.br/files/event/6887/feira_2.jpeg",
+            "titulo": null
+          },
+          {
+            "url": "https://mapacultural.secult.ce.gov.br/files/event/6887/feira_3.jpeg",
+            "titulo": null
+          },
+          {
+            "url": "https://mapacultural.secult.ce.gov.br/files/event/6887/feira.jpeg",
+            "titulo": null
+          },
+          {
+            "url": "https://mapacultural.secult.ce.gov.br/files/event/6887/feira_4.jpeg",
+            "titulo": null
+          }
+        ],
+        "principal": "https://mapacultural.secult.ce.gov.br/files/event/6887/file/2937543/blob-f36daa112ec8b4c892f0ccc667685969.png"
+      },
+      "videos": [],
+      "anexos": [],
+      "anexosDetalhes": [],
+      "endereco": {
+        "completo": null,
+        "logradouro": null,
+        "numero": null,
+        "complemento": null,
+        "bairro": null,
+        "cep": null,
+        "municipio": "Cruz",
+        "estado": "CE",
+        "pais": null
+      },
+      "geolocalizacao": {
+        "latitude": -2.9220579,
+        "longitude": -40.1758966,
+        "regiao": null,
+        "mesorregiao": null,
+        "microrregiao": null,
+        "codigoIbgeMunicipio": null
+      },
+      "contatos": {
+        "emailPublico": null,
+        "emailPrivado": null,
+        "telefonePublico": "(88) 98144-5462",
+        "telefone1": null,
+        "telefone2": null
+      },
+      "redesSociais": {
+        "site": "https://www.instagram.com/feiradomangaio_jeri/",
+        "facebook": null,
+        "instagram": null,
+        "twitter": null,
+        "youtube": null,
+        "linkedin": null,
+        "spotify": null,
+        "pinterest": null
+      },
+      "detalhes": {
+        "criadoEm": "2021-03-10 21:24:23.000000",
+        "atualizadoEm": "2021-03-10 22:01:36.000000",
+        "inscricoesDe": null,
+        "inscricoesAte": null,
+        "horario": null,
+        "capacidade": null,
+        "classificacaoEtaria": "Livre",
+        "preco": null,
+        "valor": null,
+        "acessibilidade": null,
+        "acessibilidadeFisica": null,
+        "traducaoLibras": null,
+        "descricaoSonora": null,
+        "nomeCompleto": null,
+        "nomeSocial": null,
+        "escolaridade": null,
+        "genero": null,
+        "raca": null,
+        "comunidadesTradicional": null,
+        "artista": null,
+        "organizador": null,
+        "publico": null,
+        "ocorrencias": []
+      },
+      "responsavel": {
+        "id": 93498,
+        "nome": "Andrea Marta Rovere",
+        "municipio": "Cruz",
+        "estado": "CE",
+        "url": "https://mapacultural.secult.ce.gov.br/agente/93498/"
+      },
+      "responsaveis": [
+        {
+          "id": 93498,
+          "nome": "Andrea Marta Rovere",
+          "papel": "Responsável principal",
+          "municipio": "Cruz",
+          "estado": "CE",
+          "url": "https://mapacultural.secult.ce.gov.br/agente/93498/"
+        }
+      ],
+      "agenda": [],
+      "vinculos": {
+        "projeto": null,
+        "objetoTipo": null,
+        "objetoId": null,
+        "pai": null,
+        "espacos": [],
+        "eventos": [],
+        "projetos": [],
+        "oportunidades": []
+      },
+      "linkOriginal": "https://mapacultural.secult.ce.gov.br/evento/6887/",
+      "dadosCompletosApi": {
+        "id": 6887,
+        "name": "Feira do Mangaio Jeri",
+        "shortDescription": "Feira Autoral consciente Jericoacoara\nQueremos Incentivar as Mentes criativas, Propiciar o Comercio Justo e fomentar a Economia Solidaria e colaborativa\nQueremos Produtos feitos com Amor, dedicação e Paixão. e Colaborar com um Mundo mais Harmonioso, incentivando o Consumo consciente... a vida simples ... o respeito a Natureza... e o Slow Mode para aprender a desfrutar dos pequenos momentos simples",
+        "longDescription": "A idealização da Feira do Mangaio surgiu da falta de espaços culturais em Jeri , vilarejo que cresceu e se desenvolveu como um dos maiores Destinos Turísticos do Brasil, mas carece das Oportunidades que as Grandes cidades oferecem para Novos Designers, Artistas e produtores pequenos.\nO Alto valor imobiliário dos locais comerciais em Jeri impedem que Novas pequenas marcas emergentes, se estabeleçam no mercado.\nA Hiperativa oferta comercial de Jeri, com cada dia mais lojas, mais marquesinhas, mais poluição visual, afeta o desenvolvimento de pequenas Marcas que querem fazer prevalecer o Design e a qualidade, frente a oferta industrial dos produto criados em escala ou em massa.\nEm contrapartida Jeri oferece olhos para o Mundo inteiro, sendo um ótimo espaço para semear e desabrochar Novas mentes criativas e resgatar o Charme tradicional que foi se perdendo com a comercialização massiva.\nAcreditamos que tem turistas que ainda vem a Jeri procurando aquele Produto diferenciado... bem cuidado... feito diretamente pelo seu criador.... feito com dedicação e carinho.",
+        "rules": null,
+        "createTimestamp": {
+          "date": "2021-03-10 21:24:23.000000",
+          "timezone_type": 3,
+          "timezone": "America/Fortaleza"
+        },
+        "status": 1,
+        "updateTimestamp": {
+          "date": "2021-03-10 22:01:36.000000",
+          "timezone_type": 3,
+          "timezone": "America/Fortaleza"
+        },
+        "owner": {
+          "id": 93498,
+          "name": "Andrea Marta Rovere",
+          "location": {
+            "latitude": "-2.9220579",
+            "longitude": "-40.1758966"
+          },
+          "En_Municipio": "Cruz",
+          "En_Estado": "CE",
+          "singleUrl": "https://mapacultural.secult.ce.gov.br/agente/93498/"
+        },
+        "project": null,
+        "classificacaoEtaria": "Livre",
+        "subTitle": "Feira Autoral Consciente ",
+        "event_attendance": "1000",
+        "registrationInfo": "Os Expositores que participaram do Evento serão convidados a través de uma Carta Convite sendo dada preferência a :\n Artistas Plásticos\n Designer de todo tipo (indumentária , Decoração, Joalheria , etc )\n Gastronomia Local ou Regional\n Pequenos Produtores\n Agricultura Orgânica e subprodutos\n Artesões\n Músicos e representações Artísticas\nOs expositores e produtos passarão por uma Curadoria para verificar as seguintes condições/ requisitos para a participação :\n Os expositores deverão pertencer ao grupo de Pequenos Produtores/artistas/Designers ou MEI\n Não poderão possuir Loja física\n Os produtos não podem ter procedência associada a exploração animal\n As representações Artísticas ou culturais não podem desrespeitar a cultura, identidade e costumes locais, não podem conter expressões racistas , homofônicas, desrespeitarem as mulheres ou conter qualquer tipo de conteúdo discriminatório social , religioso nem politico.\n Os produtos tem que ser de elaboração própria, ou design próprio, não pudendo participar produtos de origem industrial ou feitos em produção em massa.",
+        "site": "https://www.instagram.com/feiradomangaio_jeri/",
+        "telefonePublico": "(88) 98144-5462",
+        "occurrences": [],
+        "@files:gallery": [
+          {
+            "url": "https://mapacultural.secult.ce.gov.br/files/event/6887/feira_do_mangaio_jeri.jpeg"
+          },
+          {
+            "url": "https://mapacultural.secult.ce.gov.br/files/event/6887/feira_do_mangaio_jeri_5.jpeg"
+          },
+          {
+            "url": "https://mapacultural.secult.ce.gov.br/files/event/6887/feira_1.jpeg"
+          },
+          {
+            "url": "https://mapacultural.secult.ce.gov.br/files/event/6887/feira_2.jpeg"
+          },
+          {
+            "url": "https://mapacultural.secult.ce.gov.br/files/event/6887/feira_3.jpeg"
+          },
+          {
+            "url": "https://mapacultural.secult.ce.gov.br/files/event/6887/feira.jpeg"
+          },
+          {
+            "url": "https://mapacultural.secult.ce.gov.br/files/event/6887/feira_4.jpeg"
+          }
+        ],
+        "@files:avatar": {
+          "url": "https://mapacultural.secult.ce.gov.br/files/event/6887/blob.png"
+        },
+        "@files:avatar.avatarMedium": {
+          "url": "https://mapacultural.secult.ce.gov.br/files/event/6887/file/2937543/blob-c9cc1e429c1d88addfd194137966e5cc.png"
+        },
+        "@files:avatar.avatarBig": {
+          "url": "https://mapacultural.secult.ce.gov.br/files/event/6887/file/2937543/blob-f36daa112ec8b4c892f0ccc667685969.png"
+        },
+        "@files:header": {
+          "url": "https://mapacultural.secult.ce.gov.br/files/event/6887/blob-2.png"
+        },
+        "@files:header.header": {
+          "url": "https://mapacultural.secult.ce.gov.br/files/event/6887/file/2937711/blob-2-33cdba36356798881f58a32e1d555899.png"
+        },
+        "terms": {
+          "tag": [],
+          "linguagem": [
+            "Artes Integradas"
+          ]
+        },
+        "singleUrl": "https://mapacultural.secult.ce.gov.br/evento/6887/",
+        "type": {
+          "id": 1,
+          "name": "Padrão"
+        },
+        "preco": null,
+        "traducaoLibras": null,
+        "descricaoSonora": null,
+        "facebook": null,
+        "twitter": null,
+        "instagram": null,
+        "linkedin": null,
+        "spotify": null,
+        "youtube": null,
+        "pinterest": null,
+        "artista": null,
+        "organizador": null,
+        "publico": null,
+        "__agentRelations": null
+      }
+    },
+    {
+      "id": 6996,
+      "categoria": "eventos",
+      "nome": "Música ao vivo MPB, Samba, Forró, Música latino-americana, Música internacional",
+      "subtitulo": null,
+      "tipo": "Padrão",
+      "status": 1,
+      "descricaoCurta": "Músico Voz, violão, gaita e mais...",
+      "descricaoLonga": null,
+      "atuacao": {
+        "areas": [],
+        "linguagens": [
+          "Música Popular"
+        ],
+        "tags": [],
+        "todas": [
+          "Música Popular"
+        ]
+      },
+      "imagens": {
+        "avatarGrande": null,
+        "avatarMedia": null,
+        "capa": null,
+        "galeria": [],
+        "galeriaDetalhes": [],
+        "principal": null
+      },
+      "videos": [],
+      "anexos": [],
+      "anexosDetalhes": [],
+      "endereco": {
+        "completo": null,
+        "logradouro": null,
+        "numero": null,
+        "complemento": null,
+        "bairro": null,
+        "cep": null,
+        "municipio": "Jijoca de Jericoacoara",
+        "estado": "CE",
+        "pais": null
+      },
+      "geolocalizacao": {
+        "latitude": -2.79830841009045,
+        "longitude": -40.5122930835932,
+        "regiao": null,
+        "mesorregiao": null,
+        "microrregiao": null,
+        "codigoIbgeMunicipio": null
+      },
+      "contatos": {
+        "emailPublico": null,
+        "emailPrivado": null,
+        "telefonePublico": "(88) 99692-9224",
+        "telefone1": null,
+        "telefone2": null
+      },
+      "redesSociais": {
+        "site": "http://www.instagram.com/emmanuel_mierez/",
+        "facebook": null,
+        "instagram": null,
+        "twitter": null,
+        "youtube": null,
+        "linkedin": null,
+        "spotify": null,
+        "pinterest": null
+      },
+      "detalhes": {
+        "criadoEm": "2021-05-25 00:03:06.000000",
+        "atualizadoEm": "2021-05-25 00:08:20.000000",
+        "inscricoesDe": null,
+        "inscricoesAte": null,
+        "horario": null,
+        "capacidade": null,
+        "classificacaoEtaria": "Livre",
+        "preco": null,
+        "valor": null,
+        "acessibilidade": null,
+        "acessibilidadeFisica": null,
+        "traducaoLibras": "Não",
+        "descricaoSonora": "Não",
+        "nomeCompleto": null,
+        "nomeSocial": null,
+        "escolaridade": null,
+        "genero": null,
+        "raca": null,
+        "comunidadesTradicional": null,
+        "artista": null,
+        "organizador": null,
+        "publico": null,
+        "ocorrencias": []
+      },
+      "responsavel": {
+        "id": 48503,
+        "nome": "EMMANUEL REINALDO MIEREZ",
+        "municipio": "Jijoca de Jericoacoara",
+        "estado": "CE",
+        "url": "https://mapacultural.secult.ce.gov.br/agente/48503/"
+      },
+      "responsaveis": [
+        {
+          "id": 48503,
+          "nome": "EMMANUEL REINALDO MIEREZ",
+          "papel": "Responsável principal",
+          "municipio": "Jijoca de Jericoacoara",
+          "estado": "CE",
+          "url": "https://mapacultural.secult.ce.gov.br/agente/48503/"
+        }
+      ],
+      "agenda": [],
+      "vinculos": {
+        "projeto": null,
+        "objetoTipo": null,
+        "objetoId": null,
+        "pai": null,
+        "espacos": [],
+        "eventos": [],
+        "projetos": [],
+        "oportunidades": []
+      },
+      "linkOriginal": "https://mapacultural.secult.ce.gov.br/evento/6996/",
+      "dadosCompletosApi": {
+        "id": 6996,
+        "name": "Música ao vivo MPB, Samba, Forró, Música latino-americana, Música internacional",
+        "shortDescription": "Músico Voz, violão, gaita e mais...",
+        "longDescription": "",
+        "rules": null,
+        "createTimestamp": {
+          "date": "2021-05-25 00:03:06.000000",
+          "timezone_type": 3,
+          "timezone": "America/Fortaleza"
+        },
+        "status": 1,
+        "updateTimestamp": {
+          "date": "2021-05-25 00:08:20.000000",
+          "timezone_type": 3,
+          "timezone": "America/Fortaleza"
+        },
+        "owner": {
+          "id": 48503,
+          "name": "EMMANUEL REINALDO MIEREZ",
+          "location": {
+            "latitude": "-2.79830841009045",
+            "longitude": "-40.5122930835932"
+          },
+          "En_Estado": "CE",
+          "En_Municipio": "Jijoca de Jericoacoara",
+          "singleUrl": "https://mapacultural.secult.ce.gov.br/agente/48503/"
+        },
+        "project": null,
+        "classificacaoEtaria": "Livre",
+        "registrationInfo": "todo público",
+        "site": "http://www.instagram.com/emmanuel_mierez/",
+        "telefonePublico": "(88) 99692-9224",
+        "traducaoLibras": "Não",
+        "descricaoSonora": "Não",
+        "occurrences": [],
+        "terms": {
+          "tag": [],
+          "linguagem": [
+            "Música Popular"
+          ]
+        },
+        "singleUrl": "https://mapacultural.secult.ce.gov.br/evento/6996/",
+        "type": {
+          "id": 1,
+          "name": "Padrão"
+        },
+        "subTitle": null,
+        "preco": null,
+        "facebook": null,
+        "twitter": null,
+        "instagram": null,
+        "linkedin": null,
+        "spotify": null,
+        "youtube": null,
+        "pinterest": null,
+        "artista": null,
+        "organizador": null,
+        "publico": null,
+        "event_attendance": null,
+        "__agentRelations": null
+      }
+    },
+    {
+      "id": 7280,
+      "categoria": "eventos",
+      "nome": "No Rastro da Capoeira",
+      "subtitulo": "Capoeira Angola em Jericoacoara",
+      "tipo": "Padrão",
+      "status": 1,
+      "descricaoCurta": "No Rastro da Capoeira E um evento da tradicional Capoeira Angola, realizado pelo grupo de arte e cultura  capoeira angola alaba e tem como finalidade fomentar a capoeira em Jericoacoara pos pandemia. Neste evento  vamos trazer a Jericoacoara o Mestre Armandinho  um dos maiores nomes da capoeira angola do Ceara. E oficina de dança Afro-tribal com Ivon Martinez dançarina e coreografa da cultura Afro-Indigena Ivon e natural da Colombia, residente em Jericoacoara a mais de 20 anos sempre fazendo trabalhos ligado a musica e a danças.",
+      "descricaoLonga": "No Rastro da Capoeira E um evento com a finalidade de fomenta a capoeira na vila de Jericoacoara, essa capoeira que atrai os olhas dos visitantes e moradores da Vila em fins de tardes de por do sol.\nE que nos tempos de pandemia foi suprimido junto com a economia mundial,\n Pensando nisso idealizamos o evento que conta com presença marcante de um dos maiores nomes da capoeira angola aqui no Estado do Ceara. Mestre Armandinho, temos a presença da dançarina e coreografa Colombiana Ivone Martinez com passagens pela escola de dança Afro- brasileira da Bahia\nE no mesmo tempo temos a oportunidade  reencontrar os amigos,conhecedores ,zeladores e amante dessa arte magnifica que temos a capoeira angola.",
+      "atuacao": {
+        "areas": [],
+        "linguagens": [
+          "Cultura Tradicional"
+        ],
+        "tags": [],
+        "todas": [
+          "Cultura Tradicional"
+        ]
+      },
+      "imagens": {
+        "avatarGrande": "https://mapacultural.secult.ce.gov.br/files/event/7280/file/3564824/blob-7832e428a7855a76f14e287f10beebf3.png",
+        "avatarMedia": "https://mapacultural.secult.ce.gov.br/files/event/7280/file/3564824/blob-f85d054a6cb1bbaad4fe855b8824f0aa.png",
+        "capa": null,
+        "galeria": [],
+        "galeriaDetalhes": [],
+        "principal": "https://mapacultural.secult.ce.gov.br/files/event/7280/file/3564824/blob-7832e428a7855a76f14e287f10beebf3.png"
+      },
+      "videos": [],
+      "anexos": [],
+      "anexosDetalhes": [],
+      "endereco": {
+        "completo": null,
+        "logradouro": null,
+        "numero": null,
+        "complemento": null,
+        "bairro": null,
+        "cep": null,
+        "municipio": "Jijoca de Jericoacoara",
+        "estado": "CE",
+        "pais": null
+      },
+      "geolocalizacao": {
+        "latitude": -2.959434258033473,
+        "longitude": -40.46668052673339,
+        "regiao": null,
+        "mesorregiao": null,
+        "microrregiao": null,
+        "codigoIbgeMunicipio": null
+      },
+      "contatos": {
+        "emailPublico": null,
+        "emailPrivado": null,
+        "telefonePublico": "(88) 98802-1357",
+        "telefone1": null,
+        "telefone2": null
+      },
+      "redesSociais": {
+        "site": null,
+        "facebook": null,
+        "instagram": null,
+        "twitter": null,
+        "youtube": null,
+        "linkedin": null,
+        "spotify": null,
+        "pinterest": null
+      },
+      "detalhes": {
+        "criadoEm": "2021-11-17 00:28:51.000000",
+        "atualizadoEm": "2021-11-24 20:15:58.000000",
+        "inscricoesDe": null,
+        "inscricoesAte": null,
+        "horario": null,
+        "capacidade": null,
+        "classificacaoEtaria": "Livre",
+        "preco": null,
+        "valor": null,
+        "acessibilidade": null,
+        "acessibilidadeFisica": null,
+        "traducaoLibras": null,
+        "descricaoSonora": null,
+        "nomeCompleto": null,
+        "nomeSocial": null,
+        "escolaridade": null,
+        "genero": null,
+        "raca": null,
+        "comunidadesTradicional": null,
+        "artista": null,
+        "organizador": null,
+        "publico": null,
+        "ocorrencias": []
+      },
+      "responsavel": {
+        "id": 52554,
+        "nome": "Mestre Piauhy",
+        "municipio": "Jijoca de Jericoacoara",
+        "estado": "CE",
+        "url": "https://mapacultural.secult.ce.gov.br/agente/52554/"
+      },
+      "responsaveis": [
+        {
+          "id": 52554,
+          "nome": "Mestre Piauhy",
+          "papel": "Responsável principal",
+          "municipio": "Jijoca de Jericoacoara",
+          "estado": "CE",
+          "url": "https://mapacultural.secult.ce.gov.br/agente/52554/"
+        }
+      ],
+      "agenda": [],
+      "vinculos": {
+        "projeto": null,
+        "objetoTipo": null,
+        "objetoId": null,
+        "pai": null,
+        "espacos": [],
+        "eventos": [],
+        "projetos": [],
+        "oportunidades": []
+      },
+      "linkOriginal": "https://mapacultural.secult.ce.gov.br/evento/7280/",
+      "dadosCompletosApi": {
+        "id": 7280,
+        "name": "No Rastro da Capoeira",
+        "shortDescription": "No Rastro da Capoeira E um evento da tradicional Capoeira Angola, realizado pelo grupo de arte e cultura  capoeira angola alaba e tem como finalidade fomentar a capoeira em Jericoacoara pos pandemia. Neste evento  vamos trazer a Jericoacoara o Mestre Armandinho  um dos maiores nomes da capoeira angola do Ceara. E oficina de dança Afro-tribal com Ivon Martinez dançarina e coreografa da cultura Afro-Indigena Ivon e natural da Colombia, residente em Jericoacoara a mais de 20 anos sempre fazendo trabalhos ligado a musica e a danças.",
+        "longDescription": "No Rastro da Capoeira E um evento com a finalidade de fomenta a capoeira na vila de Jericoacoara, essa capoeira que atrai os olhas dos visitantes e moradores da Vila em fins de tardes de por do sol.\nE que nos tempos de pandemia foi suprimido junto com a economia mundial,\n Pensando nisso idealizamos o evento que conta com presença marcante de um dos maiores nomes da capoeira angola aqui no Estado do Ceara. Mestre Armandinho, temos a presença da dançarina e coreografa Colombiana Ivone Martinez com passagens pela escola de dança Afro- brasileira da Bahia\nE no mesmo tempo temos a oportunidade  reencontrar os amigos,conhecedores ,zeladores e amante dessa arte magnifica que temos a capoeira angola.",
+        "rules": null,
+        "createTimestamp": {
+          "date": "2021-11-17 00:28:51.000000",
+          "timezone_type": 3,
+          "timezone": "America/Fortaleza"
+        },
+        "status": 1,
+        "updateTimestamp": {
+          "date": "2021-11-24 20:15:58.000000",
+          "timezone_type": 3,
+          "timezone": "America/Fortaleza"
+        },
+        "owner": {
+          "id": 52554,
+          "name": "Mestre Piauhy",
+          "location": {
+            "latitude": "-2.959434258033473",
+            "longitude": "-40.46668052673339"
+          },
+          "En_Municipio": "Jijoca de Jericoacoara",
+          "En_Estado": "CE",
+          "singleUrl": "https://mapacultural.secult.ce.gov.br/agente/52554/"
+        },
+        "project": null,
+        "classificacaoEtaria": "Livre",
+        "registrationInfo": "inscriçoes no local do evento",
+        "telefonePublico": "(88) 98802-1357",
+        "subTitle": "Capoeira Angola em Jericoacoara",
+        "occurrences": [],
+        "@files:avatar": {
+          "url": "https://mapacultural.secult.ce.gov.br/files/event/7280/blob.png"
+        },
+        "@files:avatar.avatarMedium": {
+          "url": "https://mapacultural.secult.ce.gov.br/files/event/7280/file/3564824/blob-f85d054a6cb1bbaad4fe855b8824f0aa.png"
+        },
+        "@files:avatar.avatarBig": {
+          "url": "https://mapacultural.secult.ce.gov.br/files/event/7280/file/3564824/blob-7832e428a7855a76f14e287f10beebf3.png"
+        },
+        "terms": {
+          "tag": [],
+          "linguagem": [
+            "Cultura Tradicional"
+          ]
+        },
+        "singleUrl": "https://mapacultural.secult.ce.gov.br/evento/7280/",
+        "type": {
+          "id": 1,
+          "name": "Padrão"
+        },
+        "preco": null,
+        "traducaoLibras": null,
+        "descricaoSonora": null,
+        "site": null,
+        "facebook": null,
+        "twitter": null,
+        "instagram": null,
+        "linkedin": null,
+        "spotify": null,
+        "youtube": null,
+        "pinterest": null,
+        "artista": null,
+        "organizador": null,
+        "publico": null,
+        "event_attendance": null,
+        "__agentRelations": null
+      }
+    },
+    {
+      "id": 7523,
+      "categoria": "eventos",
+      "nome": "Luau dos Paulos",
+      "subtitulo": "Live beneficente",
+      "tipo": "Padrão",
+      "status": 1,
+      "descricaoCurta": "Live Solidária: Luau dos Paulos\nEvento de cunho beneficente realizado no dia 08 de Abril de 2022 na cidade de Jijoca de Jericoacoara pela dupla Os Paulos, com participação de artístas locais.",
+      "descricaoLonga": "Trazendo em sua essência a nuance praiana, típica da música popular do litoral do Nordeste Brasileiro, Os Paulos propõem o lançamento da live-show Luau dos Paulos, mostrando um pouco do repertório nacional inspirado em grandes nomes da música brasileira como: Armandinho, Natiruts, Cidade Negra, Alceu Valença, Dorgival Dantas e Dominguinhos. O Lual dos Paulos traz a ideia de uma música leve, contagiante e com boa energia que a dupla já leva aos palcos no decorrer de seus seis anos de carreira, mas dessa vez com a participação especial de alguns talentos da região, mostrando cada vez mais a música da nossa terra e valorizando a arte Jijoquence. Na ocasião, a live-show Luau dos Paulos fará arrecadação de alimentos não perecíveis que serão destinados às famílias carentes do município de Jijoca de Jericoacoara.",
+      "atuacao": {
+        "areas": [],
+        "linguagens": [
+          "Música Popular"
+        ],
+        "tags": [],
+        "todas": [
+          "Música Popular"
+        ]
+      },
+      "imagens": {
+        "avatarGrande": "https://mapacultural.secult.ce.gov.br/files/event/7523/file/3809918/blob-2-ca2b280b4598670cb08a8a69c40e9efc.png",
+        "avatarMedia": "https://mapacultural.secult.ce.gov.br/files/event/7523/file/3809918/blob-2-c01a39f331554635fb8afbe6351ca67e.png",
+        "capa": "https://mapacultural.secult.ce.gov.br/files/event/7523/file/3809928/blob-3-41f79671ffae964ae08bad8b158bd6f6.png",
+        "galeria": [
+          "https://mapacultural.secult.ce.gov.br/files/event/7523/img_0097-2.jpg",
+          "https://mapacultural.secult.ce.gov.br/files/event/7523/img_0110.jpg",
+          "https://mapacultural.secult.ce.gov.br/files/event/7523/img_0121.jpg",
+          "https://mapacultural.secult.ce.gov.br/files/event/7523/img_0132.jpg",
+          "https://mapacultural.secult.ce.gov.br/files/event/7523/img_0149.jpg",
+          "https://mapacultural.secult.ce.gov.br/files/event/7523/img_0151.jpg",
+          "https://mapacultural.secult.ce.gov.br/files/event/7523/img_0152.jpg",
+          "https://mapacultural.secult.ce.gov.br/files/event/7523/img_0157.jpg",
+          "https://mapacultural.secult.ce.gov.br/files/event/7523/img_0161.jpg"
+        ],
+        "galeriaDetalhes": [
+          {
+            "url": "https://mapacultural.secult.ce.gov.br/files/event/7523/img_0097-2.jpg",
+            "titulo": "Luau dos Paulos"
+          },
+          {
+            "url": "https://mapacultural.secult.ce.gov.br/files/event/7523/img_0110.jpg",
+            "titulo": null
+          },
+          {
+            "url": "https://mapacultural.secult.ce.gov.br/files/event/7523/img_0121.jpg",
+            "titulo": null
+          },
+          {
+            "url": "https://mapacultural.secult.ce.gov.br/files/event/7523/img_0132.jpg",
+            "titulo": null
+          },
+          {
+            "url": "https://mapacultural.secult.ce.gov.br/files/event/7523/img_0149.jpg",
+            "titulo": null
+          },
+          {
+            "url": "https://mapacultural.secult.ce.gov.br/files/event/7523/img_0151.jpg",
+            "titulo": null
+          },
+          {
+            "url": "https://mapacultural.secult.ce.gov.br/files/event/7523/img_0152.jpg",
+            "titulo": null
+          },
+          {
+            "url": "https://mapacultural.secult.ce.gov.br/files/event/7523/img_0157.jpg",
+            "titulo": null
+          },
+          {
+            "url": "https://mapacultural.secult.ce.gov.br/files/event/7523/img_0161.jpg",
+            "titulo": null
+          }
+        ],
+        "principal": "https://mapacultural.secult.ce.gov.br/files/event/7523/file/3809918/blob-2-ca2b280b4598670cb08a8a69c40e9efc.png"
+      },
+      "videos": [
+        {
+          "titulo": "Luau dos Paulos",
+          "url": "https://www.youtube.com/watch?v=pbmwvAeCq1Y",
+          "embedUrl": "https://www.youtube.com/embed/pbmwvAeCq1Y",
+          "thumbnailUrl": "https://img.youtube.com/vi/pbmwvAeCq1Y/hqdefault.jpg",
+          "cadastradoEm": "Cadastrado em 25/04/2022 ás 20:57:34"
+        }
+      ],
+      "anexos": [],
+      "anexosDetalhes": [],
+      "endereco": {
+        "completo": null,
+        "logradouro": null,
+        "numero": null,
+        "complemento": null,
+        "bairro": null,
+        "cep": null,
+        "municipio": "Jijoca de Jericoacoara",
+        "estado": "CE",
+        "pais": null
+      },
+      "geolocalizacao": {
+        "latitude": -2.7956223,
+        "longitude": -40.5142274,
+        "regiao": null,
+        "mesorregiao": null,
+        "microrregiao": null,
+        "codigoIbgeMunicipio": null
+      },
+      "contatos": {
+        "emailPublico": null,
+        "emailPrivado": null,
+        "telefonePublico": "(88) 99755-4630",
+        "telefone1": null,
+        "telefone2": null
+      },
+      "redesSociais": {
+        "site": "https://fb.watch/cCSrouuock/",
+        "facebook": null,
+        "instagram": null,
+        "twitter": null,
+        "youtube": null,
+        "linkedin": null,
+        "spotify": null,
+        "pinterest": null
+      },
+      "detalhes": {
+        "criadoEm": "2022-04-25 16:31:57.000000",
+        "atualizadoEm": "2022-04-25 20:58:42.000000",
+        "inscricoesDe": null,
+        "inscricoesAte": null,
+        "horario": null,
+        "capacidade": null,
+        "classificacaoEtaria": "Livre",
+        "preco": null,
+        "valor": null,
+        "acessibilidade": null,
+        "acessibilidadeFisica": null,
+        "traducaoLibras": null,
+        "descricaoSonora": null,
+        "nomeCompleto": null,
+        "nomeSocial": null,
+        "escolaridade": null,
+        "genero": null,
+        "raca": null,
+        "comunidadesTradicional": null,
+        "artista": null,
+        "organizador": null,
+        "publico": null,
+        "ocorrencias": [
+          {
+            "id": 6403,
+            "frequency": "once",
+            "spaceId": 5693,
+            "rule": {
+              "spaceId": "5693",
+              "startsAt": "19:28",
+              "duration": 204,
+              "endsAt": "22:52",
+              "frequency": "once",
+              "startsOn": "2022-04-08",
+              "until": "",
+              "description": "Dia 8 de abril de 2022 às 19:28",
+              "price": ""
+            },
+            "space": {
+              "id": 5693,
+              "location": {
+                "latitude": "0",
+                "longitude": "0"
+              },
+              "name": "Rekanto Sabiá",
+              "singleUrl": "https://mapacultural.secult.ce.gov.br/espaco/5693/",
+              "endereco": null,
+              "En_Bairro": null,
+              "En_Municipio": null,
+              "En_Estado": null
+            },
+            "startsOn": null,
+            "startsAt": null,
+            "endsAt": null,
+            "until": null,
+            "description": null,
+            "price": null
+          }
+        ]
+      },
+      "responsavel": {
+        "id": 75472,
+        "nome": "Paulo César Lima",
+        "municipio": "Jijoca de Jericoacoara",
+        "estado": "CE",
+        "url": "https://mapacultural.secult.ce.gov.br/agente/75472/"
+      },
+      "responsaveis": [
+        {
+          "id": 75472,
+          "nome": "Paulo César Lima",
+          "papel": "Responsável principal",
+          "municipio": "Jijoca de Jericoacoara",
+          "estado": "CE",
+          "url": "https://mapacultural.secult.ce.gov.br/agente/75472/"
+        }
+      ],
+      "agenda": [
+        {
+          "id": 6403,
+          "titulo": "Rekanto Sabiá",
+          "eventoId": null,
+          "eventoNome": null,
+          "espacoId": 5693,
+          "espacoNome": "Rekanto Sabiá",
+          "endereco": null,
+          "dataInicio": "2022-04-08",
+          "dataFim": null,
+          "horarioInicio": "19:28",
+          "horarioFim": "22:52",
+          "frequencia": "once",
+          "descricao": "Dia 8 de abril de 2022 às 19:28",
+          "preco": null,
+          "url": "https://mapacultural.secult.ce.gov.br/espaco/5693/"
+        }
+      ],
+      "vinculos": {
+        "projeto": null,
+        "objetoTipo": null,
+        "objetoId": null,
+        "pai": null,
+        "espacos": [],
+        "eventos": [],
+        "projetos": [],
+        "oportunidades": []
+      },
+      "linkOriginal": "https://mapacultural.secult.ce.gov.br/evento/7523/",
+      "dadosCompletosApi": {
+        "id": 7523,
+        "name": "Luau dos Paulos",
+        "shortDescription": "Live Solidária: Luau dos Paulos\nEvento de cunho beneficente realizado no dia 08 de Abril de 2022 na cidade de Jijoca de Jericoacoara pela dupla Os Paulos, com participação de artístas locais.",
+        "longDescription": "Trazendo em sua essência a nuance praiana, típica da música popular do litoral do Nordeste Brasileiro, Os Paulos propõem o lançamento da live-show Luau dos Paulos, mostrando um pouco do repertório nacional inspirado em grandes nomes da música brasileira como: Armandinho, Natiruts, Cidade Negra, Alceu Valença, Dorgival Dantas e Dominguinhos. O Lual dos Paulos traz a ideia de uma música leve, contagiante e com boa energia que a dupla já leva aos palcos no decorrer de seus seis anos de carreira, mas dessa vez com a participação especial de alguns talentos da região, mostrando cada vez mais a música da nossa terra e valorizando a arte Jijoquence. Na ocasião, a live-show Luau dos Paulos fará arrecadação de alimentos não perecíveis que serão destinados às famílias carentes do município de Jijoca de Jericoacoara.",
+        "rules": null,
+        "createTimestamp": {
+          "date": "2022-04-25 16:31:57.000000",
+          "timezone_type": 3,
+          "timezone": "America/Fortaleza"
+        },
+        "status": 1,
+        "updateTimestamp": {
+          "date": "2022-04-25 20:58:42.000000",
+          "timezone_type": 3,
+          "timezone": "America/Fortaleza"
+        },
+        "owner": {
+          "id": 75472,
+          "name": "Paulo César Lima",
+          "location": {
+            "latitude": "-2.7956223",
+            "longitude": "-40.5142274"
+          },
+          "En_Municipio": "Jijoca de Jericoacoara",
+          "En_Estado": "CE",
+          "singleUrl": "https://mapacultural.secult.ce.gov.br/agente/75472/"
+        },
+        "project": null,
+        "classificacaoEtaria": "Livre",
+        "subTitle": "Live beneficente",
+        "site": "https://fb.watch/cCSrouuock/",
+        "telefonePublico": "(88) 99755-4630",
+        "occurrences": [
+          {
+            "id": 6403,
+            "frequency": "once",
+            "spaceId": 5693,
+            "rule": {
+              "spaceId": "5693",
+              "startsAt": "19:28",
+              "duration": 204,
+              "endsAt": "22:52",
+              "frequency": "once",
+              "startsOn": "2022-04-08",
+              "until": "",
+              "description": "Dia 8 de abril de 2022 às 19:28",
+              "price": ""
+            },
+            "space": {
+              "id": 5693,
+              "location": {
+                "latitude": "0",
+                "longitude": "0"
+              },
+              "name": "Rekanto Sabiá",
+              "singleUrl": "https://mapacultural.secult.ce.gov.br/espaco/5693/",
+              "endereco": null,
+              "En_Bairro": null,
+              "En_Municipio": null,
+              "En_Estado": null
+            },
+            "startsOn": null,
+            "startsAt": null,
+            "endsAt": null,
+            "until": null,
+            "description": null,
+            "price": null
+          }
+        ],
+        "@files:gallery": [
+          {
+            "url": "https://mapacultural.secult.ce.gov.br/files/event/7523/img_0097-2.jpg"
+          },
+          {
+            "url": "https://mapacultural.secult.ce.gov.br/files/event/7523/img_0110.jpg"
+          },
+          {
+            "url": "https://mapacultural.secult.ce.gov.br/files/event/7523/img_0121.jpg"
+          },
+          {
+            "url": "https://mapacultural.secult.ce.gov.br/files/event/7523/img_0132.jpg"
+          },
+          {
+            "url": "https://mapacultural.secult.ce.gov.br/files/event/7523/img_0149.jpg"
+          },
+          {
+            "url": "https://mapacultural.secult.ce.gov.br/files/event/7523/img_0151.jpg"
+          },
+          {
+            "url": "https://mapacultural.secult.ce.gov.br/files/event/7523/img_0152.jpg"
+          },
+          {
+            "url": "https://mapacultural.secult.ce.gov.br/files/event/7523/img_0157.jpg"
+          },
+          {
+            "url": "https://mapacultural.secult.ce.gov.br/files/event/7523/img_0161.jpg"
+          }
+        ],
+        "@files:avatar": {
+          "url": "https://mapacultural.secult.ce.gov.br/files/event/7523/blob-2.png"
+        },
+        "@files:avatar.avatarMedium": {
+          "url": "https://mapacultural.secult.ce.gov.br/files/event/7523/file/3809918/blob-2-c01a39f331554635fb8afbe6351ca67e.png"
+        },
+        "@files:avatar.avatarBig": {
+          "url": "https://mapacultural.secult.ce.gov.br/files/event/7523/file/3809918/blob-2-ca2b280b4598670cb08a8a69c40e9efc.png"
+        },
+        "@files:header": {
+          "url": "https://mapacultural.secult.ce.gov.br/files/event/7523/blob-3.png"
+        },
+        "@files:header.header": {
+          "url": "https://mapacultural.secult.ce.gov.br/files/event/7523/file/3809928/blob-3-41f79671ffae964ae08bad8b158bd6f6.png"
+        },
+        "terms": {
+          "tag": [],
+          "linguagem": [
+            "Música Popular"
+          ]
+        },
+        "singleUrl": "https://mapacultural.secult.ce.gov.br/evento/7523/",
+        "type": {
+          "id": 1,
+          "name": "Padrão"
+        },
+        "registrationInfo": null,
+        "preco": null,
+        "traducaoLibras": null,
+        "descricaoSonora": null,
+        "facebook": null,
+        "twitter": null,
+        "instagram": null,
+        "linkedin": null,
+        "spotify": null,
+        "youtube": null,
+        "pinterest": null,
+        "artista": null,
+        "organizador": null,
+        "publico": null,
+        "event_attendance": null,
+        "__agentRelations": null
+      }
+    },
+    {
+      "id": 10163,
+      "categoria": "eventos",
+      "nome": "BANDA REMIDOS POR DEUS",
+      "subtitulo": "EVENTO EVANGELICO",
+      "tipo": "Padrão",
+      "status": 1,
+      "descricaoCurta": "APRESENTAÇÃO E PARTICIPAÇÃO EM EVENTO ABERTO",
+      "descricaoLonga": null,
+      "atuacao": {
+        "areas": [],
+        "linguagens": [
+          "Música"
+        ],
+        "tags": [],
+        "todas": [
+          "Música"
+        ]
+      },
+      "imagens": {
+        "avatarGrande": null,
+        "avatarMedia": null,
+        "capa": "https://mapacultural.secult.ce.gov.br/files/event/10163/file/5004468/blob.-665f2069bdfa17ef0756b68caf070592.png",
+        "galeria": [],
+        "galeriaDetalhes": [],
+        "principal": "https://mapacultural.secult.ce.gov.br/files/event/10163/file/5004468/blob.-665f2069bdfa17ef0756b68caf070592.png"
+      },
+      "videos": [],
+      "anexos": [],
+      "anexosDetalhes": [],
+      "endereco": {
+        "completo": null,
+        "logradouro": null,
+        "numero": null,
+        "complemento": null,
+        "bairro": null,
+        "cep": null,
+        "municipio": "Jijoca de Jericoacoara",
+        "estado": "CE",
+        "pais": null
+      },
+      "geolocalizacao": {
+        "latitude": -2.908928649363272,
+        "longitude": -40.44232983643724,
+        "regiao": null,
+        "mesorregiao": null,
+        "microrregiao": null,
+        "codigoIbgeMunicipio": null
+      },
+      "contatos": {
+        "emailPublico": null,
+        "emailPrivado": null,
+        "telefonePublico": "(88) 99833-4158",
+        "telefone1": null,
+        "telefone2": null
+      },
+      "redesSociais": {
+        "site": null,
+        "facebook": null,
+        "instagram": "@remidospordeus_",
+        "twitter": null,
+        "youtube": null,
+        "linkedin": null,
+        "spotify": null,
+        "pinterest": null
+      },
+      "detalhes": {
+        "criadoEm": "2023-12-11 09:36:20.000000",
+        "atualizadoEm": "2023-12-11 09:44:21.000000",
+        "inscricoesDe": null,
+        "inscricoesAte": null,
+        "horario": null,
+        "capacidade": null,
+        "classificacaoEtaria": "Livre",
+        "preco": null,
+        "valor": null,
+        "acessibilidade": null,
+        "acessibilidadeFisica": null,
+        "traducaoLibras": "Não",
+        "descricaoSonora": null,
+        "nomeCompleto": null,
+        "nomeSocial": null,
+        "escolaridade": null,
+        "genero": null,
+        "raca": null,
+        "comunidadesTradicional": null,
+        "artista": null,
+        "organizador": null,
+        "publico": null,
+        "ocorrencias": []
+      },
+      "responsavel": {
+        "id": 77006,
+        "nome": "DANISON SILVA",
+        "municipio": "Jijoca de Jericoacoara",
+        "estado": "CE",
+        "url": "https://mapacultural.secult.ce.gov.br/agente/77006/"
+      },
+      "responsaveis": [
+        {
+          "id": 77006,
+          "nome": "DANISON SILVA",
+          "papel": "Responsável principal",
+          "municipio": "Jijoca de Jericoacoara",
+          "estado": "CE",
+          "url": "https://mapacultural.secult.ce.gov.br/agente/77006/"
+        }
+      ],
+      "agenda": [],
+      "vinculos": {
+        "projeto": null,
+        "objetoTipo": null,
+        "objetoId": null,
+        "pai": null,
+        "espacos": [],
+        "eventos": [],
+        "projetos": [],
+        "oportunidades": []
+      },
+      "linkOriginal": "https://mapacultural.secult.ce.gov.br/evento/10163/",
+      "dadosCompletosApi": {
+        "id": 10163,
+        "name": "BANDA REMIDOS POR DEUS",
+        "shortDescription": "APRESENTAÇÃO E PARTICIPAÇÃO EM EVENTO ABERTO",
+        "longDescription": "",
+        "rules": null,
+        "createTimestamp": {
+          "date": "2023-12-11 09:36:20.000000",
+          "timezone_type": 3,
+          "timezone": "America/Fortaleza"
+        },
+        "status": 1,
+        "updateTimestamp": {
+          "date": "2023-12-11 09:44:21.000000",
+          "timezone_type": 3,
+          "timezone": "America/Fortaleza"
+        },
+        "owner": {
+          "id": 77006,
+          "name": "DANISON SILVA",
+          "location": {
+            "latitude": "-2.908928649363272",
+            "longitude": "-40.44232983643724"
+          },
+          "En_Municipio": "Jijoca de Jericoacoara",
+          "En_Estado": "CE",
+          "singleUrl": "https://mapacultural.secult.ce.gov.br/agente/77006/"
+        },
+        "project": null,
+        "classificacaoEtaria": "Livre",
+        "subTitle": "EVENTO EVANGELICO",
+        "instagram": "@remidospordeus_",
+        "telefonePublico": "(88) 99833-4158",
+        "traducaoLibras": "Não",
+        "occurrences": [],
+        "@files:header": {
+          "url": "https://mapacultural.secult.ce.gov.br/files/event/10163/blob..png"
+        },
+        "@files:header.header": {
+          "url": "https://mapacultural.secult.ce.gov.br/files/event/10163/file/5004468/blob.-665f2069bdfa17ef0756b68caf070592.png"
+        },
+        "terms": {
+          "tag": [],
+          "linguagem": [
+            "Música"
+          ]
+        },
+        "singleUrl": "https://mapacultural.secult.ce.gov.br/evento/10163/",
+        "type": {
+          "id": 1,
+          "name": "Padrão"
+        },
+        "registrationInfo": null,
+        "preco": null,
+        "descricaoSonora": null,
+        "site": null,
+        "facebook": null,
+        "twitter": null,
+        "linkedin": null,
+        "spotify": null,
+        "youtube": null,
+        "pinterest": null,
+        "artista": null,
+        "organizador": null,
+        "publico": null,
+        "event_attendance": null,
+        "__agentRelations": null
+      }
+    },
+    {
+      "id": 10794,
+      "categoria": "eventos",
+      "nome": "LILIAN ALVES",
+      "subtitulo": null,
+      "tipo": "Padrão",
+      "status": 1,
+      "descricaoCurta": "https://www.instagram.com/p/C1iZQ-OpkGh/?img_index=1",
+      "descricaoLonga": null,
+      "atuacao": {
+        "areas": [],
+        "linguagens": [
+          "Teatro",
+          "Ação Educativa"
+        ],
+        "tags": [],
+        "todas": [
+          "Teatro",
+          "Ação Educativa"
+        ]
+      },
+      "imagens": {
+        "avatarGrande": null,
+        "avatarMedia": null,
+        "capa": null,
+        "galeria": [],
+        "galeriaDetalhes": [],
+        "principal": null
+      },
+      "videos": [],
+      "anexos": [],
+      "anexosDetalhes": [],
+      "endereco": {
+        "completo": null,
+        "logradouro": null,
+        "numero": null,
+        "complemento": null,
+        "bairro": null,
+        "cep": null,
+        "municipio": "Jijoca de Jericoacoara",
+        "estado": "CE",
+        "pais": null
+      },
+      "geolocalizacao": {
+        "latitude": null,
+        "longitude": null,
+        "regiao": null,
+        "mesorregiao": null,
+        "microrregiao": null,
+        "codigoIbgeMunicipio": null
+      },
+      "contatos": {
+        "emailPublico": null,
+        "emailPrivado": null,
+        "telefonePublico": null,
+        "telefone1": null,
+        "telefone2": null
+      },
+      "redesSociais": {
+        "site": null,
+        "facebook": null,
+        "instagram": null,
+        "twitter": null,
+        "youtube": null,
+        "linkedin": null,
+        "spotify": null,
+        "pinterest": null
+      },
+      "detalhes": {
+        "criadoEm": "2024-04-16 14:55:06.000000",
+        "atualizadoEm": "2024-04-16 18:39:07.000000",
+        "inscricoesDe": null,
+        "inscricoesAte": null,
+        "horario": null,
+        "capacidade": null,
+        "classificacaoEtaria": "Livre",
+        "preco": null,
+        "valor": null,
+        "acessibilidade": null,
+        "acessibilidadeFisica": null,
+        "traducaoLibras": null,
+        "descricaoSonora": null,
+        "nomeCompleto": null,
+        "nomeSocial": null,
+        "escolaridade": null,
+        "genero": null,
+        "raca": null,
+        "comunidadesTradicional": null,
+        "artista": null,
+        "organizador": null,
+        "publico": null,
+        "ocorrencias": []
+      },
+      "responsavel": {
+        "id": 10140,
+        "nome": "LILIAN ALVES",
+        "municipio": "Jijoca de Jericoacoara",
+        "estado": "CE",
+        "url": "https://mapacultural.secult.ce.gov.br/agente/10140/"
+      },
+      "responsaveis": [
+        {
+          "id": 10140,
+          "nome": "LILIAN ALVES",
+          "papel": "Responsável principal",
+          "municipio": "Jijoca de Jericoacoara",
+          "estado": "CE",
+          "url": "https://mapacultural.secult.ce.gov.br/agente/10140/"
+        }
+      ],
+      "agenda": [],
+      "vinculos": {
+        "projeto": null,
+        "objetoTipo": null,
+        "objetoId": null,
+        "pai": null,
+        "espacos": [],
+        "eventos": [],
+        "projetos": [],
+        "oportunidades": []
+      },
+      "linkOriginal": "https://mapacultural.secult.ce.gov.br/evento/10794/",
+      "dadosCompletosApi": {
+        "id": 10794,
+        "name": "LILIAN ALVES",
+        "shortDescription": "https://www.instagram.com/p/C1iZQ-OpkGh/?img_index=1",
+        "longDescription": "",
+        "rules": null,
+        "createTimestamp": {
+          "date": "2024-04-16 14:55:06.000000",
+          "timezone_type": 3,
+          "timezone": "America/Fortaleza"
+        },
+        "status": 1,
+        "updateTimestamp": {
+          "date": "2024-04-16 18:39:07.000000",
+          "timezone_type": 3,
+          "timezone": "America/Fortaleza"
+        },
+        "owner": {
+          "id": 10140,
+          "name": "LILIAN ALVES",
+          "location": {
+            "latitude": "-4.537181713672371",
+            "longitude": "-39.02420058846473"
+          },
+          "En_Municipio": "Jijoca de Jericoacoara",
+          "En_Estado": "CE",
+          "singleUrl": "https://mapacultural.secult.ce.gov.br/agente/10140/"
+        },
+        "project": null,
+        "classificacaoEtaria": "Livre",
+        "occurrences": [],
+        "terms": {
+          "tag": [],
+          "linguagem": [
+            "Teatro",
+            "Ação Educativa"
+          ]
+        },
+        "singleUrl": "https://mapacultural.secult.ce.gov.br/evento/10794/",
+        "type": {
+          "id": 1,
+          "name": "Padrão"
+        },
+        "subTitle": null,
+        "registrationInfo": null,
+        "telefonePublico": null,
+        "preco": null,
+        "traducaoLibras": null,
+        "descricaoSonora": null,
+        "site": null,
+        "facebook": null,
+        "twitter": null,
+        "instagram": null,
+        "linkedin": null,
+        "spotify": null,
+        "youtube": null,
+        "pinterest": null,
+        "artista": null,
+        "organizador": null,
+        "publico": null,
+        "event_attendance": null,
+        "__agentRelations": null
+      }
+    },
+    {
+      "id": 10930,
+      "categoria": "eventos",
+      "nome": "sarau do Naec no dia 29 de junho de 2024",
+      "subtitulo": null,
+      "tipo": "Padrão",
+      "status": 1,
+      "descricaoCurta": "Apresentações de dança, teatro, bale ,baby class e a banda de música do NAEC.",
+      "descricaoLonga": null,
+      "atuacao": {
+        "areas": [],
+        "linguagens": [
+          "Outros"
+        ],
+        "tags": [],
+        "todas": [
+          "Outros"
+        ]
+      },
+      "imagens": {
+        "avatarGrande": null,
+        "avatarMedia": null,
+        "capa": null,
+        "galeria": [],
+        "galeriaDetalhes": [],
+        "principal": null
+      },
+      "videos": [],
+      "anexos": [],
+      "anexosDetalhes": [],
+      "endereco": {
+        "completo": "rua Vereador Edvá Esmerino S/N, S/N , centro, 62598-000, Jijoca de Jericoacoara, CE",
+        "logradouro": null,
+        "numero": null,
+        "complemento": null,
+        "bairro": "centro",
+        "cep": null,
+        "municipio": "Jijoca de Jericoacoara",
+        "estado": "CE",
+        "pais": null
+      },
+      "geolocalizacao": {
+        "latitude": -2.8971263,
+        "longitude": -40.4571627,
+        "regiao": null,
+        "mesorregiao": null,
+        "microrregiao": null,
+        "codigoIbgeMunicipio": null
+      },
+      "contatos": {
+        "emailPublico": null,
+        "emailPrivado": null,
+        "telefonePublico": null,
+        "telefone1": null,
+        "telefone2": null
+      },
+      "redesSociais": {
+        "site": null,
+        "facebook": null,
+        "instagram": null,
+        "twitter": null,
+        "youtube": null,
+        "linkedin": null,
+        "spotify": null,
+        "pinterest": null
+      },
+      "detalhes": {
+        "criadoEm": "2024-05-22 16:12:30.000000",
+        "atualizadoEm": "2024-06-01 16:42:39.000000",
+        "inscricoesDe": null,
+        "inscricoesAte": null,
+        "horario": null,
+        "capacidade": null,
+        "classificacaoEtaria": "Livre",
+        "preco": null,
+        "valor": null,
+        "acessibilidade": null,
+        "acessibilidadeFisica": null,
+        "traducaoLibras": null,
+        "descricaoSonora": null,
+        "nomeCompleto": null,
+        "nomeSocial": null,
+        "escolaridade": null,
+        "genero": null,
+        "raca": null,
+        "comunidadesTradicional": null,
+        "artista": null,
+        "organizador": null,
+        "publico": null,
+        "ocorrencias": [
+          {
+            "id": 9165,
+            "frequency": "once",
+            "spaceId": 937,
+            "rule": {
+              "spaceId": "937",
+              "startsAt": "19:00",
+              "duration": 2,
+              "endsAt": "19:02",
+              "frequency": "once",
+              "startsOn": "2024-05-29",
+              "until": "",
+              "description": "Dia 29 de maio de 2024 às 19:00",
+              "price": ""
+            },
+            "space": {
+              "id": 937,
+              "location": {
+                "latitude": "-2.8971263",
+                "longitude": "-40.4571627"
+              },
+              "name": "NAEC",
+              "endereco": "rua Vereador Edvá Esmerino S/N, S/N , centro, 62598-000, Jijoca de Jericoacoara, CE",
+              "En_Bairro": "centro",
+              "En_Municipio": "Jijoca de Jericoacoara",
+              "En_Estado": "CE",
+              "singleUrl": "https://mapacultural.secult.ce.gov.br/espaco/937/"
+            },
+            "startsOn": null,
+            "startsAt": null,
+            "endsAt": null,
+            "until": null,
+            "description": null,
+            "price": null
+          },
+          {
+            "id": 9166,
+            "frequency": "once",
+            "spaceId": 937,
+            "rule": {
+              "spaceId": "937",
+              "startsAt": "19:00",
+              "duration": 2,
+              "endsAt": "19:02",
+              "frequency": "once",
+              "startsOn": "2024-05-29",
+              "until": "",
+              "description": "Dia 29 de maio de 2024 às 19:00",
+              "price": ""
+            },
+            "space": {
+              "id": 937,
+              "location": {
+                "latitude": "-2.8971263",
+                "longitude": "-40.4571627"
+              },
+              "name": "NAEC",
+              "endereco": "rua Vereador Edvá Esmerino S/N, S/N , centro, 62598-000, Jijoca de Jericoacoara, CE",
+              "En_Bairro": "centro",
+              "En_Municipio": "Jijoca de Jericoacoara",
+              "En_Estado": "CE",
+              "singleUrl": "https://mapacultural.secult.ce.gov.br/espaco/937/"
+            },
+            "startsOn": null,
+            "startsAt": null,
+            "endsAt": null,
+            "until": null,
+            "description": null,
+            "price": null
+          }
+        ]
+      },
+      "responsavel": {
+        "id": 141091,
+        "nome": "GUILHERME ALVES",
+        "municipio": "Jijoca de Jericoacoara",
+        "estado": "CE",
+        "url": "https://mapacultural.secult.ce.gov.br/agente/141091/"
+      },
+      "responsaveis": [
+        {
+          "id": 141091,
+          "nome": "GUILHERME ALVES",
+          "papel": "Responsável principal",
+          "municipio": "Jijoca de Jericoacoara",
+          "estado": "CE",
+          "url": "https://mapacultural.secult.ce.gov.br/agente/141091/"
+        }
+      ],
+      "agenda": [
+        {
+          "id": 9165,
+          "titulo": "NAEC",
+          "eventoId": null,
+          "eventoNome": null,
+          "espacoId": 937,
+          "espacoNome": "NAEC",
+          "endereco": "rua Vereador Edvá Esmerino S/N, S/N , centro, 62598-000, Jijoca de Jericoacoara, CE",
+          "dataInicio": "2024-05-29",
+          "dataFim": null,
+          "horarioInicio": "19:00",
+          "horarioFim": "19:02",
+          "frequencia": "once",
+          "descricao": "Dia 29 de maio de 2024 às 19:00",
+          "preco": null,
+          "url": "https://mapacultural.secult.ce.gov.br/espaco/937/"
+        },
+        {
+          "id": 9166,
+          "titulo": "NAEC",
+          "eventoId": null,
+          "eventoNome": null,
+          "espacoId": 937,
+          "espacoNome": "NAEC",
+          "endereco": "rua Vereador Edvá Esmerino S/N, S/N , centro, 62598-000, Jijoca de Jericoacoara, CE",
+          "dataInicio": "2024-05-29",
+          "dataFim": null,
+          "horarioInicio": "19:00",
+          "horarioFim": "19:02",
+          "frequencia": "once",
+          "descricao": "Dia 29 de maio de 2024 às 19:00",
+          "preco": null,
+          "url": "https://mapacultural.secult.ce.gov.br/espaco/937/"
+        }
+      ],
+      "vinculos": {
+        "projeto": null,
+        "objetoTipo": null,
+        "objetoId": null,
+        "pai": null,
+        "espacos": [],
+        "eventos": [],
+        "projetos": [],
+        "oportunidades": []
+      },
+      "linkOriginal": "https://mapacultural.secult.ce.gov.br/evento/10930/",
+      "dadosCompletosApi": {
+        "id": 10930,
+        "name": "sarau do Naec no dia 29 de junho de 2024",
+        "shortDescription": "Apresentações de dança, teatro, bale ,baby class e a banda de música do NAEC.",
+        "longDescription": null,
+        "rules": null,
+        "createTimestamp": {
+          "date": "2024-05-22 16:12:30.000000",
+          "timezone_type": 3,
+          "timezone": "America/Fortaleza"
+        },
+        "status": 1,
+        "updateTimestamp": {
+          "date": "2024-06-01 16:42:39.000000",
+          "timezone_type": 3,
+          "timezone": "America/Fortaleza"
+        },
+        "owner": {
+          "id": 141091,
+          "name": "GUILHERME ALVES",
+          "location": {
+            "latitude": "-2.7956223",
+            "longitude": "-40.5142274"
+          },
+          "En_Estado": "CE",
+          "En_Municipio": "Jijoca de Jericoacoara",
+          "singleUrl": "https://mapacultural.secult.ce.gov.br/agente/141091/"
+        },
+        "project": null,
+        "classificacaoEtaria": "Livre",
+        "occurrences": [
+          {
+            "id": 9165,
+            "frequency": "once",
+            "spaceId": 937,
+            "rule": {
+              "spaceId": "937",
+              "startsAt": "19:00",
+              "duration": 2,
+              "endsAt": "19:02",
+              "frequency": "once",
+              "startsOn": "2024-05-29",
+              "until": "",
+              "description": "Dia 29 de maio de 2024 às 19:00",
+              "price": ""
+            },
+            "space": {
+              "id": 937,
+              "location": {
+                "latitude": "-2.8971263",
+                "longitude": "-40.4571627"
+              },
+              "name": "NAEC",
+              "endereco": "rua Vereador Edvá Esmerino S/N, S/N , centro, 62598-000, Jijoca de Jericoacoara, CE",
+              "En_Bairro": "centro",
+              "En_Municipio": "Jijoca de Jericoacoara",
+              "En_Estado": "CE",
+              "singleUrl": "https://mapacultural.secult.ce.gov.br/espaco/937/"
+            },
+            "startsOn": null,
+            "startsAt": null,
+            "endsAt": null,
+            "until": null,
+            "description": null,
+            "price": null
+          },
+          {
+            "id": 9166,
+            "frequency": "once",
+            "spaceId": 937,
+            "rule": {
+              "spaceId": "937",
+              "startsAt": "19:00",
+              "duration": 2,
+              "endsAt": "19:02",
+              "frequency": "once",
+              "startsOn": "2024-05-29",
+              "until": "",
+              "description": "Dia 29 de maio de 2024 às 19:00",
+              "price": ""
+            },
+            "space": {
+              "id": 937,
+              "location": {
+                "latitude": "-2.8971263",
+                "longitude": "-40.4571627"
+              },
+              "name": "NAEC",
+              "endereco": "rua Vereador Edvá Esmerino S/N, S/N , centro, 62598-000, Jijoca de Jericoacoara, CE",
+              "En_Bairro": "centro",
+              "En_Municipio": "Jijoca de Jericoacoara",
+              "En_Estado": "CE",
+              "singleUrl": "https://mapacultural.secult.ce.gov.br/espaco/937/"
+            },
+            "startsOn": null,
+            "startsAt": null,
+            "endsAt": null,
+            "until": null,
+            "description": null,
+            "price": null
+          }
+        ],
+        "terms": {
+          "tag": [],
+          "linguagem": [
+            "Outros"
+          ]
+        },
+        "singleUrl": "https://mapacultural.secult.ce.gov.br/evento/10930/",
+        "type": {
+          "id": 1,
+          "name": "Padrão"
+        },
+        "subTitle": null,
+        "registrationInfo": null,
+        "telefonePublico": null,
+        "preco": null,
+        "traducaoLibras": null,
+        "descricaoSonora": null,
+        "site": null,
+        "facebook": null,
+        "twitter": null,
+        "instagram": null,
+        "linkedin": null,
+        "spotify": null,
+        "youtube": null,
+        "pinterest": null,
+        "artista": null,
+        "organizador": null,
+        "publico": null,
+        "event_attendance": null,
+        "__agentRelations": null
+      }
+    },
+    {
+      "id": 12333,
+      "categoria": "eventos",
+      "nome": "Fundo de Cultura - Prefeitura Municipal de Cruz",
+      "subtitulo": "Escuta Pública sobre a Política Nacional Aldir Blanc",
+      "tipo": "Padrão",
+      "status": 1,
+      "descricaoCurta": "Prefeitura Municipal, por meio da Secretaria de Cultura, realiza Escuta Pública sobre a Política Nacional Aldir Blanc",
+      "descricaoLonga": "A Secretaria Municipal de Cultura convida todos os fazedores de cultura do município para participarem de uma Escuta Pública que será realizada na próxima quarta-feira, 21 de maio, às 8h, no Teatro Municipal Antônio Braga de Souza.\n\nO encontro tem como objetivo discutir, de forma colaborativa, a definição do Plano de Aplicação dos Recursos (PAR) da Política Nacional Aldir Blanc (PNAB), política pública voltada ao fortalecimento do setor cultural em todo o país.\n\nEste é um momento fundamental para que artistas, produtores, coletivos e demais agentes culturais participem ativamente da construção das políticas culturais do município. A escuta visa garantir que a aplicação dos recursos seja feita de maneira democrática e alinhada com as reais necessidades da comunidade cultural local.\n\nA PNAB, sancionada em 2022, representa um marco histórico para o fomento à cultura, pois assegura repasses anuais e contínuos da União para estados e municípios investirem em projetos, espaços e ações culturais. Por isso, a participação da sociedade civil nesta escuta pública é essencial para que as decisões reflitam a diversidade e a riqueza cultural presentes no território.\n\n🔹 Data: 21 de maio (quarta-feira)\n🔹 Horário: 8h\n🔹 Local: Teatro Municipal Antônio Braga de Souza\n🔹 Público-alvo: Fazedores de Cultura\n\nA presença de todos é essencial para que possamos fortalecer e valorizar a cultura em nosso território.",
+      "atuacao": {
+        "areas": [],
+        "linguagens": [
+          "Outros"
+        ],
+        "tags": [],
+        "todas": [
+          "Outros"
+        ]
+      },
+      "imagens": {
+        "avatarGrande": "https://mapacultural.secult.ce.gov.br/files/event/12333/file/6216881/blob.-20b46391d517be3d143410750792b71f.png",
+        "avatarMedia": "https://mapacultural.secult.ce.gov.br/files/event/12333/file/6216881/blob.-b59fcd1c25213154a06a7c71aa1cb088.png",
+        "capa": "https://mapacultural.secult.ce.gov.br/files/event/12333/file/6216888/blob.-2-e21fbd5b424cf6183cd88e373a908f29.png",
+        "galeria": [
+          "https://mapacultural.secult.ce.gov.br/files/event/12333/escuta-publica-pnab.png"
+        ],
+        "galeriaDetalhes": [
+          {
+            "url": "https://mapacultural.secult.ce.gov.br/files/event/12333/escuta-publica-pnab.png",
+            "titulo": null
+          }
+        ],
+        "principal": "https://mapacultural.secult.ce.gov.br/files/event/12333/file/6216881/blob.-20b46391d517be3d143410750792b71f.png"
+      },
+      "videos": [],
+      "anexos": [],
+      "anexosDetalhes": [],
+      "endereco": {
+        "completo": null,
+        "logradouro": null,
+        "numero": null,
+        "complemento": null,
+        "bairro": "BRASÍLIA",
+        "cep": null,
+        "municipio": "Cruz",
+        "estado": "CE",
+        "pais": null
+      },
+      "geolocalizacao": {
+        "latitude": null,
+        "longitude": null,
+        "regiao": null,
+        "mesorregiao": null,
+        "microrregiao": null,
+        "codigoIbgeMunicipio": null
+      },
+      "contatos": {
+        "emailPublico": null,
+        "emailPrivado": null,
+        "telefonePublico": null,
+        "telefone1": null,
+        "telefone2": null
+      },
+      "redesSociais": {
+        "site": null,
+        "facebook": null,
+        "instagram": null,
+        "twitter": null,
+        "youtube": null,
+        "linkedin": null,
+        "spotify": null,
+        "pinterest": null
+      },
+      "detalhes": {
+        "criadoEm": "2025-05-14 14:41:10.000000",
+        "atualizadoEm": "2026-05-30 11:26:59.000000",
+        "inscricoesDe": null,
+        "inscricoesAte": null,
+        "horario": null,
+        "capacidade": null,
+        "classificacaoEtaria": "Livre",
+        "preco": null,
+        "valor": null,
+        "acessibilidade": null,
+        "acessibilidadeFisica": null,
+        "traducaoLibras": null,
+        "descricaoSonora": null,
+        "nomeCompleto": null,
+        "nomeSocial": null,
+        "escolaridade": null,
+        "genero": null,
+        "raca": null,
+        "comunidadesTradicional": null,
+        "artista": null,
+        "organizador": null,
+        "publico": null,
+        "ocorrencias": [
+          {
+            "id": 10147,
+            "frequency": "once",
+            "spaceId": 6949,
+            "rule": {
+              "spaceId": "6949",
+              "startsAt": "08:00",
+              "duration": 240,
+              "endsAt": "12:00",
+              "frequency": "once",
+              "startsOn": "2025-05-21",
+              "until": "",
+              "description": "Dia 21 de maio de 2025 às 08:00",
+              "price": ""
+            },
+            "space": {
+              "id": 6949,
+              "location": {
+                "latitude": "0",
+                "longitude": "0"
+              },
+              "name": "Teatro Municipal Antônio Braga de Sousa",
+              "En_Estado": "CE",
+              "En_Bairro": "BRASÍLIA",
+              "singleUrl": "https://mapacultural.secult.ce.gov.br/espaco/6949/",
+              "endereco": null,
+              "En_Municipio": null
+            },
+            "startsOn": null,
+            "startsAt": null,
+            "endsAt": null,
+            "until": null,
+            "description": null,
+            "price": null
+          }
+        ]
+      },
+      "responsavel": {
+        "id": 152296,
+        "nome": "Fundo de Cultura - Prefeitura Municipal de Cruz",
+        "municipio": "Cruz",
+        "estado": null,
+        "url": "https://mapacultural.secult.ce.gov.br/agente/152296/"
+      },
+      "responsaveis": [
+        {
+          "id": 152296,
+          "nome": "Fundo de Cultura - Prefeitura Municipal de Cruz",
+          "papel": "Responsável principal",
+          "municipio": "Cruz",
+          "estado": null,
+          "url": "https://mapacultural.secult.ce.gov.br/agente/152296/"
+        }
+      ],
+      "agenda": [
+        {
+          "id": 10147,
+          "titulo": "Teatro Municipal Antônio Braga de Sousa",
+          "eventoId": null,
+          "eventoNome": null,
+          "espacoId": 6949,
+          "espacoNome": "Teatro Municipal Antônio Braga de Sousa",
+          "endereco": null,
+          "dataInicio": "2025-05-21",
+          "dataFim": null,
+          "horarioInicio": "08:00",
+          "horarioFim": "12:00",
+          "frequencia": "once",
+          "descricao": "Dia 21 de maio de 2025 às 08:00",
+          "preco": null,
+          "url": "https://mapacultural.secult.ce.gov.br/espaco/6949/"
+        }
+      ],
+      "vinculos": {
+        "projeto": null,
+        "objetoTipo": null,
+        "objetoId": null,
+        "pai": null,
+        "espacos": [],
+        "eventos": [],
+        "projetos": [],
+        "oportunidades": []
+      },
+      "linkOriginal": "https://mapacultural.secult.ce.gov.br/evento/12333/",
+      "dadosCompletosApi": {
+        "id": 12333,
+        "name": "Fundo de Cultura - Prefeitura Municipal de Cruz",
+        "shortDescription": "Prefeitura Municipal, por meio da Secretaria de Cultura, realiza Escuta Pública sobre a Política Nacional Aldir Blanc",
+        "longDescription": "A Secretaria Municipal de Cultura convida todos os fazedores de cultura do município para participarem de uma Escuta Pública que será realizada na próxima quarta-feira, 21 de maio, às 8h, no Teatro Municipal Antônio Braga de Souza.\n\nO encontro tem como objetivo discutir, de forma colaborativa, a definição do Plano de Aplicação dos Recursos (PAR) da Política Nacional Aldir Blanc (PNAB), política pública voltada ao fortalecimento do setor cultural em todo o país.\n\nEste é um momento fundamental para que artistas, produtores, coletivos e demais agentes culturais participem ativamente da construção das políticas culturais do município. A escuta visa garantir que a aplicação dos recursos seja feita de maneira democrática e alinhada com as reais necessidades da comunidade cultural local.\n\nA PNAB, sancionada em 2022, representa um marco histórico para o fomento à cultura, pois assegura repasses anuais e contínuos da União para estados e municípios investirem em projetos, espaços e ações culturais. Por isso, a participação da sociedade civil nesta escuta pública é essencial para que as decisões reflitam a diversidade e a riqueza cultural presentes no território.\n\n🔹 Data: 21 de maio (quarta-feira)\n🔹 Horário: 8h\n🔹 Local: Teatro Municipal Antônio Braga de Souza\n🔹 Público-alvo: Fazedores de Cultura\n\nA presença de todos é essencial para que possamos fortalecer e valorizar a cultura em nosso território.",
+        "rules": null,
+        "createTimestamp": {
+          "date": "2025-05-14 14:41:10.000000",
+          "timezone_type": 3,
+          "timezone": "America/Fortaleza"
+        },
+        "status": 1,
+        "updateTimestamp": {
+          "date": "2026-05-30 11:26:59.000000",
+          "timezone_type": 3,
+          "timezone": "America/Fortaleza"
+        },
+        "owner": {
+          "id": 152296,
+          "name": "Fundo de Cultura - Prefeitura Municipal de Cruz",
+          "location": {
+            "latitude": 0,
+            "longitude": 0
+          },
+          "En_Municipio": "Cruz",
+          "singleUrl": "https://mapacultural.secult.ce.gov.br/agente/152296/",
+          "En_Estado": null
+        },
+        "project": null,
+        "classificacaoEtaria": "Livre",
+        "subTitle": "Escuta Pública sobre a Política Nacional Aldir Blanc",
+        "occurrences": [
+          {
+            "id": 10147,
+            "frequency": "once",
+            "spaceId": 6949,
+            "rule": {
+              "spaceId": "6949",
+              "startsAt": "08:00",
+              "duration": 240,
+              "endsAt": "12:00",
+              "frequency": "once",
+              "startsOn": "2025-05-21",
+              "until": "",
+              "description": "Dia 21 de maio de 2025 às 08:00",
+              "price": ""
+            },
+            "space": {
+              "id": 6949,
+              "location": {
+                "latitude": "0",
+                "longitude": "0"
+              },
+              "name": "Teatro Municipal Antônio Braga de Sousa",
+              "En_Estado": "CE",
+              "En_Bairro": "BRASÍLIA",
+              "singleUrl": "https://mapacultural.secult.ce.gov.br/espaco/6949/",
+              "endereco": null,
+              "En_Municipio": null
+            },
+            "startsOn": null,
+            "startsAt": null,
+            "endsAt": null,
+            "until": null,
+            "description": null,
+            "price": null
+          }
+        ],
+        "@files:avatar": {
+          "url": "https://mapacultural.secult.ce.gov.br/files/event/12333/blob..png"
+        },
+        "@files:avatar.avatarMedium": {
+          "url": "https://mapacultural.secult.ce.gov.br/files/event/12333/file/6216881/blob.-b59fcd1c25213154a06a7c71aa1cb088.png"
+        },
+        "@files:avatar.avatarBig": {
+          "url": "https://mapacultural.secult.ce.gov.br/files/event/12333/file/6216881/blob.-20b46391d517be3d143410750792b71f.png"
+        },
+        "@files:header": {
+          "url": "https://mapacultural.secult.ce.gov.br/files/event/12333/blob.-2.png"
+        },
+        "@files:header.header": {
+          "url": "https://mapacultural.secult.ce.gov.br/files/event/12333/file/6216888/blob.-2-e21fbd5b424cf6183cd88e373a908f29.png"
+        },
+        "@files:gallery": [
+          {
+            "url": "https://mapacultural.secult.ce.gov.br/files/event/12333/escuta-publica-pnab.png"
+          }
+        ],
+        "terms": {
+          "tag": [],
+          "linguagem": [
+            "Outros"
+          ]
+        },
+        "singleUrl": "https://mapacultural.secult.ce.gov.br/evento/12333/",
+        "type": {
+          "id": 1,
+          "name": "Padrão"
+        },
+        "registrationInfo": null,
+        "telefonePublico": null,
+        "preco": null,
+        "traducaoLibras": null,
+        "descricaoSonora": null,
+        "site": null,
+        "facebook": null,
+        "twitter": null,
+        "instagram": null,
+        "linkedin": null,
+        "spotify": null,
+        "youtube": null,
+        "pinterest": null,
+        "artista": null,
+        "organizador": null,
+        "publico": null,
+        "event_attendance": null,
+        "__agentRelations": null
+      }
+    },
+    {
+      "id": 14409,
+      "categoria": "eventos",
+      "nome": "Varanda Poética",
+      "subtitulo": null,
+      "tipo": "Padrão",
+      "status": 1,
+      "descricaoCurta": "Varanda Poética é uma ação cultural contínua realizada em Jericoacoara desde 2017, dedicada à poesia, à música e às expressões da cultura popular. O projeto promove encontros gratuitos e abertos ao público, valorizando artistas locais, a oralidade, a troca de saberes e o acesso democrático à cultura.",
+      "descricaoLonga": null,
+      "atuacao": {
+        "areas": [],
+        "linguagens": [
+          "Produção Cultural"
+        ],
+        "tags": [],
+        "todas": [
+          "Produção Cultural"
+        ]
+      },
+      "imagens": {
+        "avatarGrande": "https://mapacultural.secult.ce.gov.br/files/event/14409/file/6678319/blob.-9910c0e2ee477002da59251a46a348f4.png",
+        "avatarMedia": "https://mapacultural.secult.ce.gov.br/files/event/14409/file/6678319/blob.-acabcf55aab0c6aee64c6c514dcb09bd.png",
+        "capa": "https://mapacultural.secult.ce.gov.br/files/event/14409/file/6678348/blob.-2-8bc1fe042bfea0d393f10f4c8e57ff51.png",
+        "galeria": [
+          "https://mapacultural.secult.ce.gov.br/files/event/14409/nadiacl-03955.jpg"
+        ],
+        "galeriaDetalhes": [
+          {
+            "url": "https://mapacultural.secult.ce.gov.br/files/event/14409/nadiacl-03955.jpg",
+            "titulo": "Varanda Poética, 05 de outubro de 2025."
+          }
+        ],
+        "principal": "https://mapacultural.secult.ce.gov.br/files/event/14409/file/6678319/blob.-9910c0e2ee477002da59251a46a348f4.png"
+      },
+      "videos": [
+        {
+          "titulo": "Varanda Poética, 05.10.2025",
+          "url": "https://www.youtube.com/watch?v=acipX0THwZs",
+          "embedUrl": "https://www.youtube.com/embed/acipX0THwZs",
+          "thumbnailUrl": "https://img.youtube.com/vi/acipX0THwZs/hqdefault.jpg",
+          "cadastradoEm": "Cadastrado em 14/01/2026 ás 18:16:42"
+        }
+      ],
+      "anexos": [],
+      "anexosDetalhes": [],
+      "endereco": {
+        "completo": null,
+        "logradouro": null,
+        "numero": null,
+        "complemento": null,
+        "bairro": null,
+        "cep": null,
+        "municipio": "Jijoca de Jericoacoara",
+        "estado": "CE",
+        "pais": null
+      },
+      "geolocalizacao": {
+        "latitude": -2.8011027,
+        "longitude": -40.5132665,
+        "regiao": null,
+        "mesorregiao": null,
+        "microrregiao": null,
+        "codigoIbgeMunicipio": null
+      },
+      "contatos": {
+        "emailPublico": null,
+        "emailPrivado": null,
+        "telefonePublico": null,
+        "telefone1": null,
+        "telefone2": null
+      },
+      "redesSociais": {
+        "site": null,
+        "facebook": null,
+        "instagram": null,
+        "twitter": null,
+        "youtube": null,
+        "linkedin": null,
+        "spotify": null,
+        "pinterest": null
+      },
+      "detalhes": {
+        "criadoEm": "2026-01-14 17:54:55.000000",
+        "atualizadoEm": "2026-01-14 18:23:30.000000",
+        "inscricoesDe": null,
+        "inscricoesAte": null,
+        "horario": null,
+        "capacidade": null,
+        "classificacaoEtaria": "Livre",
+        "preco": null,
+        "valor": null,
+        "acessibilidade": null,
+        "acessibilidadeFisica": null,
+        "traducaoLibras": null,
+        "descricaoSonora": null,
+        "nomeCompleto": null,
+        "nomeSocial": null,
+        "escolaridade": null,
+        "genero": null,
+        "raca": null,
+        "comunidadesTradicional": null,
+        "artista": null,
+        "organizador": null,
+        "publico": null,
+        "ocorrencias": [
+          {
+            "id": 12245,
+            "frequency": "once",
+            "spaceId": 8074,
+            "rule": {
+              "spaceId": "8074",
+              "startsAt": "13:37",
+              "duration": 503,
+              "endsAt": "22:00",
+              "frequency": "once",
+              "startsOn": "2025-10-05",
+              "until": "",
+              "description": "O evento aconteceu dia 05 e outubro de 2025, à partir das 13:37",
+              "price": "gratuíto"
+            },
+            "space": {
+              "id": 8074,
+              "location": {
+                "latitude": "0",
+                "longitude": "0"
+              },
+              "name": "Casa Emoriô",
+              "singleUrl": "https://mapacultural.secult.ce.gov.br/espaco/8074/",
+              "endereco": null,
+              "En_Bairro": null,
+              "En_Municipio": null,
+              "En_Estado": null
+            },
+            "startsOn": null,
+            "startsAt": null,
+            "endsAt": null,
+            "until": null,
+            "description": null,
+            "price": null
+          }
+        ]
+      },
+      "responsavel": {
+        "id": 18653,
+        "nome": "Sarah Chaves",
+        "municipio": "Jijoca de Jericoacoara",
+        "estado": "CE",
+        "url": "https://mapacultural.secult.ce.gov.br/agente/18653/"
+      },
+      "responsaveis": [
+        {
+          "id": 18653,
+          "nome": "Sarah Chaves",
+          "papel": "Responsável principal",
+          "municipio": "Jijoca de Jericoacoara",
+          "estado": "CE",
+          "url": "https://mapacultural.secult.ce.gov.br/agente/18653/"
+        }
+      ],
+      "agenda": [
+        {
+          "id": 12245,
+          "titulo": "Casa Emoriô",
+          "eventoId": null,
+          "eventoNome": null,
+          "espacoId": 8074,
+          "espacoNome": "Casa Emoriô",
+          "endereco": null,
+          "dataInicio": "2025-10-05",
+          "dataFim": null,
+          "horarioInicio": "13:37",
+          "horarioFim": "22:00",
+          "frequencia": "once",
+          "descricao": "O evento aconteceu dia 05 e outubro de 2025, à partir das 13:37",
+          "preco": "gratuíto",
+          "url": "https://mapacultural.secult.ce.gov.br/espaco/8074/"
+        }
+      ],
+      "vinculos": {
+        "projeto": null,
+        "objetoTipo": null,
+        "objetoId": null,
+        "pai": null,
+        "espacos": [],
+        "eventos": [],
+        "projetos": [],
+        "oportunidades": []
+      },
+      "linkOriginal": "https://mapacultural.secult.ce.gov.br/evento/14409/",
+      "dadosCompletosApi": {
+        "id": 14409,
+        "name": "Varanda Poética",
+        "shortDescription": "Varanda Poética é uma ação cultural contínua realizada em Jericoacoara desde 2017, dedicada à poesia, à música e às expressões da cultura popular. O projeto promove encontros gratuitos e abertos ao público, valorizando artistas locais, a oralidade, a troca de saberes e o acesso democrático à cultura.",
+        "longDescription": null,
+        "rules": null,
+        "createTimestamp": {
+          "date": "2026-01-14 17:54:55.000000",
+          "timezone_type": 3,
+          "timezone": "America/Fortaleza"
+        },
+        "status": 1,
+        "updateTimestamp": {
+          "date": "2026-01-14 18:23:30.000000",
+          "timezone_type": 3,
+          "timezone": "America/Fortaleza"
+        },
+        "owner": {
+          "id": 18653,
+          "name": "Sarah Chaves",
+          "location": {
+            "latitude": "-2.8011027",
+            "longitude": "-40.5132665"
+          },
+          "En_Municipio": "Jijoca de Jericoacoara",
+          "En_Estado": "CE",
+          "singleUrl": "https://mapacultural.secult.ce.gov.br/agente/18653/"
+        },
+        "project": null,
+        "classificacaoEtaria": "Livre",
+        "occurrences": [
+          {
+            "id": 12245,
+            "frequency": "once",
+            "spaceId": 8074,
+            "rule": {
+              "spaceId": "8074",
+              "startsAt": "13:37",
+              "duration": 503,
+              "endsAt": "22:00",
+              "frequency": "once",
+              "startsOn": "2025-10-05",
+              "until": "",
+              "description": "O evento aconteceu dia 05 e outubro de 2025, à partir das 13:37",
+              "price": "gratuíto"
+            },
+            "space": {
+              "id": 8074,
+              "location": {
+                "latitude": "0",
+                "longitude": "0"
+              },
+              "name": "Casa Emoriô",
+              "singleUrl": "https://mapacultural.secult.ce.gov.br/espaco/8074/",
+              "endereco": null,
+              "En_Bairro": null,
+              "En_Municipio": null,
+              "En_Estado": null
+            },
+            "startsOn": null,
+            "startsAt": null,
+            "endsAt": null,
+            "until": null,
+            "description": null,
+            "price": null
+          }
+        ],
+        "@files:avatar": {
+          "url": "https://mapacultural.secult.ce.gov.br/files/event/14409/blob..png"
+        },
+        "@files:avatar.avatarMedium": {
+          "url": "https://mapacultural.secult.ce.gov.br/files/event/14409/file/6678319/blob.-acabcf55aab0c6aee64c6c514dcb09bd.png"
+        },
+        "@files:avatar.avatarBig": {
+          "url": "https://mapacultural.secult.ce.gov.br/files/event/14409/file/6678319/blob.-9910c0e2ee477002da59251a46a348f4.png"
+        },
+        "@files:gallery": [
+          {
+            "url": "https://mapacultural.secult.ce.gov.br/files/event/14409/nadiacl-03955.jpg"
+          }
+        ],
+        "@files:header": {
+          "url": "https://mapacultural.secult.ce.gov.br/files/event/14409/blob.-2.png"
+        },
+        "@files:header.header": {
+          "url": "https://mapacultural.secult.ce.gov.br/files/event/14409/file/6678348/blob.-2-8bc1fe042bfea0d393f10f4c8e57ff51.png"
+        },
+        "terms": {
+          "tag": [],
+          "linguagem": [
+            "Produção Cultural"
+          ]
+        },
+        "singleUrl": "https://mapacultural.secult.ce.gov.br/evento/14409/",
+        "type": {
+          "id": 1,
+          "name": "Padrão"
+        },
+        "subTitle": null,
+        "registrationInfo": null,
+        "telefonePublico": null,
+        "preco": null,
+        "traducaoLibras": null,
+        "descricaoSonora": null,
+        "site": null,
+        "facebook": null,
+        "twitter": null,
+        "instagram": null,
+        "linkedin": null,
+        "spotify": null,
+        "youtube": null,
+        "pinterest": null,
+        "artista": null,
+        "organizador": null,
+        "publico": null,
+        "event_attendance": null,
+        "__agentRelations": null
+      }
+    }
+  ]
+}

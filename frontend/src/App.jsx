@@ -10,6 +10,7 @@ import PanelPage from './pages/PanelPage';
 import AdminPanelPage from './pages/AdminPanelPage';
 import FaqPage from './pages/FaqPage';
 import LoginPage from './pages/LoginPage';
+import AccessibilityBar from './components/AccessibilityBar';
 import { getAuthUser } from './services/api';
 
 function RequireAuth({ children }) {
@@ -35,8 +36,10 @@ function AppChromeHeader() {
 export default function App() {
   return (
     <BrowserRouter>
+      <AccessibilityBar />
       <AppChromeHeader />
       <section id="main-app">
+        <main id="main-content" className="a11y-main">
         <Routes>
           {/* Home (site/index) */}
           <Route path="/" element={<HomePage />} />
@@ -95,6 +98,7 @@ export default function App() {
           {/* Fallback */}
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
+        </main>
       </section>
       <MainFooter />
       <PublicExploreFab />

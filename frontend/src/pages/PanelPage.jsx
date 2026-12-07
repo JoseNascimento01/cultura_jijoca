@@ -391,12 +391,19 @@ export default function PanelPage({ section: propSection }) {
     }
 
     if (activeSection === 'configuracoes-privacidade') {
+      const isAdminAccount =
+        ['admin', 'gestor', 'avaliador'].includes(user?.role) ||
+        user?.profile?.email?.toLowerCase() === 'admin@gmail.com';
+
       return (
         <section className="agent-panel__subview">
           <div className="agent-panel__subview-head">
             <h2 className="agent-panel__section-title">Configurações e Privacidade</h2>
-            <Link to="/painel" className="agent-panel__subtle-link">
-              Voltar ao Painel →
+            <Link
+              to={isAdminAccount ? '/painel/admin' : '/painel'}
+              className="agent-panel__subtle-link"
+            >
+              {isAdminAccount ? 'Ir ao Painel Administrativo →' : 'Voltar ao Painel →'}
             </Link>
           </div>
 
@@ -821,7 +828,7 @@ export default function PanelPage({ section: propSection }) {
       </nav>
 
       {/* Área principal do Painel */}
-      <main className="agent-panel__main">
+      <div className="agent-panel__main">
         {/* Cabeçalho com banner de capa personalizável + foto de perfil sobreposta */}
         <header className="agent-hero">
           <div
@@ -931,7 +938,7 @@ export default function PanelPage({ section: propSection }) {
         </header>
 
         <div className="agent-panel__body">{renderMainContent()}</div>
-      </main>
+      </div>
 
       <CreateEntityModal
         entityType={modalType || 'agent'}

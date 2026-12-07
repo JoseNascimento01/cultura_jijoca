@@ -1,0 +1,1918 @@
+{
+  "metadata": {
+    "fonte": "https://mapacultural.secult.ce.gov.br",
+    "categoria": "projetos",
+    "categoriaTitulo": "Projetos",
+    "entidadeApi": "project",
+    "uf": "CE",
+    "ufNome": "Ceará",
+    "cidade": "Jijoca de Jericoacoara",
+    "arquivo": "projetos-ce-jijoca-de-jericoacoara.json",
+    "extraidoEm": "2026-12-04T17:03:41.945Z",
+    "totalRegistros": 8
+  },
+  "registros": [
+    {
+      "id": 1330,
+      "categoria": "projetos",
+      "nome": "Orquestra Jeri.",
+      "subtitulo": null,
+      "tipo": "Edital",
+      "status": 1,
+      "descricaoCurta": "Projeto orquestra Jeri, musica instrumental em uma das  mais bela praia de nosso pais,  na busca de transmitir mais  educação e novas oportunidades a  crianças e adolescentes da vila para que todos  se tornem mais capacitados e preparados para os desafios do dia a dia.",
+      "descricaoLonga": "O projeto começou com a parte de ministrar aulas de flauta doce em Jericoacoara. E atualmente se expandido para mais de 12 instrumentos diferentes. As aulas ocorrem de terça a sexta. atendendo a crianças e aos adolescentes da vila as aulas passam  a ser durante os turnos manhã e tarde e noite. Tudo isso devido à grande demanda por parte da população. \nGraças ao empenho e dedicação as crianças da oficina de flauta doce foram convidadas para se apresentar no palco do Festival Choro e Jazz, ao lado do saxofonista João Paulo (JP).  Logo no início do ano de 2017. O professor W. Khoala junto ao professor Lucas Vasconcelos começou a desenvolver o projeto da Orquestra Jeri. O grande motor para o nascimento da orquestra foi a oportunidade de se apresentar no palco do Festival Choro e Jazz, na edição de 2017, ao lado de grandes nomes da música instrumental brasileira e internacional. A apresentação foi sucesso absoluto e desde então a orquestra começou a funcionar a pleno vapor. \nO projeto visa melhora o espaço físico e ampliar os equipamentos além da parte de atendimento aos alunos com mais professores para conseguir condições mínimas para eles continuarem a desenvolver o belíssimo trabalho. Atualmente a parte da ajuda financeira se deu de grande parte pelo apoio da empresários locais que contribui com o que podem para que o projeto não acabe, pois, o Conselho Comunitário de JERICOACOARA, que disponibilizou o espaço para o desenvolvimento das atividades não possui capital para manter as aulas e instrumentos, pois a maior parte das crianças não tem condições de compra seu próprio instrumentos.  Desde então a Orquestra tem desenvolvido suas atividades no espaço do Conselho comunitário e se mantém através de doações voluntárias.",
+      "atuacao": {
+        "areas": [
+          "Música"
+        ],
+        "linguagens": [],
+        "tags": [],
+        "todas": [
+          "Música"
+        ]
+      },
+      "imagens": {
+        "avatarGrande": "https://mapacultural.secult.ce.gov.br/files/project/1330/file/725747/blob-2-d1a9601d496c9a9218fee27f60cedfb8.png",
+        "avatarMedia": "https://mapacultural.secult.ce.gov.br/files/project/1330/file/725747/blob-2-050cd7c67462a3fe84d4d83257237950.png",
+        "capa": "https://mapacultural.secult.ce.gov.br/files/project/1330/file/725743/blob-c3ef96232ad69f78449014baf74f0b2f.png",
+        "galeria": [
+          "https://mapacultural.secult.ce.gov.br/files/project/1330/24294024_1841970195878490_4314114238481709939_n.jpg",
+          "https://mapacultural.secult.ce.gov.br/files/project/1330/fotos_da_orquestra.jpg",
+          "https://mapacultural.secult.ce.gov.br/files/project/1330/img-20180908-wa0020.jpg",
+          "https://mapacultural.secult.ce.gov.br/files/project/1330/img-20180908-wa0017.jpg",
+          "https://mapacultural.secult.ce.gov.br/files/project/1330/screenshot_2019-03-20_00.48.30.png",
+          "https://mapacultural.secult.ce.gov.br/files/project/1330/screenshot_2019-03-20_00.50.10.png",
+          "https://mapacultural.secult.ce.gov.br/files/project/1330/77.jpg",
+          "https://mapacultural.secult.ce.gov.br/files/project/1330/fotos_da_orquestra-2.jpg",
+          "https://mapacultural.secult.ce.gov.br/files/project/1330/foto.jpg",
+          "https://mapacultural.secult.ce.gov.br/files/project/1330/img-20181216-wa0066.jpg",
+          "https://mapacultural.secult.ce.gov.br/files/project/1330/img-20181130-wa0121.jpg",
+          "https://mapacultural.secult.ce.gov.br/files/project/1330/img-20181202-wa0063.jpg",
+          "https://mapacultural.secult.ce.gov.br/files/project/1330/img-20181130-wa0103.jpg",
+          "https://mapacultural.secult.ce.gov.br/files/project/1330/img-20181216-wa0069.jpg",
+          "https://mapacultural.secult.ce.gov.br/files/project/1330/img-20181217-wa0014.jpg",
+          "https://mapacultural.secult.ce.gov.br/files/project/1330/img-20181217-wa0007.jpg",
+          "https://mapacultural.secult.ce.gov.br/files/project/1330/47447516_292595551393381_8598594208442621616_n.jpg",
+          "https://mapacultural.secult.ce.gov.br/files/project/1330/fb_img_1542049548747.jpg"
+        ],
+        "galeriaDetalhes": [
+          {
+            "url": "https://mapacultural.secult.ce.gov.br/files/project/1330/24294024_1841970195878490_4314114238481709939_n.jpg",
+            "titulo": null
+          },
+          {
+            "url": "https://mapacultural.secult.ce.gov.br/files/project/1330/fotos_da_orquestra.jpg",
+            "titulo": null
+          },
+          {
+            "url": "https://mapacultural.secult.ce.gov.br/files/project/1330/img-20180908-wa0020.jpg",
+            "titulo": null
+          },
+          {
+            "url": "https://mapacultural.secult.ce.gov.br/files/project/1330/img-20180908-wa0017.jpg",
+            "titulo": null
+          },
+          {
+            "url": "https://mapacultural.secult.ce.gov.br/files/project/1330/screenshot_2019-03-20_00.48.30.png",
+            "titulo": null
+          },
+          {
+            "url": "https://mapacultural.secult.ce.gov.br/files/project/1330/screenshot_2019-03-20_00.50.10.png",
+            "titulo": null
+          },
+          {
+            "url": "https://mapacultural.secult.ce.gov.br/files/project/1330/77.jpg",
+            "titulo": "Orquestra Jeri"
+          },
+          {
+            "url": "https://mapacultural.secult.ce.gov.br/files/project/1330/fotos_da_orquestra-2.jpg",
+            "titulo": "Orquestra Jeri"
+          },
+          {
+            "url": "https://mapacultural.secult.ce.gov.br/files/project/1330/foto.jpg",
+            "titulo": "Orquestra Jeri"
+          },
+          {
+            "url": "https://mapacultural.secult.ce.gov.br/files/project/1330/img-20181216-wa0066.jpg",
+            "titulo": "Orqustra Jeri"
+          },
+          {
+            "url": "https://mapacultural.secult.ce.gov.br/files/project/1330/img-20181130-wa0121.jpg",
+            "titulo": null
+          },
+          {
+            "url": "https://mapacultural.secult.ce.gov.br/files/project/1330/img-20181202-wa0063.jpg",
+            "titulo": null
+          },
+          {
+            "url": "https://mapacultural.secult.ce.gov.br/files/project/1330/img-20181130-wa0103.jpg",
+            "titulo": null
+          },
+          {
+            "url": "https://mapacultural.secult.ce.gov.br/files/project/1330/img-20181216-wa0069.jpg",
+            "titulo": null
+          },
+          {
+            "url": "https://mapacultural.secult.ce.gov.br/files/project/1330/img-20181217-wa0014.jpg",
+            "titulo": null
+          },
+          {
+            "url": "https://mapacultural.secult.ce.gov.br/files/project/1330/img-20181217-wa0007.jpg",
+            "titulo": null
+          },
+          {
+            "url": "https://mapacultural.secult.ce.gov.br/files/project/1330/47447516_292595551393381_8598594208442621616_n.jpg",
+            "titulo": null
+          },
+          {
+            "url": "https://mapacultural.secult.ce.gov.br/files/project/1330/fb_img_1542049548747.jpg",
+            "titulo": null
+          }
+        ],
+        "principal": "https://mapacultural.secult.ce.gov.br/files/project/1330/file/725747/blob-2-d1a9601d496c9a9218fee27f60cedfb8.png"
+      },
+      "videos": [
+        {
+          "titulo": "Vou vivendo",
+          "url": "https://www.youtube.com/watch?reload=9&v=8Afg9aKkClE&feature=youtu.be",
+          "embedUrl": "https://www.youtube.com/embed/8Afg9aKkClE",
+          "thumbnailUrl": "https://img.youtube.com/vi/8Afg9aKkClE/hqdefault.jpg",
+          "cadastradoEm": "Cadastrado em 20/03/2019 ás 00:46:58"
+        },
+        {
+          "titulo": "Orquestra Jeri - Apresentações de 2018.",
+          "url": "https://www.youtube.com/watch?v=gxau1r7j4O8&feature=youtu.be",
+          "embedUrl": "https://www.youtube.com/embed/gxau1r7j4O8",
+          "thumbnailUrl": "https://img.youtube.com/vi/gxau1r7j4O8/hqdefault.jpg",
+          "cadastradoEm": "Cadastrado em 20/03/2019 ás 00:48:07"
+        },
+        {
+          "titulo": "Apresentaçao",
+          "url": "https://www.youtube.com/watch?v=HVMCSsqi31M&feature=youtu.be",
+          "embedUrl": "https://www.youtube.com/embed/HVMCSsqi31M",
+          "thumbnailUrl": "https://img.youtube.com/vi/HVMCSsqi31M/hqdefault.jpg",
+          "cadastradoEm": "Cadastrado em 20/03/2019 ás 00:49:27"
+        },
+        {
+          "titulo": "Orquestra Jeri - Melhores momentos - Musica Vou vivendo - Pixinguinha.",
+          "url": "https://www.youtube.com/watch?v=mgd6I6ej1VY&feature=youtu.be",
+          "embedUrl": "https://www.youtube.com/embed/mgd6I6ej1VY",
+          "thumbnailUrl": "https://img.youtube.com/vi/mgd6I6ej1VY/hqdefault.jpg",
+          "cadastradoEm": "Cadastrado em 20/03/2019 ás 00:49:51"
+        },
+        {
+          "titulo": "Orquestra Jeri - Melhores momentos - Musica Vou vivendo - Pixinguinha.",
+          "url": "https://www.youtube.com/watch?v=ModmFvxM-Aw&feature=youtu.be",
+          "embedUrl": "https://www.youtube.com/embed/ModmFvxM-Aw",
+          "thumbnailUrl": "https://img.youtube.com/vi/ModmFvxM-Aw/hqdefault.jpg",
+          "cadastradoEm": "Cadastrado em 20/03/2019 ás 00:50:33"
+        },
+        {
+          "titulo": "Orquestra Jeri",
+          "url": "https://www.youtube.com/watch?v=25s6J4elgoI",
+          "embedUrl": "https://www.youtube.com/embed/25s6J4elgoI",
+          "thumbnailUrl": "https://img.youtube.com/vi/25s6J4elgoI/hqdefault.jpg",
+          "cadastradoEm": "Cadastrado em 20/03/2019 ás 11:08:13"
+        },
+        {
+          "titulo": "Orquestra Jeri",
+          "url": "https://www.youtube.com/watch?v=CdWtqdM4keQ",
+          "embedUrl": "https://www.youtube.com/embed/CdWtqdM4keQ",
+          "thumbnailUrl": "https://img.youtube.com/vi/CdWtqdM4keQ/hqdefault.jpg",
+          "cadastradoEm": "Cadastrado em 20/03/2019 ás 11:09:17"
+        },
+        {
+          "titulo": "Orquestra Jeri",
+          "url": "https://www.youtube.com/watch?v=GYNA2IHzdCM",
+          "embedUrl": "https://www.youtube.com/embed/GYNA2IHzdCM",
+          "thumbnailUrl": "https://img.youtube.com/vi/GYNA2IHzdCM/hqdefault.jpg",
+          "cadastradoEm": "Cadastrado em 20/03/2019 ás 11:10:08"
+        }
+      ],
+      "anexos": [],
+      "anexosDetalhes": [],
+      "endereco": {
+        "completo": null,
+        "logradouro": null,
+        "numero": null,
+        "complemento": null,
+        "bairro": null,
+        "cep": null,
+        "municipio": "Jijoca de Jericoacoara",
+        "estado": "CE",
+        "pais": null
+      },
+      "geolocalizacao": {
+        "latitude": -2.9074149492781234,
+        "longitude": -40.45443703803002,
+        "regiao": null,
+        "mesorregiao": null,
+        "microrregiao": null,
+        "codigoIbgeMunicipio": null
+      },
+      "contatos": {
+        "emailPublico": null,
+        "emailPrivado": null,
+        "telefonePublico": null,
+        "telefone1": null,
+        "telefone2": null
+      },
+      "redesSociais": {
+        "site": "https://www.facebook.com/orquestrajeri/?ref=br_rs",
+        "facebook": "https://www.facebook.com/orquestrajeri/?ref=br_rs",
+        "instagram": null,
+        "twitter": null,
+        "youtube": null,
+        "linkedin": null,
+        "spotify": null,
+        "pinterest": null
+      },
+      "detalhes": {
+        "criadoEm": "2018-11-06 12:15:40.000000",
+        "atualizadoEm": "2019-07-07 10:29:10.000000",
+        "inscricoesDe": "2018-02-01 00:00:00.000000",
+        "inscricoesAte": "2018-12-31 00:00:00.000000",
+        "horario": null,
+        "capacidade": null,
+        "classificacaoEtaria": null,
+        "preco": null,
+        "valor": "136.600,00",
+        "acessibilidade": null,
+        "acessibilidadeFisica": null,
+        "traducaoLibras": null,
+        "descricaoSonora": null,
+        "nomeCompleto": null,
+        "nomeSocial": null,
+        "escolaridade": null,
+        "genero": null,
+        "raca": null,
+        "comunidadesTradicional": null,
+        "artista": null,
+        "organizador": null,
+        "publico": null,
+        "ocorrencias": []
+      },
+      "responsavel": {
+        "id": 26645,
+        "nome": "Maestro Lucas Vasconcelos Ávares",
+        "municipio": "Jijoca de Jericoacoara",
+        "estado": "CE",
+        "url": "https://mapacultural.secult.ce.gov.br/agente/26645/"
+      },
+      "responsaveis": [
+        {
+          "id": 26645,
+          "nome": "Maestro Lucas Vasconcelos Ávares",
+          "papel": "Responsável principal",
+          "municipio": "Jijoca de Jericoacoara",
+          "estado": "CE",
+          "url": "https://mapacultural.secult.ce.gov.br/agente/26645/"
+        }
+      ],
+      "agenda": [],
+      "vinculos": {
+        "projeto": null,
+        "objetoTipo": null,
+        "objetoId": null,
+        "pai": null,
+        "espacos": [],
+        "eventos": [],
+        "projetos": [],
+        "oportunidades": []
+      },
+      "linkOriginal": "https://mapacultural.secult.ce.gov.br/projeto/1330/",
+      "dadosCompletosApi": {
+        "id": 1330,
+        "name": "Orquestra Jeri.",
+        "shortDescription": "Projeto orquestra Jeri, musica instrumental em uma das  mais bela praia de nosso pais,  na busca de transmitir mais  educação e novas oportunidades a  crianças e adolescentes da vila para que todos  se tornem mais capacitados e preparados para os desafios do dia a dia.",
+        "longDescription": "O projeto começou com a parte de ministrar aulas de flauta doce em Jericoacoara. E atualmente se expandido para mais de 12 instrumentos diferentes. As aulas ocorrem de terça a sexta. atendendo a crianças e aos adolescentes da vila as aulas passam  a ser durante os turnos manhã e tarde e noite. Tudo isso devido à grande demanda por parte da população. \nGraças ao empenho e dedicação as crianças da oficina de flauta doce foram convidadas para se apresentar no palco do Festival Choro e Jazz, ao lado do saxofonista João Paulo (JP).  Logo no início do ano de 2017. O professor W. Khoala junto ao professor Lucas Vasconcelos começou a desenvolver o projeto da Orquestra Jeri. O grande motor para o nascimento da orquestra foi a oportunidade de se apresentar no palco do Festival Choro e Jazz, na edição de 2017, ao lado de grandes nomes da música instrumental brasileira e internacional. A apresentação foi sucesso absoluto e desde então a orquestra começou a funcionar a pleno vapor. \nO projeto visa melhora o espaço físico e ampliar os equipamentos além da parte de atendimento aos alunos com mais professores para conseguir condições mínimas para eles continuarem a desenvolver o belíssimo trabalho. Atualmente a parte da ajuda financeira se deu de grande parte pelo apoio da empresários locais que contribui com o que podem para que o projeto não acabe, pois, o Conselho Comunitário de JERICOACOARA, que disponibilizou o espaço para o desenvolvimento das atividades não possui capital para manter as aulas e instrumentos, pois a maior parte das crianças não tem condições de compra seu próprio instrumentos.  Desde então a Orquestra tem desenvolvido suas atividades no espaço do Conselho comunitário e se mantém através de doações voluntárias.",
+        "updateTimestamp": {
+          "date": "2019-07-07 10:29:10.000000",
+          "timezone_type": 3,
+          "timezone": "America/Fortaleza"
+        },
+        "registrationFrom": {
+          "date": "2018-02-01 00:00:00.000000",
+          "timezone_type": 3,
+          "timezone": "America/Fortaleza"
+        },
+        "registrationTo": {
+          "date": "2018-12-31 00:00:00.000000",
+          "timezone_type": 3,
+          "timezone": "America/Fortaleza"
+        },
+        "createTimestamp": {
+          "date": "2018-11-06 12:15:40.000000",
+          "timezone_type": 3,
+          "timezone": "America/Fortaleza"
+        },
+        "status": 1,
+        "parent": null,
+        "owner": {
+          "id": 26645,
+          "name": "Maestro Lucas Vasconcelos Ávares",
+          "location": {
+            "latitude": "-2.9074149492781234",
+            "longitude": "-40.45443703803002"
+          },
+          "En_Municipio": "Jijoca de Jericoacoara",
+          "En_Estado": "CE",
+          "singleUrl": "https://mapacultural.secult.ce.gov.br/agente/26645/"
+        },
+        "site": "https://www.facebook.com/orquestrajeri/?ref=br_rs",
+        "valor": "136.600,00",
+        "facebook": "https://www.facebook.com/orquestrajeri/?ref=br_rs",
+        "contraPartida": "A  contra partida que a orquestra pretende realiza será apresentações de musica clássica, samba e choro na praça de Jericoacoara onde os eventos serão abertos ao publico, trazendo mais uma atracão turística a uma das mais belas praias de nosso pais, alem de divulgar a cultura musica as futuras gerações.",
+        "events": [],
+        "@files:header": {
+          "url": "https://mapacultural.secult.ce.gov.br/files/project/1330/blob.png"
+        },
+        "@files:header.header": {
+          "url": "https://mapacultural.secult.ce.gov.br/files/project/1330/file/725743/blob-c3ef96232ad69f78449014baf74f0b2f.png"
+        },
+        "@files:avatar": {
+          "url": "https://mapacultural.secult.ce.gov.br/files/project/1330/blob-2.png"
+        },
+        "@files:avatar.avatarMedium": {
+          "url": "https://mapacultural.secult.ce.gov.br/files/project/1330/file/725747/blob-2-050cd7c67462a3fe84d4d83257237950.png"
+        },
+        "@files:avatar.avatarBig": {
+          "url": "https://mapacultural.secult.ce.gov.br/files/project/1330/file/725747/blob-2-d1a9601d496c9a9218fee27f60cedfb8.png"
+        },
+        "@files:gallery": [
+          {
+            "url": "https://mapacultural.secult.ce.gov.br/files/project/1330/24294024_1841970195878490_4314114238481709939_n.jpg"
+          },
+          {
+            "url": "https://mapacultural.secult.ce.gov.br/files/project/1330/fotos_da_orquestra.jpg"
+          },
+          {
+            "url": "https://mapacultural.secult.ce.gov.br/files/project/1330/img-20180908-wa0020.jpg"
+          },
+          {
+            "url": "https://mapacultural.secult.ce.gov.br/files/project/1330/img-20180908-wa0017.jpg"
+          },
+          {
+            "url": "https://mapacultural.secult.ce.gov.br/files/project/1330/screenshot_2019-03-20_00.48.30.png"
+          },
+          {
+            "url": "https://mapacultural.secult.ce.gov.br/files/project/1330/screenshot_2019-03-20_00.50.10.png"
+          },
+          {
+            "url": "https://mapacultural.secult.ce.gov.br/files/project/1330/77.jpg"
+          },
+          {
+            "url": "https://mapacultural.secult.ce.gov.br/files/project/1330/fotos_da_orquestra-2.jpg"
+          },
+          {
+            "url": "https://mapacultural.secult.ce.gov.br/files/project/1330/foto.jpg"
+          },
+          {
+            "url": "https://mapacultural.secult.ce.gov.br/files/project/1330/img-20181216-wa0066.jpg"
+          },
+          {
+            "url": "https://mapacultural.secult.ce.gov.br/files/project/1330/img-20181130-wa0121.jpg"
+          },
+          {
+            "url": "https://mapacultural.secult.ce.gov.br/files/project/1330/img-20181202-wa0063.jpg"
+          },
+          {
+            "url": "https://mapacultural.secult.ce.gov.br/files/project/1330/img-20181130-wa0103.jpg"
+          },
+          {
+            "url": "https://mapacultural.secult.ce.gov.br/files/project/1330/img-20181216-wa0069.jpg"
+          },
+          {
+            "url": "https://mapacultural.secult.ce.gov.br/files/project/1330/img-20181217-wa0014.jpg"
+          },
+          {
+            "url": "https://mapacultural.secult.ce.gov.br/files/project/1330/img-20181217-wa0007.jpg"
+          },
+          {
+            "url": "https://mapacultural.secult.ce.gov.br/files/project/1330/47447516_292595551393381_8598594208442621616_n.jpg"
+          },
+          {
+            "url": "https://mapacultural.secult.ce.gov.br/files/project/1330/fb_img_1542049548747.jpg"
+          }
+        ],
+        "terms": {
+          "tag": [],
+          "area": [
+            "Música"
+          ],
+          "publico": [
+            "Crianças",
+            "Adolescentes"
+          ],
+          "municipio": [
+            "Jijoca de Jericoacoara"
+          ]
+        },
+        "singleUrl": "https://mapacultural.secult.ce.gov.br/projeto/1330/",
+        "type": {
+          "id": 9,
+          "name": "Edital"
+        },
+        "twitter": null,
+        "instagram": null,
+        "linkedin": null,
+        "spotify": null,
+        "youtube": null,
+        "pinterest": null,
+        "isAccountability": null,
+        "__agentRelations": null
+      }
+    },
+    {
+      "id": 2614,
+      "categoria": "projetos",
+      "nome": "I  Edital Arte e Cultura e Patrimônio do Município de Jijoca de Jericoacoara",
+      "subtitulo": null,
+      "tipo": "Edital",
+      "status": 1,
+      "descricaoCurta": "A PREFEITURA MUNICIPAL DE JIJOCA DE JERICOACOARA ABRE INSCRIÇÕES PARA  I  Edital Arte e Cultura e Patrimônio do Município de Jijoca de Jericoacoara",
+      "descricaoLonga": "O  I EDITAL ARTE, CULTURA E PATRIMÔNIO DO MUNICÍPIO DE JIJOCA DE JERICOACOARA tem por objeto a concessão de premiações a artistas, técnicos, grupos, coletivos e demais trabalhadoras e trabalhadores da cultura do município de Jijoca de Jericoacoara, nas categorias previstas neste Edital, para fins de reconhecimento e estímulo de ações artísticas ou culturais, já realizadas ou em andamento, de produtos ou projetos culturais finalizados ou por reconhecimento do histórico artístico cultural.",
+      "atuacao": {
+        "areas": [
+          "Artes integradas"
+        ],
+        "linguagens": [],
+        "tags": [],
+        "todas": [
+          "Artes integradas"
+        ]
+      },
+      "imagens": {
+        "avatarGrande": "https://mapacultural.secult.ce.gov.br/files/project/2614/file/1921342/blob-2-e9d7393ac4a9dc1bb809fec9ad2b45dd.png",
+        "avatarMedia": "https://mapacultural.secult.ce.gov.br/files/project/2614/file/1921342/blob-2-32b90526eec9a8af7eee9503872ad66b.png",
+        "capa": "https://mapacultural.secult.ce.gov.br/files/project/2614/file/1939381/blob-3-61a6428af37d2df6686c55888730b601.png",
+        "galeria": [],
+        "galeriaDetalhes": [],
+        "principal": "https://mapacultural.secult.ce.gov.br/files/project/2614/file/1921342/blob-2-e9d7393ac4a9dc1bb809fec9ad2b45dd.png"
+      },
+      "videos": [],
+      "anexos": [],
+      "anexosDetalhes": [],
+      "endereco": {
+        "completo": null,
+        "logradouro": null,
+        "numero": null,
+        "complemento": null,
+        "bairro": null,
+        "cep": null,
+        "municipio": "Jijoca de Jericoacoara",
+        "estado": "CE",
+        "pais": null
+      },
+      "geolocalizacao": {
+        "latitude": null,
+        "longitude": null,
+        "regiao": null,
+        "mesorregiao": null,
+        "microrregiao": null,
+        "codigoIbgeMunicipio": null
+      },
+      "contatos": {
+        "emailPublico": null,
+        "emailPrivado": null,
+        "telefonePublico": null,
+        "telefone1": null,
+        "telefone2": null
+      },
+      "redesSociais": {
+        "site": "https://www.jijocadejericoacoara.ce.gov.br/",
+        "facebook": null,
+        "instagram": null,
+        "twitter": null,
+        "youtube": null,
+        "linkedin": null,
+        "spotify": null,
+        "pinterest": null
+      },
+      "detalhes": {
+        "criadoEm": "2020-10-21 23:31:08.000000",
+        "atualizadoEm": "2020-10-28 09:57:00.000000",
+        "inscricoesDe": "2020-10-26 00:00:00.000000",
+        "inscricoesAte": "2020-11-24 00:00:00.000000",
+        "horario": null,
+        "capacidade": null,
+        "classificacaoEtaria": null,
+        "preco": null,
+        "valor": null,
+        "acessibilidade": null,
+        "acessibilidadeFisica": null,
+        "traducaoLibras": null,
+        "descricaoSonora": null,
+        "nomeCompleto": null,
+        "nomeSocial": null,
+        "escolaridade": null,
+        "genero": null,
+        "raca": null,
+        "comunidadesTradicional": null,
+        "artista": null,
+        "organizador": null,
+        "publico": null,
+        "ocorrencias": []
+      },
+      "responsavel": null,
+      "responsaveis": [],
+      "agenda": [],
+      "vinculos": {
+        "projeto": null,
+        "objetoTipo": null,
+        "objetoId": null,
+        "pai": null,
+        "espacos": [],
+        "eventos": [],
+        "projetos": [],
+        "oportunidades": []
+      },
+      "linkOriginal": "https://mapacultural.secult.ce.gov.br/projeto/2614/",
+      "dadosCompletosApi": {
+        "id": 2614,
+        "name": "I  Edital Arte e Cultura e Patrimônio do Município de Jijoca de Jericoacoara",
+        "shortDescription": "A PREFEITURA MUNICIPAL DE JIJOCA DE JERICOACOARA ABRE INSCRIÇÕES PARA  I  Edital Arte e Cultura e Patrimônio do Município de Jijoca de Jericoacoara",
+        "longDescription": "O  I EDITAL ARTE, CULTURA E PATRIMÔNIO DO MUNICÍPIO DE JIJOCA DE JERICOACOARA tem por objeto a concessão de premiações a artistas, técnicos, grupos, coletivos e demais trabalhadoras e trabalhadores da cultura do município de Jijoca de Jericoacoara, nas categorias previstas neste Edital, para fins de reconhecimento e estímulo de ações artísticas ou culturais, já realizadas ou em andamento, de produtos ou projetos culturais finalizados ou por reconhecimento do histórico artístico cultural.",
+        "updateTimestamp": {
+          "date": "2020-10-28 09:57:00.000000",
+          "timezone_type": 3,
+          "timezone": "America/Fortaleza"
+        },
+        "registrationFrom": {
+          "date": "2020-10-26 00:00:00.000000",
+          "timezone_type": 3,
+          "timezone": "America/Fortaleza"
+        },
+        "registrationTo": {
+          "date": "2020-11-24 00:00:00.000000",
+          "timezone_type": 3,
+          "timezone": "America/Fortaleza"
+        },
+        "createTimestamp": {
+          "date": "2020-10-21 23:31:08.000000",
+          "timezone_type": 3,
+          "timezone": "America/Fortaleza"
+        },
+        "status": 1,
+        "parent": null,
+        "owner": null,
+        "site": "https://www.jijocadejericoacoara.ce.gov.br/",
+        "events": [],
+        "@files:avatar": {
+          "url": "https://mapacultural.secult.ce.gov.br/files/project/2614/blob-2.png"
+        },
+        "@files:avatar.avatarMedium": {
+          "url": "https://mapacultural.secult.ce.gov.br/files/project/2614/file/1921342/blob-2-32b90526eec9a8af7eee9503872ad66b.png"
+        },
+        "@files:avatar.avatarBig": {
+          "url": "https://mapacultural.secult.ce.gov.br/files/project/2614/file/1921342/blob-2-e9d7393ac4a9dc1bb809fec9ad2b45dd.png"
+        },
+        "@files:header": {
+          "url": "https://mapacultural.secult.ce.gov.br/files/project/2614/blob-3.png"
+        },
+        "@files:header.header": {
+          "url": "https://mapacultural.secult.ce.gov.br/files/project/2614/file/1939381/blob-3-61a6428af37d2df6686c55888730b601.png"
+        },
+        "terms": {
+          "tag": [],
+          "area": [
+            "Artes integradas"
+          ],
+          "publico": [],
+          "municipio": []
+        },
+        "singleUrl": "https://mapacultural.secult.ce.gov.br/projeto/2614/",
+        "type": {
+          "id": 9,
+          "name": "Edital"
+        },
+        "facebook": null,
+        "twitter": null,
+        "instagram": null,
+        "linkedin": null,
+        "spotify": null,
+        "youtube": null,
+        "pinterest": null,
+        "contraPartida": null,
+        "valor": null,
+        "isAccountability": null,
+        "__agentRelations": null
+      }
+    },
+    {
+      "id": 3142,
+      "categoria": "projetos",
+      "nome": "Mostra Olhares das Dunas Jericoacoara",
+      "subtitulo": null,
+      "tipo": "Mostra",
+      "status": 1,
+      "descricaoCurta": "O foco do evento Olhares das Dunas - Jericoacoara está na difusão de conhecimentos no campo da fotografia, com temática embasada na cultura local, temos a intenção de resgatar e fomentar a história da vila de Jeri, da cidade de Jijoca, comunidades aos arredores, e a eco-história dos elementos naturais que compõem o Parque Nacional de Jericoacoara, contribuindo assim para a conservação ambiental e a promoção da preservação patrimonial – natural, material e imaterial da região.",
+      "descricaoLonga": "O objetivo de preservar a memória histórica, os saberes e os fazeres populares,  contribuindo para a informação de visitantes, estudantes e da própria comunidade residente. Fortalecendo assim os laços com a cultura , sustentabilidade e biodiversidade. \n\nTudo através de uma viagem nos acervos fotográficos da região.\nQueremos também  despertar a comunidade jovens e trabalhadores do turismo local para uma nova possibilidade de renda através da fotografia, isso através das nossas oficinas de iniciação fotográfica e turismo cultural.\nSerão 03 dias de evento on-line, sendo as atividades como lives, oficinas, e workshops realizadas em horários estratégicos para atender tanto os turistas como os moradores da vila e comunidades próximas. Tendo o evento ampla divulgação nos veículos de mídia locais e materiais impressos. \n\nO evento será transmitido através de um site interativo e dinâmico. Além de conter todo conteúdo programático do evento, o site servirá como ponto de apoio educacional contendo vastos informativos sobre o bioma do Parque Nacional de Jericoacoara e sua evolução e mudanças através dos anos em imagens. O site ficará disponível para acesso do público o ano todo, se tornando uma extensão fixa do evento Olhares das Dunas.",
+      "atuacao": {
+        "areas": [
+          "Fotografia"
+        ],
+        "linguagens": [],
+        "tags": [],
+        "todas": [
+          "Fotografia"
+        ]
+      },
+      "imagens": {
+        "avatarGrande": "https://mapacultural.secult.ce.gov.br/files/project/3142/file/2969805/blob-7d84276ee71cbd150c5252963177e81b.png",
+        "avatarMedia": "https://mapacultural.secult.ce.gov.br/files/project/3142/file/2969805/blob-6ba56ad36da6cea47d546d4c2c397308.png",
+        "capa": null,
+        "galeria": [
+          "https://mapacultural.secult.ce.gov.br/files/project/3142/acervojeridasantigas_161540252928511.jpg",
+          "https://mapacultural.secult.ce.gov.br/files/project/3142/acervojeridasantigas_1615402292531146.jpg",
+          "https://mapacultural.secult.ce.gov.br/files/project/3142/acervojeridasantigas_1615402365633242.jpg",
+          "https://mapacultural.secult.ce.gov.br/files/project/3142/0907dom9091.jpg",
+          "https://mapacultural.secult.ce.gov.br/files/project/3142/acervojeridasantigas_1615402495823364.jpg",
+          "https://mapacultural.secult.ce.gov.br/files/project/3142/acervojeridasantigas_1615402421408904.jpg",
+          "https://mapacultural.secult.ce.gov.br/files/project/3142/flyer_-_olhares_das_dunas.jpg"
+        ],
+        "galeriaDetalhes": [
+          {
+            "url": "https://mapacultural.secult.ce.gov.br/files/project/3142/acervojeridasantigas_161540252928511.jpg",
+            "titulo": "Casa Popular 1984"
+          },
+          {
+            "url": "https://mapacultural.secult.ce.gov.br/files/project/3142/acervojeridasantigas_1615402292531146.jpg",
+            "titulo": "Festa Tradicional dos nativos 1982"
+          },
+          {
+            "url": "https://mapacultural.secult.ce.gov.br/files/project/3142/acervojeridasantigas_1615402365633242.jpg",
+            "titulo": "Igreja da vila 1980"
+          },
+          {
+            "url": "https://mapacultural.secult.ce.gov.br/files/project/3142/0907dom9091.jpg",
+            "titulo": "Atropelamento de tartaruga causada pelo turismo sem limites"
+          },
+          {
+            "url": "https://mapacultural.secult.ce.gov.br/files/project/3142/acervojeridasantigas_1615402495823364.jpg",
+            "titulo": "Pescador nativo de Jericoacoara 1971"
+          },
+          {
+            "url": "https://mapacultural.secult.ce.gov.br/files/project/3142/acervojeridasantigas_1615402421408904.jpg",
+            "titulo": "Nativa fazendo artesanato - 1982"
+          },
+          {
+            "url": "https://mapacultural.secult.ce.gov.br/files/project/3142/flyer_-_olhares_das_dunas.jpg",
+            "titulo": "Flyer 2019"
+          }
+        ],
+        "principal": "https://mapacultural.secult.ce.gov.br/files/project/3142/file/2969805/blob-7d84276ee71cbd150c5252963177e81b.png"
+      },
+      "videos": [],
+      "anexos": [],
+      "anexosDetalhes": [],
+      "endereco": {
+        "completo": null,
+        "logradouro": null,
+        "numero": null,
+        "complemento": null,
+        "bairro": null,
+        "cep": null,
+        "municipio": "Jijoca de Jericoacoara",
+        "estado": "CE",
+        "pais": null
+      },
+      "geolocalizacao": {
+        "latitude": -2.8976939,
+        "longitude": -40.4578535,
+        "regiao": null,
+        "mesorregiao": null,
+        "microrregiao": null,
+        "codigoIbgeMunicipio": null
+      },
+      "contatos": {
+        "emailPublico": null,
+        "emailPrivado": null,
+        "telefonePublico": null,
+        "telefone1": null,
+        "telefone2": null
+      },
+      "redesSociais": {
+        "site": null,
+        "facebook": null,
+        "instagram": null,
+        "twitter": null,
+        "youtube": null,
+        "linkedin": null,
+        "spotify": null,
+        "pinterest": null
+      },
+      "detalhes": {
+        "criadoEm": "2021-03-17 13:28:29.000000",
+        "atualizadoEm": "2021-03-19 13:44:34.000000",
+        "inscricoesDe": null,
+        "inscricoesAte": null,
+        "horario": null,
+        "capacidade": null,
+        "classificacaoEtaria": null,
+        "preco": null,
+        "valor": null,
+        "acessibilidade": null,
+        "acessibilidadeFisica": null,
+        "traducaoLibras": null,
+        "descricaoSonora": null,
+        "nomeCompleto": null,
+        "nomeSocial": null,
+        "escolaridade": null,
+        "genero": null,
+        "raca": null,
+        "comunidadesTradicional": null,
+        "artista": null,
+        "organizador": null,
+        "publico": null,
+        "ocorrencias": []
+      },
+      "responsavel": {
+        "id": 46756,
+        "nome": "Douglas Kiuti",
+        "municipio": "Jijoca de Jericoacoara",
+        "estado": "CE",
+        "url": "https://mapacultural.secult.ce.gov.br/agente/46756/"
+      },
+      "responsaveis": [
+        {
+          "id": 46756,
+          "nome": "Douglas Kiuti",
+          "papel": "Responsável principal",
+          "municipio": "Jijoca de Jericoacoara",
+          "estado": "CE",
+          "url": "https://mapacultural.secult.ce.gov.br/agente/46756/"
+        }
+      ],
+      "agenda": [],
+      "vinculos": {
+        "projeto": null,
+        "objetoTipo": null,
+        "objetoId": null,
+        "pai": null,
+        "espacos": [],
+        "eventos": [],
+        "projetos": [],
+        "oportunidades": []
+      },
+      "linkOriginal": "https://mapacultural.secult.ce.gov.br/projeto/3142/",
+      "dadosCompletosApi": {
+        "id": 3142,
+        "name": "Mostra Olhares das Dunas Jericoacoara",
+        "shortDescription": "O foco do evento Olhares das Dunas - Jericoacoara está na difusão de conhecimentos no campo da fotografia, com temática embasada na cultura local, temos a intenção de resgatar e fomentar a história da vila de Jeri, da cidade de Jijoca, comunidades aos arredores, e a eco-história dos elementos naturais que compõem o Parque Nacional de Jericoacoara, contribuindo assim para a conservação ambiental e a promoção da preservação patrimonial – natural, material e imaterial da região.",
+        "longDescription": "O objetivo de preservar a memória histórica, os saberes e os fazeres populares,  contribuindo para a informação de visitantes, estudantes e da própria comunidade residente. Fortalecendo assim os laços com a cultura , sustentabilidade e biodiversidade. \n\nTudo através de uma viagem nos acervos fotográficos da região.\nQueremos também  despertar a comunidade jovens e trabalhadores do turismo local para uma nova possibilidade de renda através da fotografia, isso através das nossas oficinas de iniciação fotográfica e turismo cultural.\nSerão 03 dias de evento on-line, sendo as atividades como lives, oficinas, e workshops realizadas em horários estratégicos para atender tanto os turistas como os moradores da vila e comunidades próximas. Tendo o evento ampla divulgação nos veículos de mídia locais e materiais impressos. \n\nO evento será transmitido através de um site interativo e dinâmico. Além de conter todo conteúdo programático do evento, o site servirá como ponto de apoio educacional contendo vastos informativos sobre o bioma do Parque Nacional de Jericoacoara e sua evolução e mudanças através dos anos em imagens. O site ficará disponível para acesso do público o ano todo, se tornando uma extensão fixa do evento Olhares das Dunas.",
+        "updateTimestamp": {
+          "date": "2021-03-19 13:44:34.000000",
+          "timezone_type": 3,
+          "timezone": "America/Fortaleza"
+        },
+        "registrationFrom": null,
+        "registrationTo": null,
+        "createTimestamp": {
+          "date": "2021-03-17 13:28:29.000000",
+          "timezone_type": 3,
+          "timezone": "America/Fortaleza"
+        },
+        "status": 1,
+        "parent": null,
+        "owner": {
+          "id": 46756,
+          "name": "Douglas Kiuti",
+          "location": {
+            "latitude": "-2.8976939",
+            "longitude": "-40.4578535"
+          },
+          "En_Municipio": "Jijoca de Jericoacoara",
+          "En_Estado": "CE",
+          "singleUrl": "https://mapacultural.secult.ce.gov.br/agente/46756/"
+        },
+        "events": [],
+        "@files:avatar": {
+          "url": "https://mapacultural.secult.ce.gov.br/files/project/3142/blob.png"
+        },
+        "@files:avatar.avatarMedium": {
+          "url": "https://mapacultural.secult.ce.gov.br/files/project/3142/file/2969805/blob-6ba56ad36da6cea47d546d4c2c397308.png"
+        },
+        "@files:avatar.avatarBig": {
+          "url": "https://mapacultural.secult.ce.gov.br/files/project/3142/file/2969805/blob-7d84276ee71cbd150c5252963177e81b.png"
+        },
+        "@files:gallery": [
+          {
+            "url": "https://mapacultural.secult.ce.gov.br/files/project/3142/acervojeridasantigas_161540252928511.jpg"
+          },
+          {
+            "url": "https://mapacultural.secult.ce.gov.br/files/project/3142/acervojeridasantigas_1615402292531146.jpg"
+          },
+          {
+            "url": "https://mapacultural.secult.ce.gov.br/files/project/3142/acervojeridasantigas_1615402365633242.jpg"
+          },
+          {
+            "url": "https://mapacultural.secult.ce.gov.br/files/project/3142/0907dom9091.jpg"
+          },
+          {
+            "url": "https://mapacultural.secult.ce.gov.br/files/project/3142/acervojeridasantigas_1615402495823364.jpg"
+          },
+          {
+            "url": "https://mapacultural.secult.ce.gov.br/files/project/3142/acervojeridasantigas_1615402421408904.jpg"
+          },
+          {
+            "url": "https://mapacultural.secult.ce.gov.br/files/project/3142/flyer_-_olhares_das_dunas.jpg"
+          }
+        ],
+        "terms": {
+          "tag": [],
+          "area": [
+            "Fotografia"
+          ],
+          "publico": [],
+          "municipio": []
+        },
+        "singleUrl": "https://mapacultural.secult.ce.gov.br/projeto/3142/",
+        "type": {
+          "id": 5,
+          "name": "Mostra"
+        },
+        "site": null,
+        "facebook": null,
+        "twitter": null,
+        "instagram": null,
+        "linkedin": null,
+        "spotify": null,
+        "youtube": null,
+        "pinterest": null,
+        "contraPartida": null,
+        "valor": null,
+        "isAccountability": null,
+        "__agentRelations": null
+      }
+    },
+    {
+      "id": 3415,
+      "categoria": "projetos",
+      "nome": "Canto de dentro do meu canto",
+      "subtitulo": null,
+      "tipo": "Exibição",
+      "status": 1,
+      "descricaoCurta": "Musical",
+      "descricaoLonga": null,
+      "atuacao": {
+        "areas": [
+          "Música"
+        ],
+        "linguagens": [],
+        "tags": [],
+        "todas": [
+          "Música"
+        ]
+      },
+      "imagens": {
+        "avatarGrande": "https://mapacultural.secult.ce.gov.br/files/project/3415/file/3220841/blob-5d25bbe6047850eed25ec80d16df5751.png",
+        "avatarMedia": "https://mapacultural.secult.ce.gov.br/files/project/3415/file/3220841/blob-3efd82189653a0c54b3c3f34dd77a59d.png",
+        "capa": "https://mapacultural.secult.ce.gov.br/files/project/3415/file/3220844/blob-2-a6ea7979908bddcf5270af8a2f5cd2cf.png",
+        "galeria": [
+          "https://mapacultural.secult.ce.gov.br/files/project/3415/img_20210513_142328_310.jpg"
+        ],
+        "galeriaDetalhes": [
+          {
+            "url": "https://mapacultural.secult.ce.gov.br/files/project/3415/img_20210513_142328_310.jpg",
+            "titulo": null
+          }
+        ],
+        "principal": "https://mapacultural.secult.ce.gov.br/files/project/3415/file/3220841/blob-5d25bbe6047850eed25ec80d16df5751.png"
+      },
+      "videos": [],
+      "anexos": [],
+      "anexosDetalhes": [],
+      "endereco": {
+        "completo": null,
+        "logradouro": null,
+        "numero": null,
+        "complemento": null,
+        "bairro": null,
+        "cep": null,
+        "municipio": "Jijoca de Jericoacoara",
+        "estado": "CE",
+        "pais": null
+      },
+      "geolocalizacao": {
+        "latitude": null,
+        "longitude": null,
+        "regiao": null,
+        "mesorregiao": null,
+        "microrregiao": null,
+        "codigoIbgeMunicipio": null
+      },
+      "contatos": {
+        "emailPublico": null,
+        "emailPrivado": null,
+        "telefonePublico": null,
+        "telefone1": null,
+        "telefone2": null
+      },
+      "redesSociais": {
+        "site": null,
+        "facebook": null,
+        "instagram": null,
+        "twitter": null,
+        "youtube": null,
+        "linkedin": null,
+        "spotify": null,
+        "pinterest": null
+      },
+      "detalhes": {
+        "criadoEm": "2021-05-18 13:57:08.000000",
+        "atualizadoEm": "2021-05-18 14:02:12.000000",
+        "inscricoesDe": null,
+        "inscricoesAte": null,
+        "horario": null,
+        "capacidade": null,
+        "classificacaoEtaria": null,
+        "preco": null,
+        "valor": null,
+        "acessibilidade": null,
+        "acessibilidadeFisica": null,
+        "traducaoLibras": null,
+        "descricaoSonora": null,
+        "nomeCompleto": null,
+        "nomeSocial": null,
+        "escolaridade": null,
+        "genero": null,
+        "raca": null,
+        "comunidadesTradicional": null,
+        "artista": null,
+        "organizador": null,
+        "publico": null,
+        "ocorrencias": []
+      },
+      "responsavel": {
+        "id": 41726,
+        "nome": "Roberto Cavalcante",
+        "municipio": "Jijoca de Jericoacoara",
+        "estado": null,
+        "url": "https://mapacultural.secult.ce.gov.br/agente/41726/"
+      },
+      "responsaveis": [
+        {
+          "id": 41726,
+          "nome": "Roberto Cavalcante",
+          "papel": "Responsável principal",
+          "municipio": "Jijoca de Jericoacoara",
+          "estado": null,
+          "url": "https://mapacultural.secult.ce.gov.br/agente/41726/"
+        }
+      ],
+      "agenda": [],
+      "vinculos": {
+        "projeto": null,
+        "objetoTipo": null,
+        "objetoId": null,
+        "pai": null,
+        "espacos": [],
+        "eventos": [],
+        "projetos": [],
+        "oportunidades": []
+      },
+      "linkOriginal": "https://mapacultural.secult.ce.gov.br/projeto/3415/",
+      "dadosCompletosApi": {
+        "id": 3415,
+        "name": "Canto de dentro do meu canto",
+        "shortDescription": "Musical",
+        "longDescription": "",
+        "updateTimestamp": {
+          "date": "2021-05-18 14:02:12.000000",
+          "timezone_type": 3,
+          "timezone": "America/Fortaleza"
+        },
+        "registrationFrom": null,
+        "registrationTo": null,
+        "createTimestamp": {
+          "date": "2021-05-18 13:57:08.000000",
+          "timezone_type": 3,
+          "timezone": "America/Fortaleza"
+        },
+        "status": 1,
+        "parent": null,
+        "owner": {
+          "id": 41726,
+          "name": "Roberto Cavalcante",
+          "location": {
+            "latitude": 0,
+            "longitude": 0
+          },
+          "En_Municipio": "Jijoca de Jericoacoara",
+          "singleUrl": "https://mapacultural.secult.ce.gov.br/agente/41726/",
+          "En_Estado": null
+        },
+        "events": [],
+        "@files:avatar": {
+          "url": "https://mapacultural.secult.ce.gov.br/files/project/3415/blob.png"
+        },
+        "@files:avatar.avatarMedium": {
+          "url": "https://mapacultural.secult.ce.gov.br/files/project/3415/file/3220841/blob-3efd82189653a0c54b3c3f34dd77a59d.png"
+        },
+        "@files:header": {
+          "url": "https://mapacultural.secult.ce.gov.br/files/project/3415/blob-2.png"
+        },
+        "@files:header.header": {
+          "url": "https://mapacultural.secult.ce.gov.br/files/project/3415/file/3220844/blob-2-a6ea7979908bddcf5270af8a2f5cd2cf.png"
+        },
+        "@files:avatar.avatarBig": {
+          "url": "https://mapacultural.secult.ce.gov.br/files/project/3415/file/3220841/blob-5d25bbe6047850eed25ec80d16df5751.png"
+        },
+        "@files:gallery": [
+          {
+            "url": "https://mapacultural.secult.ce.gov.br/files/project/3415/img_20210513_142328_310.jpg"
+          }
+        ],
+        "terms": {
+          "tag": [],
+          "area": [
+            "Música"
+          ],
+          "publico": [],
+          "municipio": []
+        },
+        "singleUrl": "https://mapacultural.secult.ce.gov.br/projeto/3415/",
+        "type": {
+          "id": 13,
+          "name": "Exibição"
+        },
+        "site": null,
+        "facebook": null,
+        "twitter": null,
+        "instagram": null,
+        "linkedin": null,
+        "spotify": null,
+        "youtube": null,
+        "pinterest": null,
+        "contraPartida": null,
+        "valor": null,
+        "isAccountability": null,
+        "__agentRelations": null
+      }
+    },
+    {
+      "id": 5399,
+      "categoria": "projetos",
+      "nome": "Arte Mirim Jericoacoara",
+      "subtitulo": null,
+      "tipo": "Oficina",
+      "status": 1,
+      "descricaoCurta": "Oficina de arte para crianças na praça de Jericoacoara.",
+      "descricaoLonga": null,
+      "atuacao": {
+        "areas": [
+          "Artes Visuais"
+        ],
+        "linguagens": [],
+        "tags": [],
+        "todas": [
+          "Artes Visuais"
+        ]
+      },
+      "imagens": {
+        "avatarGrande": null,
+        "avatarMedia": null,
+        "capa": null,
+        "galeria": [],
+        "galeriaDetalhes": [],
+        "principal": null
+      },
+      "videos": [],
+      "anexos": [],
+      "anexosDetalhes": [],
+      "endereco": {
+        "completo": null,
+        "logradouro": null,
+        "numero": null,
+        "complemento": null,
+        "bairro": null,
+        "cep": null,
+        "municipio": "Jijoca de Jericoacoara",
+        "estado": "CE",
+        "pais": null
+      },
+      "geolocalizacao": {
+        "latitude": -2.7984048544714253,
+        "longitude": -40.51227807998657,
+        "regiao": null,
+        "mesorregiao": null,
+        "microrregiao": null,
+        "codigoIbgeMunicipio": null
+      },
+      "contatos": {
+        "emailPublico": null,
+        "emailPrivado": null,
+        "telefonePublico": null,
+        "telefone1": null,
+        "telefone2": null
+      },
+      "redesSociais": {
+        "site": null,
+        "facebook": null,
+        "instagram": null,
+        "twitter": null,
+        "youtube": null,
+        "linkedin": null,
+        "spotify": null,
+        "pinterest": null
+      },
+      "detalhes": {
+        "criadoEm": "2023-12-10 20:35:44.000000",
+        "atualizadoEm": null,
+        "inscricoesDe": null,
+        "inscricoesAte": null,
+        "horario": null,
+        "capacidade": null,
+        "classificacaoEtaria": null,
+        "preco": null,
+        "valor": null,
+        "acessibilidade": null,
+        "acessibilidadeFisica": null,
+        "traducaoLibras": null,
+        "descricaoSonora": null,
+        "nomeCompleto": null,
+        "nomeSocial": null,
+        "escolaridade": null,
+        "genero": null,
+        "raca": null,
+        "comunidadesTradicional": null,
+        "artista": null,
+        "organizador": null,
+        "publico": null,
+        "ocorrencias": []
+      },
+      "responsavel": {
+        "id": 81694,
+        "nome": "Patrícia Oréfice Ollitta",
+        "municipio": "Jijoca de Jericoacoara",
+        "estado": "CE",
+        "url": "https://mapacultural.secult.ce.gov.br/agente/81694/"
+      },
+      "responsaveis": [
+        {
+          "id": 81694,
+          "nome": "Patrícia Oréfice Ollitta",
+          "papel": "Responsável principal",
+          "municipio": "Jijoca de Jericoacoara",
+          "estado": "CE",
+          "url": "https://mapacultural.secult.ce.gov.br/agente/81694/"
+        }
+      ],
+      "agenda": [],
+      "vinculos": {
+        "projeto": null,
+        "objetoTipo": null,
+        "objetoId": null,
+        "pai": null,
+        "espacos": [],
+        "eventos": [],
+        "projetos": [],
+        "oportunidades": []
+      },
+      "linkOriginal": "https://mapacultural.secult.ce.gov.br/projeto/5399/",
+      "dadosCompletosApi": {
+        "id": 5399,
+        "name": "Arte Mirim Jericoacoara",
+        "shortDescription": "Oficina de arte para crianças na praça de Jericoacoara.",
+        "longDescription": null,
+        "updateTimestamp": null,
+        "registrationFrom": null,
+        "registrationTo": null,
+        "createTimestamp": {
+          "date": "2023-12-10 20:35:44.000000",
+          "timezone_type": 3,
+          "timezone": "America/Fortaleza"
+        },
+        "status": 1,
+        "parent": null,
+        "owner": {
+          "id": 81694,
+          "name": "Patrícia Oréfice Ollitta ",
+          "location": {
+            "latitude": "-2.7984048544714253",
+            "longitude": "-40.51227807998657"
+          },
+          "En_Municipio": "Jijoca de Jericoacoara",
+          "En_Estado": "CE",
+          "singleUrl": "https://mapacultural.secult.ce.gov.br/agente/81694/"
+        },
+        "events": [],
+        "terms": {
+          "tag": [],
+          "area": [
+            "Artes Visuais"
+          ],
+          "publico": [],
+          "municipio": []
+        },
+        "singleUrl": "https://mapacultural.secult.ce.gov.br/projeto/5399/",
+        "type": {
+          "id": 24,
+          "name": "Oficina"
+        },
+        "site": null,
+        "facebook": null,
+        "twitter": null,
+        "instagram": null,
+        "linkedin": null,
+        "spotify": null,
+        "youtube": null,
+        "pinterest": null,
+        "contraPartida": null,
+        "valor": null,
+        "isAccountability": null,
+        "__agentRelations": null
+      }
+    },
+    {
+      "id": 5583,
+      "categoria": "projetos",
+      "nome": "LILIAN ALVES",
+      "subtitulo": null,
+      "tipo": "Fórum",
+      "status": 1,
+      "descricaoCurta": "1º FORUM DO SELO UNICEF 2021            >",
+      "descricaoLonga": null,
+      "atuacao": {
+        "areas": [
+          "Educação"
+        ],
+        "linguagens": [],
+        "tags": [],
+        "todas": [
+          "Educação"
+        ]
+      },
+      "imagens": {
+        "avatarGrande": null,
+        "avatarMedia": null,
+        "capa": null,
+        "galeria": [],
+        "galeriaDetalhes": [],
+        "principal": null
+      },
+      "videos": [
+        {
+          "titulo": "1º FÓRUM DO SELO UNICEF DE JIJOCA DE JERICOACOARA- EDIÇÃO 2021/2024",
+          "url": "https://studio.youtube.com/video/FQ2j4OHQzik/edit",
+          "embedUrl": null,
+          "thumbnailUrl": null,
+          "cadastradoEm": "Cadastrado em 16/04/2024 ás 18:32:33"
+        }
+      ],
+      "anexos": [],
+      "anexosDetalhes": [],
+      "endereco": {
+        "completo": null,
+        "logradouro": null,
+        "numero": null,
+        "complemento": null,
+        "bairro": null,
+        "cep": null,
+        "municipio": "Jijoca de Jericoacoara",
+        "estado": "CE",
+        "pais": null
+      },
+      "geolocalizacao": {
+        "latitude": null,
+        "longitude": null,
+        "regiao": null,
+        "mesorregiao": null,
+        "microrregiao": null,
+        "codigoIbgeMunicipio": null
+      },
+      "contatos": {
+        "emailPublico": null,
+        "emailPrivado": null,
+        "telefonePublico": null,
+        "telefone1": null,
+        "telefone2": null
+      },
+      "redesSociais": {
+        "site": null,
+        "facebook": null,
+        "instagram": null,
+        "twitter": null,
+        "youtube": null,
+        "linkedin": null,
+        "spotify": null,
+        "pinterest": null
+      },
+      "detalhes": {
+        "criadoEm": "2024-04-16 18:12:24.000000",
+        "atualizadoEm": "2024-04-16 18:33:28.000000",
+        "inscricoesDe": null,
+        "inscricoesAte": null,
+        "horario": null,
+        "capacidade": null,
+        "classificacaoEtaria": null,
+        "preco": null,
+        "valor": null,
+        "acessibilidade": null,
+        "acessibilidadeFisica": null,
+        "traducaoLibras": null,
+        "descricaoSonora": null,
+        "nomeCompleto": null,
+        "nomeSocial": null,
+        "escolaridade": null,
+        "genero": null,
+        "raca": null,
+        "comunidadesTradicional": null,
+        "artista": null,
+        "organizador": null,
+        "publico": null,
+        "ocorrencias": []
+      },
+      "responsavel": {
+        "id": 10140,
+        "nome": "LILIAN ALVES",
+        "municipio": "Jijoca de Jericoacoara",
+        "estado": "CE",
+        "url": "https://mapacultural.secult.ce.gov.br/agente/10140/"
+      },
+      "responsaveis": [
+        {
+          "id": 10140,
+          "nome": "LILIAN ALVES",
+          "papel": "Responsável principal",
+          "municipio": "Jijoca de Jericoacoara",
+          "estado": "CE",
+          "url": "https://mapacultural.secult.ce.gov.br/agente/10140/"
+        }
+      ],
+      "agenda": [],
+      "vinculos": {
+        "projeto": null,
+        "objetoTipo": null,
+        "objetoId": null,
+        "pai": null,
+        "espacos": [],
+        "eventos": [],
+        "projetos": [],
+        "oportunidades": []
+      },
+      "linkOriginal": "https://mapacultural.secult.ce.gov.br/projeto/5583/",
+      "dadosCompletosApi": {
+        "id": 5583,
+        "name": "LILIAN ALVES",
+        "shortDescription": "1º FORUM DO SELO UNICEF 2021            >",
+        "longDescription": "",
+        "updateTimestamp": {
+          "date": "2024-04-16 18:33:28.000000",
+          "timezone_type": 3,
+          "timezone": "America/Fortaleza"
+        },
+        "registrationFrom": null,
+        "registrationTo": null,
+        "createTimestamp": {
+          "date": "2024-04-16 18:12:24.000000",
+          "timezone_type": 3,
+          "timezone": "America/Fortaleza"
+        },
+        "status": 1,
+        "parent": null,
+        "owner": {
+          "id": 10140,
+          "name": "LILIAN ALVES",
+          "location": {
+            "latitude": "-4.537181713672371",
+            "longitude": "-39.02420058846473"
+          },
+          "En_Municipio": "Jijoca de Jericoacoara",
+          "En_Estado": "CE",
+          "singleUrl": "https://mapacultural.secult.ce.gov.br/agente/10140/"
+        },
+        "events": [],
+        "terms": {
+          "tag": [],
+          "area": [
+            "Educação"
+          ],
+          "publico": [],
+          "municipio": []
+        },
+        "singleUrl": "https://mapacultural.secult.ce.gov.br/projeto/5583/",
+        "type": {
+          "id": 22,
+          "name": "Fórum"
+        },
+        "site": null,
+        "facebook": null,
+        "twitter": null,
+        "instagram": null,
+        "linkedin": null,
+        "spotify": null,
+        "youtube": null,
+        "pinterest": null,
+        "contraPartida": null,
+        "valor": null,
+        "isAccountability": null,
+        "__agentRelations": null
+      }
+    },
+    {
+      "id": 7140,
+      "categoria": "projetos",
+      "nome": "PROJETO EXPRESSARTE - Juliano Chaves",
+      "subtitulo": null,
+      "tipo": "Oficina",
+      "status": 1,
+      "descricaoCurta": "O Expressarte é um projeto de teatro voltado para fortalecer a expressão artística, emocional e social de crianças e jovens. Por meio de oficinas práticas, jogos teatrais e vivências criativas, o projeto promove acesso à arte, desenvolvimento da criatividade, acolhimento emocional e protagonismo cultural dentro da comunidade.            >            >            >",
+      "descricaoLonga": "O projeto Expressarte: alma em cena, resistência em ação tem como objetivo realizar workshops, oficinas teatrais e intervenções artísticas com a participação ativa da comunidade, especialmente de jovens e adultos. Através do teatro, busca-se promover a inclusão cultural, a formação artística e o fortalecimento da identidade local, proporcionando um espaço onde a arte se torna ferramenta de expressão, empoderamento e transformação social. A importância do projeto para a sociedade está em sua capacidade de democratizar o acesso à cultura, dar visibilidade a vozes silenciadas e oferecer palco a pautas pertinentes para a nossa realidade. A ideia surgiu diante da escassez de movimentos culturais, especialmente em uma era dominada pela tecnologia, em que cada vez mais crianças e jovens se afastam da cultura e da vivência social. O Expressarte nasce, assim, do desejo de ocupar espaços com sensibilidade e resistência, oferecendo à comunidade uma alternativa criativa e libertadora diante dos desafios sociais e culturais do nosso tempo.",
+      "atuacao": {
+        "areas": [
+          "Teatro"
+        ],
+        "linguagens": [],
+        "tags": [],
+        "todas": [
+          "Teatro"
+        ]
+      },
+      "imagens": {
+        "avatarGrande": "https://mapacultural.secult.ce.gov.br/files/project/7140/file/6632285/blob.-cbcc4379406a8e2d798514dad978f535.png",
+        "avatarMedia": "https://mapacultural.secult.ce.gov.br/files/project/7140/file/6632285/blob.-d6a7eff83e31231ca85bc5045d975c34.png",
+        "capa": null,
+        "galeria": [
+          "https://mapacultural.secult.ce.gov.br/files/project/7140/album-expressarte-1.png",
+          "https://mapacultural.secult.ce.gov.br/files/project/7140/album-expressarte-2-2.png",
+          "https://mapacultural.secult.ce.gov.br/files/project/7140/album-expressarte-3.png",
+          "https://mapacultural.secult.ce.gov.br/files/project/7140/album-expressarte-4.png",
+          "https://mapacultural.secult.ce.gov.br/files/project/7140/album-expressarte-5.png",
+          "https://mapacultural.secult.ce.gov.br/files/project/7140/album-expressarte-6.png",
+          "https://mapacultural.secult.ce.gov.br/files/project/7140/album-expressarte-7.png",
+          "https://mapacultural.secult.ce.gov.br/files/project/7140/album-expressarte-8.png",
+          "https://mapacultural.secult.ce.gov.br/files/project/7140/album-expressarte-9.png",
+          "https://mapacultural.secult.ce.gov.br/files/project/7140/album-expressarte-10.png"
+        ],
+        "galeriaDetalhes": [
+          {
+            "url": "https://mapacultural.secult.ce.gov.br/files/project/7140/album-expressarte-1.png",
+            "titulo": null
+          },
+          {
+            "url": "https://mapacultural.secult.ce.gov.br/files/project/7140/album-expressarte-2-2.png",
+            "titulo": null
+          },
+          {
+            "url": "https://mapacultural.secult.ce.gov.br/files/project/7140/album-expressarte-3.png",
+            "titulo": null
+          },
+          {
+            "url": "https://mapacultural.secult.ce.gov.br/files/project/7140/album-expressarte-4.png",
+            "titulo": null
+          },
+          {
+            "url": "https://mapacultural.secult.ce.gov.br/files/project/7140/album-expressarte-5.png",
+            "titulo": null
+          },
+          {
+            "url": "https://mapacultural.secult.ce.gov.br/files/project/7140/album-expressarte-6.png",
+            "titulo": null
+          },
+          {
+            "url": "https://mapacultural.secult.ce.gov.br/files/project/7140/album-expressarte-7.png",
+            "titulo": null
+          },
+          {
+            "url": "https://mapacultural.secult.ce.gov.br/files/project/7140/album-expressarte-8.png",
+            "titulo": null
+          },
+          {
+            "url": "https://mapacultural.secult.ce.gov.br/files/project/7140/album-expressarte-9.png",
+            "titulo": null
+          },
+          {
+            "url": "https://mapacultural.secult.ce.gov.br/files/project/7140/album-expressarte-10.png",
+            "titulo": null
+          }
+        ],
+        "principal": "https://mapacultural.secult.ce.gov.br/files/project/7140/file/6632285/blob.-cbcc4379406a8e2d798514dad978f535.png"
+      },
+      "videos": [
+        {
+          "titulo": "01",
+          "url": "https://youtube.com/shorts/2XoqCBOJHAg?feature=share",
+          "embedUrl": "https://www.youtube.com/embed/2XoqCBOJHAg",
+          "thumbnailUrl": "https://img.youtube.com/vi/2XoqCBOJHAg/hqdefault.jpg",
+          "cadastradoEm": "Cadastrado em 08/12/2025 ás 12:21:48"
+        }
+      ],
+      "anexos": [],
+      "anexosDetalhes": [],
+      "endereco": {
+        "completo": null,
+        "logradouro": null,
+        "numero": null,
+        "complemento": null,
+        "bairro": null,
+        "cep": null,
+        "municipio": "Jijoca de Jericoacoara",
+        "estado": "CE",
+        "pais": null
+      },
+      "geolocalizacao": {
+        "latitude": null,
+        "longitude": null,
+        "regiao": null,
+        "mesorregiao": null,
+        "microrregiao": null,
+        "codigoIbgeMunicipio": null
+      },
+      "contatos": {
+        "emailPublico": null,
+        "emailPrivado": null,
+        "telefonePublico": null,
+        "telefone1": null,
+        "telefone2": null
+      },
+      "redesSociais": {
+        "site": "https://www.instagram.com/expressarteceara",
+        "facebook": null,
+        "instagram": null,
+        "twitter": null,
+        "youtube": null,
+        "linkedin": null,
+        "spotify": null,
+        "pinterest": null
+      },
+      "detalhes": {
+        "criadoEm": "2025-12-08 11:53:36.000000",
+        "atualizadoEm": "2025-12-08 12:22:00.000000",
+        "inscricoesDe": "2025-06-27 00:00:00.000000",
+        "inscricoesAte": "2025-12-28 00:00:00.000000",
+        "horario": null,
+        "capacidade": null,
+        "classificacaoEtaria": null,
+        "preco": null,
+        "valor": null,
+        "acessibilidade": null,
+        "acessibilidadeFisica": null,
+        "traducaoLibras": null,
+        "descricaoSonora": null,
+        "nomeCompleto": null,
+        "nomeSocial": null,
+        "escolaridade": null,
+        "genero": null,
+        "raca": null,
+        "comunidadesTradicional": null,
+        "artista": null,
+        "organizador": null,
+        "publico": null,
+        "ocorrencias": []
+      },
+      "responsavel": {
+        "id": 17154,
+        "nome": "Juliano Chaves",
+        "municipio": "Jijoca de Jericoacoara",
+        "estado": null,
+        "url": "https://mapacultural.secult.ce.gov.br/agente/17154/"
+      },
+      "responsaveis": [
+        {
+          "id": 17154,
+          "nome": "Juliano Chaves",
+          "papel": "Responsável principal",
+          "municipio": "Jijoca de Jericoacoara",
+          "estado": null,
+          "url": "https://mapacultural.secult.ce.gov.br/agente/17154/"
+        }
+      ],
+      "agenda": [],
+      "vinculos": {
+        "projeto": null,
+        "objetoTipo": null,
+        "objetoId": null,
+        "pai": null,
+        "espacos": [],
+        "eventos": [],
+        "projetos": [],
+        "oportunidades": []
+      },
+      "linkOriginal": "https://mapacultural.secult.ce.gov.br/projeto/7140/",
+      "dadosCompletosApi": {
+        "id": 7140,
+        "name": "PROJETO EXPRESSARTE - Juliano Chaves",
+        "shortDescription": "O Expressarte é um projeto de teatro voltado para fortalecer a expressão artística, emocional e social de crianças e jovens. Por meio de oficinas práticas, jogos teatrais e vivências criativas, o projeto promove acesso à arte, desenvolvimento da criatividade, acolhimento emocional e protagonismo cultural dentro da comunidade.            >            >            >",
+        "longDescription": "O projeto Expressarte: alma em cena, resistência em ação tem como objetivo realizar workshops, oficinas teatrais e intervenções artísticas com a participação ativa da comunidade, especialmente de jovens e adultos. Através do teatro, busca-se promover a inclusão cultural, a formação artística e o fortalecimento da identidade local, proporcionando um espaço onde a arte se torna ferramenta de expressão, empoderamento e transformação social. A importância do projeto para a sociedade está em sua capacidade de democratizar o acesso à cultura, dar visibilidade a vozes silenciadas e oferecer palco a pautas pertinentes para a nossa realidade. A ideia surgiu diante da escassez de movimentos culturais, especialmente em uma era dominada pela tecnologia, em que cada vez mais crianças e jovens se afastam da cultura e da vivência social. O Expressarte nasce, assim, do desejo de ocupar espaços com sensibilidade e resistência, oferecendo à comunidade uma alternativa criativa e libertadora diante dos desafios sociais e culturais do nosso tempo.",
+        "updateTimestamp": {
+          "date": "2025-12-08 12:22:00.000000",
+          "timezone_type": 3,
+          "timezone": "America/Fortaleza"
+        },
+        "registrationFrom": {
+          "date": "2025-06-27 00:00:00.000000",
+          "timezone_type": 3,
+          "timezone": "America/Fortaleza"
+        },
+        "registrationTo": {
+          "date": "2025-12-28 00:00:00.000000",
+          "timezone_type": 3,
+          "timezone": "America/Fortaleza"
+        },
+        "createTimestamp": {
+          "date": "2025-12-08 11:53:36.000000",
+          "timezone_type": 3,
+          "timezone": "America/Fortaleza"
+        },
+        "status": 1,
+        "parent": null,
+        "owner": {
+          "id": 17154,
+          "name": "Juliano Chaves",
+          "location": {
+            "latitude": 0,
+            "longitude": 0
+          },
+          "En_Municipio": "Jijoca de Jericoacoara",
+          "singleUrl": "https://mapacultural.secult.ce.gov.br/agente/17154/",
+          "En_Estado": null
+        },
+        "site": "https://www.instagram.com/expressarteceara",
+        "contraPartida": "A contrapartida foi executada por meio da realização das oficinas práticas de teatro na Escola Igardene Fonteles, como ação gratuita destinada aos estudantes do Ensino Fundamental. O projeto ocorreu dentro das salas de aula da própria escola, garantindo acesso direto às práticas artísticas e ao conteúdo proposto pelo projeto.",
+        "events": [],
+        "@files:avatar": {
+          "url": "https://mapacultural.secult.ce.gov.br/files/project/7140/blob..png"
+        },
+        "@files:avatar.avatarMedium": {
+          "url": "https://mapacultural.secult.ce.gov.br/files/project/7140/file/6632285/blob.-d6a7eff83e31231ca85bc5045d975c34.png"
+        },
+        "@files:avatar.avatarBig": {
+          "url": "https://mapacultural.secult.ce.gov.br/files/project/7140/file/6632285/blob.-cbcc4379406a8e2d798514dad978f535.png"
+        },
+        "@files:gallery": [
+          {
+            "url": "https://mapacultural.secult.ce.gov.br/files/project/7140/album-expressarte-1.png"
+          },
+          {
+            "url": "https://mapacultural.secult.ce.gov.br/files/project/7140/album-expressarte-2-2.png"
+          },
+          {
+            "url": "https://mapacultural.secult.ce.gov.br/files/project/7140/album-expressarte-3.png"
+          },
+          {
+            "url": "https://mapacultural.secult.ce.gov.br/files/project/7140/album-expressarte-4.png"
+          },
+          {
+            "url": "https://mapacultural.secult.ce.gov.br/files/project/7140/album-expressarte-5.png"
+          },
+          {
+            "url": "https://mapacultural.secult.ce.gov.br/files/project/7140/album-expressarte-6.png"
+          },
+          {
+            "url": "https://mapacultural.secult.ce.gov.br/files/project/7140/album-expressarte-7.png"
+          },
+          {
+            "url": "https://mapacultural.secult.ce.gov.br/files/project/7140/album-expressarte-8.png"
+          },
+          {
+            "url": "https://mapacultural.secult.ce.gov.br/files/project/7140/album-expressarte-9.png"
+          },
+          {
+            "url": "https://mapacultural.secult.ce.gov.br/files/project/7140/album-expressarte-10.png"
+          }
+        ],
+        "terms": {
+          "tag": [],
+          "area": [
+            "Teatro"
+          ],
+          "publico": [],
+          "municipio": []
+        },
+        "singleUrl": "https://mapacultural.secult.ce.gov.br/projeto/7140/",
+        "type": {
+          "id": 24,
+          "name": "Oficina"
+        },
+        "facebook": null,
+        "twitter": null,
+        "instagram": null,
+        "linkedin": null,
+        "spotify": null,
+        "youtube": null,
+        "pinterest": null,
+        "valor": null,
+        "isAccountability": null,
+        "__agentRelations": null
+      }
+    },
+    {
+      "id": 7454,
+      "categoria": "projetos",
+      "nome": "Programa de Fortalecimento de Artistas Independentes de Jericoacoara",
+      "subtitulo": null,
+      "tipo": "Programa",
+      "status": 1,
+      "descricaoCurta": "Iniciativa de produção cultural focada no desenvolvimento de artistas independentes, com apoio na estruturação de projetos, organização profissional e acesso a editais e políticas públicas de cultura em Jericoacoara (CE).            >            >            >            >",
+      "descricaoLonga": "O programa “Fortalecimento de Artistas Independentes de Jericoacoara” tem como objetivo apoiar artistas locais no desenvolvimento profissional e no acesso a políticas públicas de cultura.\n\nA iniciativa atende artistas de diversas linguagens, como música, dança, artes visuais e cultura popular, oferecendo suporte na organização de portfólios, estruturação de projetos culturais e orientação para participação em editais e oportunidades de fomento.\n\nO programa surge a partir da vivência e conexão com artistas da região, identificando a necessidade de apoio técnico para que possam acessar recursos, ampliar sua visibilidade e fortalecer suas atividades culturais.\n\nAlém disso, o projeto considera a importância da formalização e organização dos agentes culturais, contribuindo também com orientações relacionadas à legalização e estruturação de iniciativas culturais, quando necessário.\n\nAs ações serão realizadas de forma contínua, por meio de atendimentos diretos, orientação individual e acompanhamento dos artistas ao longo do período do projeto.",
+      "atuacao": {
+        "areas": [
+          "Produção Cultural"
+        ],
+        "linguagens": [],
+        "tags": [
+          "fortalecimento cultural",
+          "desenvolvimento artístico",
+          "artistas independentes",
+          "democratização cultural",
+          "apoio a artistas",
+          "Jeri",
+          "Jijoca de Jericoacoara"
+        ],
+        "todas": [
+          "Produção Cultural",
+          "fortalecimento cultural",
+          "desenvolvimento artístico",
+          "artistas independentes",
+          "democratização cultural",
+          "apoio a artistas",
+          "Jeri",
+          "Jijoca de Jericoacoara"
+        ]
+      },
+      "imagens": {
+        "avatarGrande": null,
+        "avatarMedia": null,
+        "capa": null,
+        "galeria": [],
+        "galeriaDetalhes": [],
+        "principal": null
+      },
+      "videos": [],
+      "anexos": [],
+      "anexosDetalhes": [],
+      "endereco": {
+        "completo": null,
+        "logradouro": null,
+        "numero": null,
+        "complemento": null,
+        "bairro": null,
+        "cep": null,
+        "municipio": "Jijoca de Jericoacoara",
+        "estado": "CE",
+        "pais": null
+      },
+      "geolocalizacao": {
+        "latitude": -2.7957687052031437,
+        "longitude": -40.51729917526245,
+        "regiao": null,
+        "mesorregiao": null,
+        "microrregiao": null,
+        "codigoIbgeMunicipio": null
+      },
+      "contatos": {
+        "emailPublico": null,
+        "emailPrivado": null,
+        "telefonePublico": null,
+        "telefone1": null,
+        "telefone2": null
+      },
+      "redesSociais": {
+        "site": null,
+        "facebook": null,
+        "instagram": null,
+        "twitter": null,
+        "youtube": null,
+        "linkedin": null,
+        "spotify": null,
+        "pinterest": null
+      },
+      "detalhes": {
+        "criadoEm": "2026-04-30 23:36:40.000000",
+        "atualizadoEm": "2026-04-30 23:56:32.000000",
+        "inscricoesDe": "2026-05-01 00:00:00.000000",
+        "inscricoesAte": "2026-12-31 00:00:00.000000",
+        "horario": null,
+        "capacidade": null,
+        "classificacaoEtaria": null,
+        "preco": null,
+        "valor": "12.000,00",
+        "acessibilidade": null,
+        "acessibilidadeFisica": null,
+        "traducaoLibras": null,
+        "descricaoSonora": null,
+        "nomeCompleto": null,
+        "nomeSocial": null,
+        "escolaridade": null,
+        "genero": null,
+        "raca": null,
+        "comunidadesTradicional": null,
+        "artista": null,
+        "organizador": null,
+        "publico": null,
+        "ocorrencias": []
+      },
+      "responsavel": {
+        "id": 178980,
+        "nome": "Wender Pereira Brandão",
+        "municipio": "Jijoca de Jericoacoara",
+        "estado": "CE",
+        "url": "https://mapacultural.secult.ce.gov.br/agente/178980/"
+      },
+      "responsaveis": [
+        {
+          "id": 178980,
+          "nome": "Wender Pereira Brandão",
+          "papel": "Responsável principal",
+          "municipio": "Jijoca de Jericoacoara",
+          "estado": "CE",
+          "url": "https://mapacultural.secult.ce.gov.br/agente/178980/"
+        }
+      ],
+      "agenda": [],
+      "vinculos": {
+        "projeto": null,
+        "objetoTipo": null,
+        "objetoId": null,
+        "pai": null,
+        "espacos": [],
+        "eventos": [],
+        "projetos": [],
+        "oportunidades": []
+      },
+      "linkOriginal": "https://mapacultural.secult.ce.gov.br/projeto/7454/",
+      "dadosCompletosApi": {
+        "id": 7454,
+        "name": "Programa de Fortalecimento de Artistas Independentes de Jericoacoara",
+        "shortDescription": "Iniciativa de produção cultural focada no desenvolvimento de artistas independentes, com apoio na estruturação de projetos, organização profissional e acesso a editais e políticas públicas de cultura em Jericoacoara (CE).            >            >            >            >",
+        "longDescription": "O programa “Fortalecimento de Artistas Independentes de Jericoacoara” tem como objetivo apoiar artistas locais no desenvolvimento profissional e no acesso a políticas públicas de cultura.\n\nA iniciativa atende artistas de diversas linguagens, como música, dança, artes visuais e cultura popular, oferecendo suporte na organização de portfólios, estruturação de projetos culturais e orientação para participação em editais e oportunidades de fomento.\n\nO programa surge a partir da vivência e conexão com artistas da região, identificando a necessidade de apoio técnico para que possam acessar recursos, ampliar sua visibilidade e fortalecer suas atividades culturais.\n\nAlém disso, o projeto considera a importância da formalização e organização dos agentes culturais, contribuindo também com orientações relacionadas à legalização e estruturação de iniciativas culturais, quando necessário.\n\nAs ações serão realizadas de forma contínua, por meio de atendimentos diretos, orientação individual e acompanhamento dos artistas ao longo do período do projeto.",
+        "updateTimestamp": {
+          "date": "2026-04-30 23:56:32.000000",
+          "timezone_type": 3,
+          "timezone": "America/Fortaleza"
+        },
+        "registrationFrom": {
+          "date": "2026-05-01 00:00:00.000000",
+          "timezone_type": 3,
+          "timezone": "America/Fortaleza"
+        },
+        "registrationTo": {
+          "date": "2026-12-31 00:00:00.000000",
+          "timezone_type": 3,
+          "timezone": "America/Fortaleza"
+        },
+        "createTimestamp": {
+          "date": "2026-04-30 23:36:40.000000",
+          "timezone_type": 3,
+          "timezone": "America/Fortaleza"
+        },
+        "status": 1,
+        "parent": null,
+        "owner": {
+          "id": 178980,
+          "name": "Wender Pereira Brandão",
+          "location": {
+            "latitude": "-2.7957687052031437",
+            "longitude": "-40.51729917526245"
+          },
+          "En_Estado": "CE",
+          "En_Municipio": "Jijoca de Jericoacoara",
+          "singleUrl": "https://mapacultural.secult.ce.gov.br/agente/178980/"
+        },
+        "valor": "12.000,00",
+        "contraPartida": "Como contrapartida social, o programa prevê a realização de orientações gratuitas para artistas da comunidade local, com foco na democratização do acesso à informação sobre editais culturais, organização profissional e acesso a políticas públicas de cultura.\n\nTambém serão compartilhados conhecimentos básicos sobre estruturação de projetos culturais e caminhos para inserção no cenário cultural formal, contribuindo para o fortalecimento da cultura local.",
+        "events": [],
+        "terms": {
+          "tag": [
+            "fortalecimento cultural",
+            "desenvolvimento artístico",
+            "artistas independentes",
+            "democratização cultural",
+            "apoio a artistas",
+            "Jeri",
+            "Jijoca de Jericoacoara"
+          ],
+          "area": [
+            "Produção Cultural"
+          ],
+          "publico": [
+            "Adultos"
+          ],
+          "municipio": [
+            "Jijoca de Jericoacoara",
+            "Cruz",
+            "Acaraú",
+            "Camocim"
+          ]
+        },
+        "singleUrl": "https://mapacultural.secult.ce.gov.br/projeto/7454/",
+        "type": {
+          "id": 8,
+          "name": "Programa"
+        },
+        "site": null,
+        "facebook": null,
+        "twitter": null,
+        "instagram": null,
+        "linkedin": null,
+        "spotify": null,
+        "youtube": null,
+        "pinterest": null,
+        "isAccountability": null,
+        "__agentRelations": null
+      }
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
   ENTITY_META,
@@ -36,13 +36,6 @@ const ENTITY_WHITE_ICON = {
   `,
 };
 
-/**
- * Gera o HTML do Pino / Cluster idêntico ao Mapa Cultural do Ceará (Secult-CE):
- * - Gota preta externa com ponta triangular embaixo + sombra inclinada no chão
- * - Anel colorido da entidade (#09b4d0 para Agentes)
- * - Se for Cluster: centro branco com número (ex: 67, 82, 8, 6, 3, 2)
- * - Se for Pino individual: centro colorido com silhueta branca do ícone
- */
 function buildSecultPinHtml({ isCluster, count, pinColor = '#09b4d0', entityType = 'agent' }) {
   return `
     <div class="secult-pin-wrapper">
@@ -106,6 +99,35 @@ export default function InteractiveMap({ entities = [], height = 800 }) {
   const clusterGroupRef = useRef(null);
 
   const [openEntity, setOpenEntity] = useState(null);
+  const [drawerImgFailed, setDrawerImgFailed] = useState(false);
+
+  const validEntities = useMemo(() => {
+    return entities
+      .filter(isInsideJijocaTerritory)
+      .filter((item) => {
+        const lat = Number(item.location?.lat ?? item.location?.latitude);
+        const lng = Number(item.location?.lng ?? item.location?.longitude);
+        return !Number.isNaN(lat) && !Number.isNaN(lng) && (lat !== 0 || lng !== 0);
+      });
+  }, [entities]);
+
+  const localityCounts = useMemo(() => {
+    let vila = 0;
+    let sede = 0;
+    let lagoaComunidades = 0;
+    for (const item of validEntities) {
+      const lat = Number(item.location?.lat ?? item.location?.latitude);
+      const loc = (item.locality || '').toLowerCase();
+      if (loc.includes('vila') || lat > -2.825) {
+        vila += 1;
+      } else if (loc.includes('lagoa') || loc.includes('comunidade')) {
+        lagoaComunidades += 1;
+      } else {
+        sede += 1;
+      }
+    }
+    return { vila, sede, lagoaComunidades };
+  }, [validEntities]);
 
   useEffect(() => {
     let isMounted = true;
@@ -117,12 +139,23 @@ export default function InteractiveMap({ entities = [], height = 800 }) {
       const { swLat, swLng, neLat, neLng } = JIJOCA_TERRITORY.bounds;
       const jijocaBounds = L.latLngBounds([swLat, swLng], [neLat, neLng]);
 
+      // Suporte a foco direto por URL (?lat=...&lng=...&zoom=16#home-map)
+      const params = new URLSearchParams(window.location.search);
+      const urlLat = Number(params.get('lat'));
+      const urlLng = Number(params.get('lng'));
+      const urlZoom = Number(params.get('zoom')) || 16;
+      const hasUrlFocus =
+        params.has('lat') &&
+        params.has('lng') &&
+        Number.isFinite(urlLat) &&
+        Number.isFinite(urlLng);
+
       const map = L.map(mapContainerRef.current, {
-        center: [mapCfg.center.lat, mapCfg.center.lng],
-        zoom: mapCfg.defaultZoom,
+        center: hasUrlFocus ? [urlLat, urlLng] : [mapCfg.center.lat, mapCfg.center.lng],
+        zoom: hasUrlFocus ? urlZoom : mapCfg.defaultZoom,
         minZoom: 11,
         maxZoom: 18,
-        maxBounds: jijocaBounds.pad(0.28),
+        maxBounds: jijocaBounds.pad(0.32),
         maxBoundsViscosity: 0.9,
         zoomControl: true,
       });
@@ -132,7 +165,6 @@ export default function InteractiveMap({ entities = [], height = 800 }) {
           '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> • Recorte Municipal: Jijoca de Jericoacoara - CE',
       }).addTo(map);
 
-      // Máscara externa com recorte exato do polígono de Jijoca de Jericoacoara
       const worldOuter = [
         [-90, -180],
         [-90, 180],
@@ -188,7 +220,6 @@ export default function InteractiveMap({ entities = [], height = 800 }) {
     };
   }, [navigate]);
 
-  // Popula somente os pontos dentro do recorte municipal de Jijoca de Jericoacoara
   useEffect(() => {
     ensureLeafletAndClusterLoaded().then((L) => {
       const map = mapInstanceRef.current;
@@ -196,14 +227,6 @@ export default function InteractiveMap({ entities = [], height = 800 }) {
       if (!map || !clusterGroup) return;
 
       clusterGroup.clearLayers();
-
-      const validEntities = entities
-        .filter(isInsideJijocaTerritory)
-        .filter((item) => {
-          const lat = Number(item.location?.lat ?? item.location?.latitude);
-          const lng = Number(item.location?.lng ?? item.location?.longitude);
-          return !Number.isNaN(lat) && !Number.isNaN(lng) && (lat !== 0 || lng !== 0);
-        });
 
       const markers = validEntities.map((entity) => {
         const type = entity['@entityType'] || entity.__objectType || 'agent';
@@ -231,6 +254,7 @@ export default function InteractiveMap({ entities = [], height = 800 }) {
         marker.entity = entity;
 
         marker.on('click', () => {
+          setDrawerImgFailed(false);
           setOpenEntity(entity);
         });
 
@@ -239,7 +263,7 @@ export default function InteractiveMap({ entities = [], height = 800 }) {
 
       clusterGroup.addLayers(markers);
     });
-  }, [entities]);
+  }, [validEntities]);
 
   const handleFocusLocation = (lat, lng, zoom = 12) => {
     const map = mapInstanceRef.current;
@@ -251,14 +275,15 @@ export default function InteractiveMap({ entities = [], height = 800 }) {
   const openEntityMeta = openEntity
     ? ENTITY_META[openEntity['@entityType']] || ENTITY_META.agent
     : null;
+  const openThumb =
+    openEntity?.thumbUrl || openEntity?.files?.avatar?.url || null;
 
   return (
     <div className="mc-map" style={{ height: `${height}px`, position: 'relative' }}>
-      {/* Barra superior de localidades dentro do recorte municipal de Jijoca de Jericoacoara */}
       <div className="mc-map__crop-toolbar">
         <span className="mc-map__crop-toggle">
           📍 Recorte Municipal: <strong>Jijoca de Jericoacoara - CE</strong> (
-          {entities.filter(isInsideJijocaTerritory).length} registros)
+          {validEntities.length} geolocalizados)
         </span>
         <button
           type="button"
@@ -278,33 +303,45 @@ export default function InteractiveMap({ entities = [], height = 800 }) {
           className="button button--sm button--bg"
           onClick={() => handleFocusLocation(-2.7955, -40.5145, 15)}
         >
-          Vila de Jericoacoara (67)
+          Vila de Jericoacoara ({localityCounts.vila})
         </button>
         <button
           type="button"
           className="button button--sm button--bg"
-          onClick={() => handleFocusLocation(-2.8665, -40.474, 15)}
+          onClick={() => handleFocusLocation(-2.895, -40.456, 14)}
         >
-          Sede Jijoca (82)
+          Sede Jijoca ({localityCounts.sede})
         </button>
         <button
           type="button"
           className="button button--sm button--bg"
-          onClick={() => handleFocusLocation(-2.8515, -40.4495, 14)}
+          onClick={() => handleFocusLocation(-2.8515, -40.4495, 13)}
         >
-          Lagoa do Paraíso / Córrego (8)
+          Lagoa / Comunidades ({localityCounts.lagoaComunidades})
         </button>
       </div>
 
-      {/* Gaveta lateral openEntity igual ao Mapa Cultural do Ceará */}
       {openEntity && openEntityMeta && (
         <aside className="secult-open-entity-drawer" aria-label="Detalhes do registro selecionado">
           <div className="secult-open-entity-drawer__header">
             <div
               className="secult-open-entity-drawer__avatar"
-              style={{ backgroundColor: openEntityMeta.pinColor }}
+              style={{
+                backgroundColor: openEntityMeta.pinColor,
+                overflow: 'hidden',
+              }}
             >
-              {openEntity.name.charAt(0).toUpperCase()}
+              {openThumb && !drawerImgFailed ? (
+                <img
+                  src={openThumb}
+                  alt={openEntity.name}
+                  referrerPolicy="no-referrer"
+                  onError={() => setDrawerImgFailed(true)}
+                  style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                />
+              ) : (
+                openEntity.name.charAt(0).toUpperCase()
+              )}
             </div>
             <div style={{ flex: 1 }}>
               <span
@@ -357,7 +394,6 @@ export default function InteractiveMap({ entities = [], height = 800 }) {
         </aside>
       )}
 
-      {/* Container real do Leaflet (OpenStreetMap) */}
       <div
         ref={mapContainerRef}
         style={{ width: '100%', height: '100%' }}

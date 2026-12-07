@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import McIcon from '../components/McIcon';
 import { SkeletonEntityDetail } from '../components/Skeleton';
@@ -10,6 +10,15 @@ import {
   submitRegistration,
 } from '../services/api';
 
+function formatAgendaDate(raw) {
+  if (!raw) return '';
+  const match = String(raw).match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (match) {
+    return `${match[3]}/${match[2]}/${match[1]}`;
+  }
+  return String(raw);
+}
+
 export default function EntitySinglePage({ entityType = 'agent' }) {
   const { id } = useParams();
   const navigate = useNavigate();
@@ -20,8 +29,16 @@ export default function EntitySinglePage({ entityType = 'agent' }) {
   const [activeTab, setActiveTab] = useState('info');
   const [isEditing, setIsEditing] = useState(false);
   const [subscribed, setSubscribed] = useState(false);
+  const [avatarFailed, setAvatarFailed] = useState(false);
+  const [coverFailed, setCoverFailed] = useState(false);
+  const [coverIsLogoOrPortrait, setCoverIsLogoOrPortrait] = useState(false);
+  const isAgent = entityType === 'agent';
 
-  // Estado do formulário de edição
+  const [shareOpen, setShareOpen] = useState(false);
+  const [copiedLink, setCopiedLink] = useState(false);
+  const [activeVideoIndex, setActiveVideoIndex] = useState(0);
+  const [lightboxIndex, setLightboxIndex] = useState(null);
+
   const [editForm, setEditForm] = useState({
     name: '',
     shortDescription: '',
@@ -32,8 +49,20 @@ export default function EntitySinglePage({ entityType = 'agent' }) {
   });
 
   useEffect(() => {
+    if (!id) return undefined;
+    let cancelled = false;
     setLoading(true);
+    setAvatarFailed(false);
+    setCoverFailed(false);
+    setCoverIsLogoOrPortrait(false);
+    setActiveTab('info');
+    setActiveVideoIndex(0);
+    setLightboxIndex(null);
+    setShareOpen(false);
+    setCopiedLink(false);
+
     findOneEntity(entityType, id).then((found) => {
+      if (cancelled) return;
       setEntity(found);
       if (found) {
         setEditForm({
@@ -47,10 +76,151 @@ export default function EntitySinglePage({ entityType = 'agent' }) {
       }
       setLoading(false);
     });
+
+    return () => {
+      cancelled = true;
+    };
   }, [entityType, id]);
+
+  const galleryItems = useMemo(() => {
+    if (!entity) return [];
+    if (Array.isArray(entity.gallery) && entity.gallery.length > 0) {
+      return entity.gallery;
+    }
+    const ext = entity._extractedRecord;
+    if (ext?.imagens?.galeriaDetalhes?.length) {
+      return ext.imagens.galeriaDetalhes;
+    }
+    if (ext?.imagens?.galeria?.length) {
+      return ext.imagens.galeria.map((url) => ({ url, titulo: null }));
+    }
+    return [];
+  }, [entity]);
+
+  const videoItems = useMemo(() => {
+    if (!entity) return [];
+    if (Array.isArray(entity.videos) && entity.videos.length > 0) {
+      return entity.videos;
+    }
+    return entity._extractedRecord?.videos || [];
+  }, [entity]);
+
+  const downloadItems = useMemo(() => {
+    if (!entity) return [];
+    if (Array.isArray(entity.downloads) && entity.downloads.length > 0) {
+      return entity.downloads;
+    }
+    const ext = entity._extractedRecord;
+    if (ext?.anexosDetalhes?.length) return ext.anexosDetalhes;
+    if (ext?.anexos?.length) {
+      return ext.anexos.map((url) => ({
+        titulo: decodeURIComponent(url.split('/').pop() || 'Anexo'),
+        url,
+        tipo: 'Download',
+        cadastradoEm: null,
+      }));
+    }
+    return [];
+  }, [entity]);
+
+  const responsaveisList = useMemo(() => {
+    if (!entity) return [];
+    if (Array.isArray(entity.responsaveis) && entity.responsaveis.length > 0) {
+      return entity.responsaveis;
+    }
+    if (entity._extractedRecord?.responsaveis?.length) {
+      return entity._extractedRecord.responsaveis;
+    }
+    if (entity.ownerEntity?.name) {
+      return [
+        {
+          id: entity.ownerEntity.id,
+          nome: entity.ownerEntity.name,
+          papel: 'Responsável principal',
+        },
+      ];
+    }
+    return [];
+  }, [entity]);
+
+  const agendaList = useMemo(() => {
+    if (!entity) return [];
+    if (Array.isArray(entity.agenda) && entity.agenda.length > 0) {
+      return entity.agenda;
+    }
+    if (entity._extractedRecord?.agenda?.length) {
+      return entity._extractedRecord.agenda;
+    }
+    const items = [];
+    for (const occ of entity.occurrences || []) {
+      items.push({
+        titulo: occ.spaceName || 'Programação cultural',
+        espacoNome: occ.spaceName,
+        descricao: occ.rule,
+        preco: occ.price,
+      });
+    }
+    for (const phase of entity.phases || []) {
+      items.push({
+        titulo: phase.name,
+        descricao: phase.period,
+      });
+    }
+    return items;
+  }, [entity]);
+
+  useEffect(() => {
+    if (lightboxIndex === null) return undefined;
+    const onKey = (e) => {
+      if (e.key === 'Escape') setLightboxIndex(null);
+      if (e.key === 'ArrowRight' && galleryItems.length > 1) {
+        setLightboxIndex((prev) =>
+          prev === null ? null : (prev + 1) % galleryItems.length
+        );
+      }
+      if (e.key === 'ArrowLeft' && galleryItems.length > 1) {
+        setLightboxIndex((prev) =>
+          prev === null
+            ? null
+            : (prev - 1 + galleryItems.length) % galleryItems.length
+        );
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [lightboxIndex, galleryItems.length]);
+
+  const handleShareClick = async () => {
+    if (!entity) return;
+    const shareUrl = window.location.href;
+    if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
+      try {
+        await navigator.share({
+          title: `${entity.name} | Mapa Cultural de Jijoca de Jericoacoara`,
+          text: entity.shortDescription || `Confira ${entity.name} no Mapa Cultural`,
+          url: shareUrl,
+        });
+        return;
+      } catch (_) {
+        // Fallback para popover
+      }
+    }
+    setShareOpen((prev) => !prev);
+  };
+
+  const handleCopyShareLink = async () => {
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      setCopiedLink(true);
+      setTimeout(() => setCopiedLink(false), 2500);
+    } catch (_) {
+      setCopiedLink(false);
+    }
+  };
 
   const handleSaveEdit = async (e) => {
     e.preventDefault();
+    if (!id) return;
     const updated = await updateEntity(entityType, id, {
       ...editForm,
       longDescription: `<p>${editForm.longDescription}</p>`,
@@ -62,6 +232,7 @@ export default function EntitySinglePage({ entityType = 'agent' }) {
   };
 
   const handleDelete = async () => {
+    if (!id) return;
     await deleteEntity(entityType, id);
     navigate(`/${meta.routePath}`);
   };
@@ -88,83 +259,297 @@ export default function EntitySinglePage({ entityType = 'agent' }) {
 
   const areas = entity.terms?.area || [];
   const tags = entity.terms?.tag || [];
+  const linguagens = entity.terms?.linguagens || [];
+  const avatarSrc =
+    entity.files?.avatar?.url || entity.thumbUrl || galleryItems[0]?.url || null;
+  const coverSrc =
+    entity.files?.cover?.url || entity._extractedRecord?.imagens?.capa || null;
+  const hasCoverImage = Boolean(coverSrc && !coverFailed);
+  const typeObjName =
+    typeof entity.type === 'object' && entity.type
+      ? entity.type.name
+      : String(entity.type || meta.label);
+  const extracted = entity._extractedRecord;
+  const vinculos = entity.vinculos || extracted?.vinculos || null;
+
+  const latNum = Number(entity.location?.lat ?? entity.location?.latitude);
+  const lngNum = Number(entity.location?.lng ?? entity.location?.longitude);
+  const hasGps =
+    Boolean(entity.location) &&
+    Number.isFinite(latNum) &&
+    Number.isFinite(lngNum) &&
+    !(latNum === 0 && lngNum === 0);
+
+  const mediaTotalCount =
+    galleryItems.length + videoItems.length + downloadItems.length;
+  const linkedEntitiesCount =
+    (vinculos?.espacos?.length || 0) +
+    (vinculos?.eventos?.length || 0) +
+    (vinculos?.projetos?.length || 0) +
+    (vinculos?.oportunidades?.length || 0);
+  const responsaveisTabCount = responsaveisList.length + linkedEntitiesCount;
+
+  const currentUrl = typeof window !== 'undefined' ? window.location.href : '';
+  const shareText = encodeURIComponent(
+    `${entity.name} — Mapa Cultural de Jijoca de Jericoacoara`
+  );
+  const encodedShareUrl = encodeURIComponent(currentUrl);
+  const activeVideo = videoItems[activeVideoIndex] || videoItems[0] || null;
+
+  const showInfoSections = activeTab === 'info';
+  const showMediaSections = activeTab === 'info' || activeTab === 'media';
+  const showResponsaveisSections =
+    activeTab === 'info' || activeTab === 'responsaveis';
+  const showAgendaSections = activeTab === 'info' || activeTab === 'agenda';
+
+  const redes = extracted?.redesSociais;
+  const socialLinks = [
+    { label: 'Site oficial', url: redes?.site },
+    { label: 'Instagram', url: redes?.instagram },
+    { label: 'Facebook', url: redes?.facebook },
+    { label: 'YouTube', url: redes?.youtube },
+    { label: 'X / Twitter', url: redes?.twitter },
+    { label: 'LinkedIn', url: redes?.linkedin },
+    { label: 'Spotify', url: redes?.spotify },
+  ].filter((s) => Boolean(s.url));
 
   return (
     <div className={`main-app single single-${entityType}`}>
-      {/* mc-breadcrumb */}
       <nav className="mc-breadcrumb" aria-label="Breadcrumb">
-        <Link to="/painel">Início</Link>
+        <Link to="/">Início</Link>
         <span>/</span>
         <Link to={`/${meta.routePath}`}>{meta.pluralLabel}</Link>
         <span>/</span>
         <strong>{entity.name}</strong>
       </nav>
 
-      {/* entity-header */}
+      {/* Cabeçalho com banner de capa real e avatar */}
       <header className="entity-header">
-        <div className={`entity-header__cover ${meta.colorClass}__background`} />
-        <div className="entity-header__body">
-          <div className="entity-header__main">
-            <div className={`entity-header__avatar ${meta.colorClass}__background`}>
-              {entity.name.charAt(0).toUpperCase()}
-            </div>
-            <div>
-              <span className={`entity-card__badge ${meta.colorClass}__background`}>
-                <McIcon name={entityType} size={13} /> {meta.label}
-              </span>
-              <h1 style={{ fontSize: '1.85rem', fontWeight: 800, lineHeight: 1.2 }}>
-                {entity.name}
-              </h1>
-              {entity.subTitle && (
-                <p style={{ fontWeight: 600, color: 'var(--mc-gray-700)', marginTop: '0.25rem' }}>
-                  {entity.subTitle}
-                </p>
-              )}
+        <div className="entity-header__banner-wrap">
+          <div
+            className={`entity-header__cover ${
+              hasCoverImage
+                ? `entity-header__cover--has-image ${
+                    isAgent && coverIsLogoOrPortrait ? 'entity-header__cover--contain' : ''
+                  }`
+                : `entity-header__cover--no-image ${meta.colorClass}__background`
+            }`}
+            style={
+              isAgent && hasCoverImage && coverIsLogoOrPortrait && coverSrc
+                ? { '--agent-cover-bg': `url("${coverSrc}")` }
+                : undefined
+            }
+          >
+            {hasCoverImage && coverSrc && (
+              <img
+                src={coverSrc}
+                alt={`Capa de ${entity.name}`}
+                referrerPolicy="no-referrer"
+                onLoad={(e) => {
+                  if (!isAgent) return;
+                  const { naturalWidth, naturalHeight } = e.currentTarget;
+                  if (naturalWidth > 0 && naturalHeight > 0) {
+                    setCoverIsLogoOrPortrait(naturalWidth / naturalHeight < 1.35);
+                  }
+                }}
+                onError={() => setCoverFailed(true)}
+                className="entity-header__cover-img"
+              />
+            )}
+          </div>
+        </div>
 
-              <div className="entity-header__metadata">
-                <dl>
-                  <dt>ID:</dt>
-                  <dd>#{entity.id}</dd>
-                </dl>
-                {entity.type && (
-                  <dl>
-                    <dt>Tipo:</dt>
-                    <dd className={`${meta.colorClass}__color`}>{entity.type.name}</dd>
-                  </dl>
+        <div className="entity-header__card">
+          <div className="entity-header__body">
+            <div className="entity-header__top-row">
+              <div className="entity-header__main">
+                <div className={`entity-header__avatar ${meta.colorClass}__background`}>
+                  {avatarSrc && !avatarFailed ? (
+                    <img
+                      src={avatarSrc}
+                      alt={entity.name}
+                      referrerPolicy="no-referrer"
+                      onError={() => setAvatarFailed(true)}
+                      style={{
+                        width: '100%',
+                        height: '100%',
+                        objectFit: 'cover',
+                        borderRadius: 'inherit',
+                      }}
+                    />
+                  ) : (
+                    entity.name.charAt(0).toUpperCase()
+                  )}
+                </div>
+
+                <div className="entity-header__info" style={{ minWidth: 0 }}>
+                  <span className={`entity-card__badge ${meta.colorClass}__background`}>
+                    <McIcon name={entityType} size={13} /> {meta.label}
+                  </span>
+                  <h1 className="entity-header__title" style={{ fontSize: '1.85rem', fontWeight: 800, lineHeight: 1.2 }}>
+                    {entity.name}
+                  </h1>
+                  {entity.subTitle && (
+                    <p
+                      style={{
+                        fontWeight: 600,
+                        color: 'var(--mc-gray-700)',
+                        marginTop: '0.25rem',
+                      }}
+                    >
+                      {entity.subTitle}
+                    </p>
+                  )}
+
+                  <div className="entity-header__metadata">
+                    <dl>
+                      <dt>ID:</dt>
+                      <dd>#{entity.id}</dd>
+                    </dl>
+                    {entity.type && (
+                      <dl>
+                        <dt>Tipo:</dt>
+                        <dd className={`${meta.colorClass}__color`}>{typeObjName}</dd>
+                      </dl>
+                    )}
+                    {entity.ownerEntity && (
+                      <dl>
+                        <dt>Responsável:</dt>
+                        <dd>
+                          {entity.ownerEntity.id ? (
+                            <Link
+                              to={`/agente/${entity.ownerEntity.id}`}
+                              style={{
+                                color: 'var(--mc-primary-500)',
+                                textDecoration: 'underline',
+                              }}
+                            >
+                              {entity.ownerEntity.name}
+                            </Link>
+                          ) : (
+                            entity.ownerEntity.name
+                          )}
+                        </dd>
+                      </dl>
+                    )}
+                  </div>
+                </div>
+              </div>
+
+              <div className="entity-header__actions">
+                {(hasGps || isAgent) && (
+                  <Link
+                    to={
+                      hasGps
+                        ? `/?tab=map&lat=${latNum.toFixed(6)}&lng=${lngNum.toFixed(6)}&zoom=16#home-map`
+                        : '/?tab=map#home-map'
+                    }
+                    className="button button--primary entity-action-btn"
+                  >
+                    <McIcon name="map" size={16} /> <span>Ver no Mapa</span>
+                  </Link>
                 )}
-                {entity.ownerEntity && (
-                  <dl>
-                    <dt>Vinculado com:</dt>
-                    <dd>{entity.ownerEntity.name}</dd>
-                  </dl>
-                )}
+
+                <div className="entity-share-wrap">
+                  <button
+                    type="button"
+                    className="button button--primary-outline entity-action-btn"
+                    aria-expanded={shareOpen}
+                    onClick={handleShareClick}
+                  >
+                    <span>Compartilhar</span>
+                  </button>
+                  {shareOpen && (
+                    <div
+                      className="entity-share-popover"
+                      role="dialog"
+                      aria-label="Opções de compartilhamento"
+                    >
+                      <div
+                        style={{
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'space-between',
+                        }}
+                      >
+                        <span className="entity-share-popover__title">
+                          Compartilhar página
+                        </span>
+                        <button
+                          type="button"
+                          aria-label="Fechar compartilhamento"
+                          onClick={() => setShareOpen(false)}
+                          style={{
+                            background: 'transparent',
+                            border: 'none',
+                            cursor: 'pointer',
+                            color: 'var(--mc-gray-700)',
+                          }}
+                        >
+                          ✕
+                        </button>
+                      </div>
+                      <div className="entity-share-popover__links">
+                        <button
+                          type="button"
+                          className="entity-share-popover__btn"
+                          onClick={handleCopyShareLink}
+                        >
+                          <span>{copiedLink ? '✔ Link copiado!' : 'Copiar link da página'}</span>
+                        </button>
+                        <a
+                          href={`https://wa.me/?text=${shareText}%20${encodedShareUrl}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="entity-share-popover__btn"
+                        >
+                          <span>Enviar no WhatsApp</span>
+                        </a>
+                        <a
+                          href={`https://www.facebook.com/sharer/sharer.php?u=${encodedShareUrl}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="entity-share-popover__btn"
+                        >
+                          <span>Compartilhar no Facebook</span>
+                        </a>
+                        <a
+                          href={`https://twitter.com/intent/tweet?text=${shareText}&url=${encodedShareUrl}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="entity-share-popover__btn"
+                        >
+                          <span>Compartilhar no X</span>
+                        </a>
+                      </div>
+                    </div>
+                  )}
+                </div>
+
+                <button
+                  type="button"
+                  className="button button--primary-outline entity-action-btn"
+                  onClick={() => setIsEditing((v) => !v)}
+                >
+                  <McIcon name="edit" size={16} />
+                  <span>{isEditing ? 'Cancelar' : isAgent ? 'Editar' : `Editar ${meta.label}`}</span>
+                </button>
+
+                <button
+                  type="button"
+                  className="button entity-action-btn entity-action-btn--danger"
+                  style={{ color: 'var(--mc-danger-500)' }}
+                  onClick={handleDelete}
+                >
+                  <McIcon name="trash" size={16} /> <span>Excluir</span>
+                </button>
               </div>
             </div>
-          </div>
-
-          {/* entity-actions */}
-          <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap' }}>
-            <button
-              type="button"
-              className="button button--primary-outline"
-              onClick={() => setIsEditing((v) => !v)}
-            >
-              <McIcon name="edit" size={16} />
-              {isEditing ? 'Cancelar Edição' : `Editar ${meta.label}`}
-            </button>
-            <button
-              type="button"
-              className="button"
-              style={{ color: 'var(--mc-danger-500)' }}
-              onClick={handleDelete}
-            >
-              <McIcon name="trash" size={16} /> Excluir
-            </button>
           </div>
         </div>
       </header>
 
-      {/* Abas (mc-tabs) */}
+      {/* Abas */}
       <div className="mc-container">
         <div className="mc-tabs__header" role="tablist">
           <button
@@ -176,26 +561,41 @@ export default function EntitySinglePage({ entityType = 'agent' }) {
           >
             Informações
           </button>
-          {entityType === 'opportunity' && (
-            <button
-              type="button"
-              role="tab"
-              aria-selected={activeTab === 'phases'}
-              className={`mc-tab-btn ${activeTab === 'phases' ? 'active' : ''}`}
-              onClick={() => setActiveTab('phases')}
-            >
-              Cronograma e Fases
-            </button>
-          )}
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeTab === 'media'}
+            className={`mc-tab-btn ${activeTab === 'media' ? 'active' : ''}`}
+            onClick={() => setActiveTab('media')}
+          >
+            Mídias e Galeria ({mediaTotalCount})
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeTab === 'responsaveis'}
+            className={`mc-tab-btn ${activeTab === 'responsaveis' ? 'active' : ''}`}
+            onClick={() => setActiveTab('responsaveis')}
+          >
+            Responsáveis ({responsaveisTabCount})
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeTab === 'agenda'}
+            className={`mc-tab-btn ${activeTab === 'agenda' ? 'active' : ''}`}
+            onClick={() => setActiveTab('agenda')}
+          >
+            Agenda ({agendaList.length})
+          </button>
         </div>
       </div>
 
-      {/* Formulário de Edição */}
       {isEditing && (
         <div className="mc-container" style={{ marginBottom: '2rem' }}>
           <form className="entity-section-card" onSubmit={handleSaveEdit}>
             <h3>Editar {meta.label}</h3>
-            <div className="grid-12">
+            <div className={isAgent ? 'agent-edit-form-grid' : 'grid-12'}>
               <div className="col-6 search-filter__group">
                 <label>Nome *</label>
                 <input
@@ -213,7 +613,34 @@ export default function EntitySinglePage({ entityType = 'agent' }) {
                   onChange={(e) => setEditForm({ ...editForm, endereco: e.target.value })}
                 />
               </div>
-              <div className="col-12 search-filter__group">
+              {isAgent && (
+                <>
+                  <div className="search-filter__group">
+                    <label>Telefone Público</label>
+                    <input
+                      className="search-filter__input"
+                      value={editForm.telefonePublico}
+                      onChange={(e) =>
+                        setEditForm({ ...editForm, telefonePublico: e.target.value })
+                      }
+                      placeholder="(88) 99999-0000"
+                    />
+                  </div>
+                  <div className="search-filter__group">
+                    <label>E-mail Público</label>
+                    <input
+                      type="email"
+                      className="search-filter__input"
+                      value={editForm.emailPublico}
+                      onChange={(e) =>
+                        setEditForm({ ...editForm, emailPublico: e.target.value })
+                      }
+                      placeholder="contato@exemplo.com"
+                    />
+                  </div>
+                </>
+              )}
+              <div className="col-12 search-filter__group agent-edit-form-grid__full">
                 <label>Descrição Curta</label>
                 <textarea
                   className="search-filter__input"
@@ -224,7 +651,7 @@ export default function EntitySinglePage({ entityType = 'agent' }) {
                   }
                 />
               </div>
-              <div className="col-12 search-filter__group">
+              <div className="col-12 search-filter__group agent-edit-form-grid__full">
                 <label>Descrição Detalhada</label>
                 <textarea
                   className="search-filter__input"
@@ -236,7 +663,7 @@ export default function EntitySinglePage({ entityType = 'agent' }) {
                 />
               </div>
             </div>
-            <div style={{ marginTop: '1.25rem', display: 'flex', gap: '0.75rem' }}>
+            <div className="agent-edit-form-actions" style={{ marginTop: '1.25rem', display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
               <button type="submit" className="button button--primary">
                 Salvar Alterações
               </button>
@@ -252,18 +679,17 @@ export default function EntitySinglePage({ entityType = 'agent' }) {
         </div>
       )}
 
-      {/* Grid Principal + Aside (mc-container) */}
+      {/* Grid Principal + Aside */}
       <div className="entity-single-grid">
-        <main>
-          {/* Inscrição em Oportunidade (opportunity-subscription) */}
-          {entityType === 'opportunity' && (
+        <div className="entity-main">
+          {showInfoSections && entityType === 'opportunity' && (
             <div className="entity-section-card">
-              <h3>Inscrições na Oportunidade</h3>
+              <h3>Inscrições no Edital / Oportunidade</h3>
               <p style={{ color: 'var(--mc-gray-700)', marginBottom: '1rem' }}>
                 Período de inscrição:{' '}
                 <strong>
-                  {entity.registrationFrom || '01/10/2026'} até{' '}
-                  {entity.registrationTo || '20/12/2026'}
+                  {formatAgendaDate(entity.registrationFrom) || 'Abertas'} até{' '}
+                  {formatAgendaDate(entity.registrationTo) || 'Consultar edital'}
                 </strong>
               </p>
               {subscribed ? (
@@ -276,7 +702,7 @@ export default function EntitySinglePage({ entityType = 'agent' }) {
                     fontWeight: 700,
                   }}
                 >
-                  ✔ Inscrição iniciada com sucesso! Acompanhe no seu Painel de Controle.
+                  ✔ Inscrição registrada com sucesso! Acompanhe no seu Painel de Controle.
                 </div>
               ) : (
                 <button
@@ -293,21 +719,31 @@ export default function EntitySinglePage({ entityType = 'agent' }) {
             </div>
           )}
 
-          {/* Resumo e Descrição Detalhada */}
-          <div className="entity-section-card">
-            <h3>Apresentação / Descrição</h3>
-            <p style={{ fontWeight: 600, marginBottom: '1rem' }}>{entity.shortDescription}</p>
-            {entity.longDescription && (
-              <div
-                className="description"
-                style={{ color: 'var(--mc-gray-700)', lineHeight: 1.7 }}
-                dangerouslySetInnerHTML={{ __html: entity.longDescription }}
-              />
-            )}
-          </div>
+          {showInfoSections && (
+            <div className="entity-section-card">
+              <h3>Apresentação / Descrição</h3>
+              {entity.shortDescription && (
+                <p style={{ fontWeight: 600, marginBottom: '1rem' }}>
+                  {entity.shortDescription}
+                </p>
+              )}
+              {entity.longDescription &&
+                entity.longDescription !== entity.shortDescription && (
+                  <div
+                    className="description"
+                    style={{ color: 'var(--mc-gray-700)', lineHeight: 1.7 }}
+                    dangerouslySetInnerHTML={{ __html: entity.longDescription }}
+                  />
+                )}
+              {!entity.shortDescription && !entity.longDescription && (
+                <p style={{ color: 'var(--mc-gray-500)' }}>
+                  Nenhuma descrição informada no cadastro original.
+                </p>
+              )}
+            </div>
+          )}
 
-          {/* Informações específicas de Espaço (space-info) */}
-          {entityType === 'space' && (
+          {showInfoSections && entityType === 'space' && (
             <div className="entity-section-card">
               <h3>Informações do Espaço Cultural</h3>
               <div className="grid-12">
@@ -317,92 +753,528 @@ export default function EntitySinglePage({ entityType = 'agent' }) {
                 </div>
                 <div className="col-6">
                   <strong>Horário de Funcionamento:</strong>
-                  <p>{entity.horario || 'Terça a Domingo, 09h às 18h'}</p>
+                  <p>{extracted?.detalhes?.horario || entity.horario || 'Não informado'}</p>
                 </div>
                 <div className="col-6">
                   <strong>Capacidade:</strong>
-                  <p>{entity.capacidade ? `${entity.capacidade} pessoas` : 'Livre'}</p>
+                  <p>{extracted?.detalhes?.capacidade || entity.capacidade || 'Consultar espaço'}</p>
                 </div>
                 <div className="col-6">
                   <strong>Acessibilidade:</strong>
-                  <p>{entity.acessibilidade || 'Sim'}</p>
+                  <p>
+                    {extracted?.detalhes?.acessibilidade ||
+                      entity.acessibilidade ||
+                      'Consultar local'}
+                  </p>
                 </div>
               </div>
             </div>
           )}
 
-          {/* Ocorrências de Evento (entity-occurrence-list / event-age-rating) */}
-          {entityType === 'event' && (
+          {showInfoSections && entityType === 'event' && (
             <div className="entity-section-card">
-              <h3>Programação e Classificação Indicativa</h3>
-              <p style={{ marginBottom: '0.75rem' }}>
-                <strong>Classificação Etária:</strong> {entity.classificacaoEtaria || 'Livre'}
+              <h3>Classificação e Informações do Evento</h3>
+              <p style={{ marginBottom: '0.5rem' }}>
+                <strong>Classificação Etária:</strong>{' '}
+                {extracted?.detalhes?.classificacaoEtaria ||
+                  entity.classificacaoEtaria ||
+                  'Livre'}
               </p>
-              {(entity.occurrences || []).map((occ, i) => (
-                <div
-                  key={i}
-                  style={{
-                    padding: '0.85rem',
-                    background: 'var(--mc-gray-100)',
-                    borderRadius: 'var(--mc-radius-sm)',
-                    marginBottom: '0.5rem',
-                  }}
-                >
-                  <div>
-                    <strong>Local:</strong> {occ.spaceName}
-                  </div>
-                  <div>
-                    <strong>Horário:</strong> {occ.rule} • <strong>Entrada:</strong> {occ.price}
-                  </div>
-                </div>
-              ))}
-            </div>
-          )}
-
-          {/* Dados de Contato Público (agent-data-1 / project additional-info) */}
-          {(entity.endereco || entity.telefonePublico || entity.emailPublico) && (
-            <div className="entity-section-card">
-              <h3>Dados e Contato Público</h3>
-              {entity.endereco && (
-                <p style={{ marginBottom: '0.4rem' }}>
-                  <strong>Endereço:</strong> {entity.endereco}
-                </p>
-              )}
-              {entity.telefonePublico && (
-                <p style={{ marginBottom: '0.4rem' }}>
-                  <strong>Telefone:</strong> {entity.telefonePublico}
-                </p>
-              )}
-              {entity.emailPublico && (
+              {extracted?.detalhes?.organizador && (
                 <p>
-                  <strong>E-mail:</strong> {entity.emailPublico}
+                  <strong>Organização:</strong> {extracted.detalhes.organizador}
                 </p>
               )}
             </div>
           )}
-        </main>
 
-        {/* Coluna Lateral (aside: taxonomias, selos, fases, compartilhamento) */}
-        <aside>
-          {entityType === 'opportunity' && entity.phases && (
-            <div className="entity-section-card">
-              <h3>Fases da Oportunidade</h3>
-              <ul style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-                {entity.phases.map((phase, i) => (
-                  <li
-                    key={i}
+          {/* Mídias, Galeria, Vídeos e Downloads */}
+          {showMediaSections && (
+            <div className="entity-section-card" id="section-midias">
+              <h3>Mídias, Galeria, Vídeos e Anexos</h3>
+
+              {mediaTotalCount === 0 ? (
+                <p style={{ color: 'var(--mc-gray-500)' }}>
+                  Nenhuma foto de galeria, vídeo ou documento anexo publicado no registro original.
+                </p>
+              ) : (
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
+                  {videoItems.length > 0 && (
+                    <div>
+                      <h4 style={{ fontSize: '0.98rem', fontWeight: 700, marginBottom: '0.65rem' }}>
+                        Vídeos ({videoItems.length})
+                      </h4>
+
+                      {activeVideo?.embedUrl ? (
+                        <div className="entity-video-stage">
+                          <iframe
+                            src={activeVideo.embedUrl}
+                            title={activeVideo.titulo || `Vídeo de ${entity.name}`}
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                            allowFullScreen
+                          />
+                        </div>
+                      ) : activeVideo ? (
+                        <div
+                          style={{
+                            padding: '1rem',
+                            borderRadius: '8px',
+                            background: '#faf8f4',
+                            border: '1px solid var(--mc-gray-200)',
+                            marginBottom: '0.75rem',
+                          }}
+                        >
+                          <a
+                            href={activeVideo.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="button button--sm button--primary"
+                          >
+                            Abrir vídeo: {activeVideo.titulo}
+                          </a>
+                        </div>
+                      ) : null}
+
+                      <div className="entity-video-list">
+                        {videoItems.map((vid, idx) => (
+                          <button
+                            key={vid.url + idx}
+                            type="button"
+                            className={`entity-video-card ${
+                              idx === activeVideoIndex ? 'is-active' : ''
+                            }`}
+                            onClick={() => setActiveVideoIndex(idx)}
+                          >
+                            {vid.thumbnailUrl && (
+                              <img
+                                src={vid.thumbnailUrl}
+                                alt={vid.titulo}
+                                className="entity-video-card__thumb"
+                                loading="lazy"
+                              />
+                            )}
+                            <span
+                              style={{
+                                fontSize: '0.84rem',
+                                fontWeight: 700,
+                                color: 'var(--mc-black)',
+                              }}
+                            >
+                              {vid.titulo}
+                            </span>
+                            {vid.cadastradoEm && (
+                              <span style={{ fontSize: '0.72rem', color: 'var(--mc-gray-700)' }}>
+                                {formatAgendaDate(vid.cadastradoEm)}
+                              </span>
+                            )}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {galleryItems.length > 0 && (
+                    <div>
+                      <h4 style={{ fontSize: '0.98rem', fontWeight: 700, marginBottom: '0.65rem' }}>
+                        Galeria de Fotos ({galleryItems.length})
+                      </h4>
+                      <div className="entity-gallery-grid">
+                        {galleryItems.slice(0, 48).map((item, idx) => (
+                          <button
+                            key={item.url + idx}
+                            type="button"
+                            className="entity-gallery-item"
+                            onClick={() => setLightboxIndex(idx)}
+                            aria-label={item.titulo || `${entity.name} - imagem ${idx + 1}`}
+                          >
+                            <img
+                              src={item.url}
+                              alt={item.titulo || `${entity.name} - imagem ${idx + 1}`}
+                              referrerPolicy="no-referrer"
+                              loading="lazy"
+                            />
+                            {item.titulo && (
+                              <span className="entity-gallery-item__caption">{item.titulo}</span>
+                            )}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {downloadItems.length > 0 && (
+                    <div>
+                      <h4 style={{ fontSize: '0.98rem', fontWeight: 700, marginBottom: '0.65rem' }}>
+                        Documentos, Editais e Downloads ({downloadItems.length})
+                      </h4>
+                      <div className="entity-downloads-list">
+                        {downloadItems.map((dl, idx) => (
+                          <div key={dl.url + idx} className="entity-download-item">
+                            <div style={{ minWidth: 0 }}>
+                              <div
+                                style={{
+                                  fontWeight: 700,
+                                  fontSize: '0.9rem',
+                                  color: 'var(--mc-black)',
+                                  wordBreak: 'break-word',
+                                }}
+                              >
+                                {dl.titulo}
+                              </div>
+                              <div style={{ fontSize: '0.78rem', color: 'var(--mc-gray-700)' }}>
+                                {dl.tipo || 'Arquivo'}
+                                {dl.cadastradoEm ? ` • ${formatAgendaDate(dl.cadastradoEm)}` : ''}
+                              </div>
+                            </div>
+                            <a
+                              href={dl.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="button button--sm button--primary-outline"
+                            >
+                              Abrir / Baixar
+                            </a>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* Responsáveis e Vínculos */}
+          {showResponsaveisSections && (
+            <div className="entity-section-card" id="section-responsaveis">
+              <h3>Responsáveis</h3>
+
+              {responsaveisList.length > 0 ? (
+                <div className="entity-responsibles-grid">
+                  {responsaveisList.map((resp, idx) => (
+                    <div
+                      key={`${resp.id || resp.nome}-${idx}`}
+                      className="entity-responsible-card"
+                    >
+                      <span
+                        style={{
+                          fontSize: '0.74rem',
+                          fontWeight: 800,
+                          textTransform: 'uppercase',
+                          color: 'var(--mc-primary-500)',
+                        }}
+                      >
+                        {resp.papel || 'Responsável'}
+                      </span>
+                      <div style={{ fontWeight: 800, fontSize: '1rem', color: 'var(--mc-black)' }}>
+                        {resp.id ? (
+                          <Link
+                            to={`/agente/${resp.id}`}
+                            style={{
+                              color: 'var(--mc-primary-500)',
+                              textDecoration: 'underline',
+                            }}
+                          >
+                            {resp.nome}
+                          </Link>
+                        ) : (
+                          resp.nome
+                        )}
+                      </div>
+                      {(resp.municipio || resp.estado) && (
+                        <div style={{ fontSize: '0.82rem', color: 'var(--mc-gray-700)' }}>
+                          {[resp.municipio, resp.estado].filter(Boolean).join(' - ')}
+                        </div>
+                      )}
+                      {resp.url && (
+                        <a
+                          href={resp.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          style={{
+                            marginTop: '0.25rem',
+                            fontSize: '0.8rem',
+                            fontWeight: 600,
+                            color: 'var(--mc-gray-700)',
+                          }}
+                        >
+                          ↗ Perfil no Mapa Cultural
+                        </a>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              ) : entityType === 'agent' ? (
+                <div className="entity-responsible-card">
+                  <span
                     style={{
-                      borderLeft: '3px solid var(--mc-opportunities-500)',
-                      paddingLeft: '0.75rem',
+                      fontSize: '0.74rem',
+                      fontWeight: 800,
+                      textTransform: 'uppercase',
+                      color: 'var(--mc-primary-500)',
                     }}
                   >
-                    <div style={{ fontWeight: 700, fontSize: '0.9rem' }}>{phase.name}</div>
-                    <div style={{ fontSize: '0.8rem', color: 'var(--mc-gray-700)' }}>
-                      {phase.period}
-                    </div>
-                  </li>
-                ))}
-              </ul>
+                    Perfil Autônomo / Mantenedor Direto
+                  </span>
+                  <div style={{ fontWeight: 800, fontSize: '1rem' }}>{entity.name}</div>
+                  <div style={{ fontSize: '0.84rem', color: 'var(--mc-gray-700)' }}>
+                    Este agente cultural gerencia diretamente o próprio cadastro.
+                  </div>
+                </div>
+              ) : (
+                <p style={{ color: 'var(--mc-gray-500)' }}>
+                  Nenhum responsável adicional informado no registro original.
+                </p>
+              )}
+
+              {linkedEntitiesCount > 0 && (
+                <div style={{ marginTop: '1.25rem' }}>
+                  <h4 style={{ fontSize: '0.95rem', fontWeight: 700, marginBottom: '0.6rem' }}>
+                    Vínculos Culturais Relacionados
+                  </h4>
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
+                    {(vinculos?.espacos || []).map((sp) => (
+                      <Link
+                        key={`sp-${sp.id}`}
+                        to={`/espaco/${sp.id}`}
+                        className="button button--sm button--primary-outline"
+                      >
+                        Espaço: {sp.name}
+                      </Link>
+                    ))}
+                    {(vinculos?.eventos || []).map((ev) => (
+                      <Link
+                        key={`ev-${ev.id}`}
+                        to={`/evento/${ev.id}`}
+                        className="button button--sm button--primary-outline"
+                      >
+                        Evento: {ev.name}
+                      </Link>
+                    ))}
+                    {(vinculos?.projetos || []).map((pr) => (
+                      <Link
+                        key={`pr-${pr.id}`}
+                        to={`/projeto/${pr.id}`}
+                        className="button button--sm button--primary-outline"
+                      >
+                        Projeto: {pr.name}
+                      </Link>
+                    ))}
+                    {(vinculos?.oportunidades || []).map((op) => (
+                      <Link
+                        key={`op-${op.id}`}
+                        to={`/oportunidade/${op.id}`}
+                        className="button button--sm button--primary-outline"
+                      >
+                        Oportunidade: {op.name}
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* Agenda e Programação */}
+          {showAgendaSections && (
+            <div className="entity-section-card" id="section-agenda">
+              <h3>Agenda e Programação</h3>
+
+              {agendaList.length === 0 ? (
+                <p style={{ color: 'var(--mc-gray-500)' }}>
+                  Nenhum horário, ocorrência ou período agendado no cadastro original.
+                </p>
+              ) : (
+                <div className="entity-agenda-list">
+                  {agendaList.map((item, idx) => {
+                    const startD = formatAgendaDate(item.dataInicio);
+                    const endD = formatAgendaDate(item.dataFim);
+                    const timeStr = [item.horarioInicio, item.horarioFim]
+                      .filter(Boolean)
+                      .join(' às ');
+                    return (
+                      <div key={`${item.titulo}-${idx}`} className="entity-agenda-item">
+                        <div
+                          style={{
+                            display: 'flex',
+                            flexWrap: 'wrap',
+                            alignItems: 'center',
+                            justifyContent: 'space-between',
+                            gap: '0.5rem',
+                          }}
+                        >
+                          <strong style={{ fontSize: '1rem', color: 'var(--mc-black)' }}>
+                            {item.eventoId ? (
+                              <Link
+                                to={`/evento/${item.eventoId}`}
+                                style={{
+                                  color: 'var(--mc-primary-500)',
+                                  textDecoration: 'underline',
+                                }}
+                              >
+                                {item.titulo}
+                              </Link>
+                            ) : (
+                              item.titulo
+                            )}
+                          </strong>
+                          {item.preco && <span className="mc-tag">{item.preco}</span>}
+                        </div>
+
+                        {(startD || endD || timeStr || item.frequencia) && (
+                          <div
+                            style={{
+                              fontSize: '0.88rem',
+                              color: 'var(--mc-gray-700)',
+                              fontWeight: 600,
+                            }}
+                          >
+                            {startD && (
+                              <span>
+                                Data: {startD}
+                                {endD && endD !== startD ? ` até ${endD}` : ''}
+                              </span>
+                            )}
+                            {timeStr && (
+                              <span>
+                                {startD ? ' • ' : ''}Horário: {timeStr}
+                              </span>
+                            )}
+                            {item.frequencia && (
+                              <span>
+                                {startD || timeStr ? ' • ' : ''}Frequência: {item.frequencia}
+                              </span>
+                            )}
+                          </div>
+                        )}
+
+                        {item.espacoNome && (
+                          <div style={{ fontSize: '0.86rem', color: 'var(--mc-gray-700)' }}>
+                            <strong>Local:</strong>{' '}
+                            {item.espacoId ? (
+                              <Link
+                                to={`/espaco/${item.espacoId}`}
+                                style={{
+                                  color: 'var(--mc-primary-500)',
+                                  textDecoration: 'underline',
+                                }}
+                              >
+                                {item.espacoNome}
+                              </Link>
+                            ) : (
+                              item.espacoNome
+                            )}
+                            {item.endereco ? ` (${item.endereco})` : ''}
+                          </div>
+                        )}
+
+                        {item.descricao && (
+                          <p style={{ fontSize: '0.86rem', color: 'var(--mc-gray-700)' }}>
+                            {item.descricao}
+                          </p>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* Dados e Contato Público */}
+          {showInfoSections &&
+            (entity.endereco ||
+              entity.telefonePublico ||
+              entity.emailPublico ||
+              socialLinks.length > 0 ||
+              entity.linkOriginal ||
+              extracted?.linkOriginal) && (
+              <div className="entity-section-card">
+                <h3>Dados e Contato Público</h3>
+                {entity.endereco && (
+                  <p style={{ marginBottom: '0.4rem' }}>
+                    <strong>Endereço:</strong> {entity.endereco}
+                  </p>
+                )}
+                {entity.telefonePublico && (
+                  <p style={{ marginBottom: '0.4rem' }}>
+                    <strong>Telefone:</strong> {entity.telefonePublico}
+                  </p>
+                )}
+                {entity.emailPublico && (
+                  <p style={{ marginBottom: '0.4rem' }}>
+                    <strong>E-mail:</strong> {entity.emailPublico}
+                  </p>
+                )}
+                {socialLinks.length > 0 && (
+                  <div
+                    style={{
+                      display: 'flex',
+                      flexWrap: 'wrap',
+                      gap: '0.45rem',
+                      marginTop: '0.55rem',
+                    }}
+                  >
+                    {socialLinks.map((s) => (
+                      <a
+                        key={s.label + s.url}
+                        href={s.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="button button--sm"
+                        style={{
+                          background: '#f5f2eb',
+                          border: '1px solid var(--mc-gray-200)',
+                        }}
+                      >
+                        ↗ {s.label}
+                      </a>
+                    ))}
+                  </div>
+                )}
+                {hasGps && (
+                  <p
+                    style={{
+                      marginTop: '0.6rem',
+                      marginBottom: '0.4rem',
+                      fontFamily: 'monospace',
+                      fontSize: '0.85rem',
+                    }}
+                  >
+                    <strong>GPS:</strong> {latNum.toFixed(6)}, {lngNum.toFixed(6)}
+                  </p>
+                )}
+                {(entity.linkOriginal || extracted?.linkOriginal) && (
+                  <p style={{ marginTop: '0.75rem' }}>
+                    <a
+                      href={entity.linkOriginal || extracted?.linkOriginal}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="button button--sm button--primary-outline"
+                    >
+                      ↗ Abrir registro original no Mapa Cultural do Ceará
+                    </a>
+                  </p>
+                )}
+              </div>
+            )}
+        </div>
+
+        {/* Coluna Lateral */}
+        <aside>
+          {vinculos?.projeto && (
+            <div className="entity-section-card">
+              <h3>Projeto Vinculado</h3>
+              <Link
+                to={`/projeto/${vinculos.projeto.id}`}
+                style={{
+                  fontWeight: 700,
+                  color: 'var(--mc-primary-500)',
+                  textDecoration: 'underline',
+                }}
+              >
+                {vinculos.projeto.name}
+              </Link>
             </div>
           )}
 
@@ -422,6 +1294,19 @@ export default function EntitySinglePage({ entityType = 'agent' }) {
               )}
             </div>
           </div>
+
+          {linguagens.length > 0 && (
+            <div className="entity-section-card">
+              <h3>Linguagens Artísticas</h3>
+              <div className="entity-card__terms">
+                {linguagens.map((l) => (
+                  <span key={l} className="mc-tag">
+                    {l}
+                  </span>
+                ))}
+              </div>
+            </div>
+          )}
 
           {tags.length > 0 && (
             <div className="entity-section-card">
@@ -461,7 +1346,88 @@ export default function EntitySinglePage({ entityType = 'agent' }) {
           </div>
         </aside>
       </div>
+
+      {/* Lightbox da Galeria */}
+      {lightboxIndex !== null && galleryItems[lightboxIndex] && (
+        <div
+          className="entity-lightbox"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Visualização ampliada da imagem"
+          onClick={() => setLightboxIndex(null)}
+        >
+          <div
+            className="entity-lightbox__inner"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              aria-label="Fechar imagem"
+              onClick={() => setLightboxIndex(null)}
+              style={{
+                alignSelf: 'flex-end',
+                background: 'rgba(255,255,255,0.16)',
+                color: '#ffffff',
+                border: '1px solid rgba(255,255,255,0.3)',
+                borderRadius: '999px',
+                padding: '0.35rem 0.7rem',
+                cursor: 'pointer',
+              }}
+            >
+              ✕
+            </button>
+            <img
+              src={galleryItems[lightboxIndex].url}
+              alt={
+                galleryItems[lightboxIndex].titulo ||
+                `${entity.name} - foto ${lightboxIndex + 1}`
+              }
+              referrerPolicy="no-referrer"
+              className="entity-lightbox__img"
+            />
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                width: '100%',
+                color: '#f5efe6',
+                fontSize: '0.88rem',
+                gap: '1rem',
+              }}
+            >
+              <span>
+                {galleryItems[lightboxIndex].titulo ||
+                  `Foto ${lightboxIndex + 1} de ${galleryItems.length}`}
+              </span>
+              {galleryItems.length > 1 && (
+                <div style={{ display: 'flex', gap: '0.5rem' }}>
+                  <button
+                    type="button"
+                    className="button button--sm"
+                    onClick={() =>
+                      setLightboxIndex(
+                        (lightboxIndex - 1 + galleryItems.length) % galleryItems.length
+                      )
+                    }
+                  >
+                    ← Anterior
+                  </button>
+                  <button
+                    type="button"
+                    className="button button--sm"
+                    onClick={() =>
+                      setLightboxIndex((lightboxIndex + 1) % galleryItems.length)
+                    }
+                  >
+                    Próxima →
+                  </button>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
-

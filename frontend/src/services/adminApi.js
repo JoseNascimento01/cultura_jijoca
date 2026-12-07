@@ -4,7 +4,7 @@ import {
   deleteEntity,
   getAuthUser,
   getLocalSnapshotForAdminSync,
-  replaceLocalEntityList,
+  notifyDataSynced,
   updateEntity,
 } from './api';
 import tempAdminAuth from './tempAdminAuth.json';
@@ -344,10 +344,6 @@ export async function fetchAdminEntities(entityType, filters = {}) {
     if (filters.status !== undefined && filters.status !== 'all') qs.set('status', filters.status);
     if (filters.locality) qs.set('locality', filters.locality);
     const data = await adminRequest(`/api/admin/entities/${entityType}?${qs.toString()}`);
-    // Mantém store local sincronizado para refletir aprovações nas páginas públicas
-    if (!filters.q && (!filters.status || filters.status === 'all') && !filters.locality) {
-      replaceLocalEntityList(entityType, data.items || []);
-    }
     return data.items || [];
   } catch (err) {
     if (err.status === 401 || err.status === 403) throw err;
@@ -373,8 +369,7 @@ export async function createAdminEntity(entityType, payload) {
         typeName: typeObj.name,
       }),
     });
-    const all = await fetchAdminEntities(entityType);
-    replaceLocalEntityList(entityType, all);
+    notifyDataSynced();
     return data.item;
   } catch (err) {
     if (err.status === 401 || err.status === 403) throw err;
@@ -390,8 +385,7 @@ export async function updateAdminEntity(entityType, id, payload) {
       method: 'PUT',
       body: JSON.stringify(payload),
     });
-    const all = await fetchAdminEntities(entityType);
-    replaceLocalEntityList(entityType, all);
+    notifyDataSynced();
     return data.item;
   } catch (err) {
     if (err.status === 401 || err.status === 403) throw err;
@@ -407,8 +401,7 @@ export async function setAdminEntityStatus(entityType, id, status, note = '') {
       method: 'PATCH',
       body: JSON.stringify({ status, note }),
     });
-    const all = await fetchAdminEntities(entityType);
-    replaceLocalEntityList(entityType, all);
+    notifyDataSynced();
     return data.item;
   } catch (err) {
     if (err.status === 401 || err.status === 403) throw err;
@@ -428,8 +421,7 @@ export async function deleteAdminEntity(entityType, id) {
     await adminRequest(`/api/admin/entities/${entityType}/${id}`, {
       method: 'DELETE',
     });
-    const all = await fetchAdminEntities(entityType);
-    replaceLocalEntityList(entityType, all);
+    notifyDataSynced();
     return true;
   } catch (err) {
     if (err.status === 401 || err.status === 403) throw err;

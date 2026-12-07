@@ -42,7 +42,7 @@ export default function CreateEntityModal({ entityType = 'agent', isOpen, onClos
 
   return (
     <div className="mc-modal-backdrop" role="dialog" aria-modal="true">
-      <div className="mc-modal">
+      <div className={`mc-modal mc-modal--${entityType}`}>
         <header className="mc-modal__header">
           <h2 className="mc-modal__title">Criar {meta.label}</h2>
           <button type="button" className="button button--sm" onClick={onClose}>
