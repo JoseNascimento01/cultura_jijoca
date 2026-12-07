@@ -1,0 +1,93 @@
+{
+  "users": [
+    {
+      "id": "admin-1",
+      "name": "Administrador",
+      "email": "admin@gmail.com",
+      "password": "1234",
+      "role": "admin",
+      "accountType": "admin",
+      "department": "Secretaria de Cultura",
+      "active": true,
+      "avatarUrl": "",
+      "createdAt": "2026-12-06T22:22:00.000Z"
+    }
+  ],
+  "roles": [
+    {
+      "id": "admin",
+      "label": "Administrador",
+      "description": "Acesso total ao Painel Administrativo da Secretaria de Cultura.",
+      "permissions": [
+        "dashboard.view",
+        "entities.manage",
+        "entities.approve",
+        "users.manage",
+        "permissions.manage",
+        "reports.export",
+        "audit.view"
+      ]
+    },
+    {
+      "id": "gestor",
+      "label": "Gestor Cultural",
+      "description": "Gerencia cadastros culturais, editais, aprovações e relatórios.",
+      "permissions": [
+        "dashboard.view",
+        "entities.manage",
+        "entities.approve",
+        "reports.export",
+        "audit.view"
+      ]
+    },
+    {
+      "id": "avaliador",
+      "label": "Parecerista / Avaliador",
+      "description": "Analisa cadastros pendentes, inscrições e processos em avaliação.",
+      "permissions": [
+        "dashboard.view",
+        "entities.approve",
+        "reports.export"
+      ]
+    },
+    {
+      "id": "agent",
+      "label": "Agente Cultural",
+      "description": "Acesso apenas ao Painel do Agente Cultural (/painel).",
+      "permissions": []
+    },
+    {
+      "id": "visitor",
+      "label": "Visitante",
+      "description": "Navegação pública e interação básica na plataforma.",
+      "permissions": []
+    }
+  ],
+  "sessions": {
+    "6642da67427ec5d84aede2b9536e6d4c931562a12f1b7368": {
+      "userId": "admin-1",
+      "createdAt": "2026-12-07T01:41:24.002Z"
+    }
+  },
+  "entities": {
+    "agent": [],
+    "event": [],
+    "space": [],
+    "project": [],
+    "opportunity": []
+  },
+  "registrations": [],
+  "auditLogs": [
+    {
+      "id": "aud-1796607684002-50l3",
+      "actorId": "admin-1",
+      "actorName": "Administrador",
+      "actorRole": "admin",
+      "action": "login",
+      "module": "auth",
+      "targetName": "admin@gmail.com",
+      "details": "Acesso administrativo realizado por Administrador",
+      "createdAt": "2026-12-07T01:41:24.002Z"
+    }
+  ]
+}

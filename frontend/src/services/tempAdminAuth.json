@@ -1,0 +1,11 @@
+{
+  "defaultAdmin": {
+    "id": "admin-1",
+    "name": "Administrador",
+    "email": "admin@gmail.com",
+    "password": "1234",
+    "role": "admin",
+    "accountType": "admin",
+    "department": "Secretaria de Cultura"
+  }
+}

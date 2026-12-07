@@ -7,6 +7,7 @@ import HomePage from './pages/HomePage';
 import SearchPage from './pages/SearchPage';
 import EntitySinglePage from './pages/EntitySinglePage';
 import PanelPage from './pages/PanelPage';
+import AdminPanelPage from './pages/AdminPanelPage';
 import FaqPage from './pages/FaqPage';
 import LoginPage from './pages/LoginPage';
 import { getAuthUser } from './services/api';
@@ -20,10 +21,21 @@ function RequireAuth({ children }) {
   return children;
 }
 
+function AppChromeHeader() {
+  const location = useLocation();
+  if (
+    location.pathname.startsWith('/painel/admin') ||
+    location.pathname.startsWith('/panel/admin')
+  ) {
+    return null;
+  }
+  return <MainHeader />;
+}
+
 export default function App() {
   return (
     <BrowserRouter>
-      <MainHeader />
+      <AppChromeHeader />
       <section id="main-app">
         <Routes>
           {/* Home (site/index) */}
@@ -63,6 +75,12 @@ export default function App() {
 
           {/* Login */}
           <Route path="/login" element={<LoginPage />} />
+
+          {/* Painel Administrativo da Secretaria de Cultura */}
+          <Route path="/painel/admin" element={<RequireAuth><AdminPanelPage /></RequireAuth>} />
+          <Route path="/painel/admin/:module" element={<RequireAuth><AdminPanelPage /></RequireAuth>} />
+          <Route path="/panel/admin" element={<RequireAuth><AdminPanelPage /></RequireAuth>} />
+          <Route path="/panel/admin/:module" element={<RequireAuth><AdminPanelPage /></RequireAuth>} />
 
           {/* Painel de Controle (protegido por login) */}
           <Route path="/painel" element={<RequireAuth><PanelPage section="index" /></RequireAuth>} />

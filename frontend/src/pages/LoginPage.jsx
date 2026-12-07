@@ -31,7 +31,6 @@ function resizePreviewImage(file, maxW, maxH) {
 export default function LoginPage() {
   const navigate = useNavigate();
   const location = useLocation();
-  const redirectTo = location.state?.from?.pathname || '/painel';
   const areas = INITIAL_CONFIG.taxonomies?.area?.terms || [
     'Música',
     'Dança',
@@ -44,6 +43,10 @@ export default function LoginPage() {
   ];
 
   const currentUser = getAuthUser();
+  const isAdminProfile = ['admin', 'gestor', 'avaliador'].includes(currentUser?.role);
+  const redirectTo =
+    location.state?.from?.pathname || (isAdminProfile ? '/painel/admin' : '/painel');
+
   if (currentUser?.isLoggedIn) {
     return <Navigate to={redirectTo} replace />;
   }
@@ -92,13 +95,19 @@ export default function LoginPage() {
     setAgentStep(2);
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setError('');
     try {
       if (mode === 'login') {
-        loginUser({ email, password });
-        navigate(redirectTo, { replace: true });
+        const session = await loginUser({ email, password });
+        const hasAdminAccess = ['admin', 'gestor', 'avaliador'].includes(session?.role);
+        const targetPath = location.state?.from?.pathname
+          ? location.state.from.pathname
+          : hasAdminAccess
+            ? '/painel/admin'
+            : '/painel';
+        navigate(targetPath, { replace: true });
         return;
       }
 

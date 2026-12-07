@@ -4,6 +4,8 @@
  * filtrando estritamente pelo polígono municipal de Jijoca de Jericoacoara (IBGE 2307254).
  */
 
+import tempAdminAuth from './tempAdminAuth.json';
+
 const globalMapas =
   typeof window !== 'undefined'
     ? window.MapasCulturais || window.Mapas || window.$MAPAS || null
@@ -482,7 +484,9 @@ export async function findEntities(entityType, filters = {}) {
     // Continua para os dados do recorte municipal de Jijoca de Jericoacoara
   }
 
-  const list = (memoryStore[entityType] || []).filter(isInsideJijocaTerritory);
+  const list = (memoryStore[entityType] || []).filter(
+    (item) => isInsideJijocaTerritory(item) && Number(item.status ?? 1) === 1
+  );
 
   return list.filter((item) => {
     if (filters.keyword) {
@@ -538,10 +542,13 @@ export async function createEntity(entityType, payload) {
   const nextId =
     Math.max(0, ...(memoryStore[entityType] || []).map((e) => Number(e.id) || 0)) + 1;
 
+  const nowIso = new Date().toISOString();
+
   const newEntity = {
     id: nextId,
     '@entityType': entityType,
     ownerUserId: currentUser?.id || 'local',
+    ownerName: currentUser?.profile?.name || 'Cadastro Municipal',
     name: payload.name,
     type: typeObj,
     shortDescription: payload.shortDescription || '',
@@ -556,6 +563,8 @@ export async function createEntity(entityType, payload) {
     registrationFrom: payload.registrationFrom || '2026-11-09',
     registrationTo: payload.registrationTo || '2027-01-30',
     status: payload.status !== undefined ? Number(payload.status) : 1,
+    createdAt: payload.createdAt || nowIso,
+    updatedAt: nowIso,
     terms: {
       area: payload.area ? [payload.area] : ['Cultura Popular'],
       tag: payload.tags
@@ -666,12 +675,94 @@ function notifyAuthChange() {
   }
 }
 
-export function loginUser({ email, password }) {
+export async function loginUser({ email, password }) {
   const cleanEmail = (email || '').trim().toLowerCase();
   if (!cleanEmail || !password) {
     throw new Error('Informe seu e-mail e senha.');
   }
 
+  // 1. Tenta autenticar no backend administrativo (/api/admin/auth/login -> admin-db.json)
+  try {
+    const res = await fetch('/api/admin/auth/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({ email: cleanEmail, password }),
+    });
+    if (res.ok) {
+      const data = await res.json();
+      if (data?.user) {
+        const sessionUser = {
+          id: data.user.id,
+          isLoggedIn: true,
+          role: data.user.role || data.user.accountType || 'visitor',
+          token: data.token || '',
+          permissions: data.permissions || [],
+          profile: {
+            id: data.user.id,
+            name: data.user.name,
+            email: data.user.email,
+            role: data.user.role || 'visitor',
+            department: data.user.department || 'Secretaria de Cultura',
+            avatarUrl: data.user.avatarUrl || '',
+            coverUrl: data.user.coverUrl || '',
+            bio: data.user.bio || '',
+            singleUrl: `/agente/${data.user.id}`,
+          },
+        };
+        localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(sessionUser));
+        notifyAuthChange();
+        return sessionUser;
+      }
+    } else if (res.status === 403) {
+      const errData = await res.json().catch(() => ({}));
+      throw new Error(errData.error || 'Conta sem permissão de acesso.');
+    }
+  } catch (err) {
+    if (err.message && err.message.includes('desativada')) {
+      throw err;
+    }
+    // Prossegue para verificação no JSON temporário / armazenamento local
+  }
+
+  // 2. Fallback direto no JSON temporário do admin (admin@gmail.com / 1234)
+  const fallbackAdmin = tempAdminAuth?.defaultAdmin;
+  if (
+    fallbackAdmin &&
+    cleanEmail === fallbackAdmin.email.toLowerCase() &&
+    String(password) === String(fallbackAdmin.password)
+  ) {
+    const sessionUser = {
+      id: fallbackAdmin.id,
+      isLoggedIn: true,
+      role: fallbackAdmin.role,
+      token: 'local-admin-session',
+      permissions: [
+        'dashboard.view',
+        'entities.manage',
+        'entities.approve',
+        'users.manage',
+        'permissions.manage',
+        'reports.export',
+        'audit.view',
+      ],
+      profile: {
+        id: fallbackAdmin.id,
+        name: fallbackAdmin.name,
+        email: fallbackAdmin.email,
+        role: fallbackAdmin.role,
+        department: fallbackAdmin.department,
+        avatarUrl: '',
+        coverUrl: '',
+        bio: 'Gestão Municipal de Cultura de Jijoca de Jericoacoara - CE',
+        singleUrl: `/agente/${fallbackAdmin.id}`,
+      },
+    };
+    localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(sessionUser));
+    notifyAuthChange();
+    return sessionUser;
+  }
+
+  // 3. Autenticação de contas cadastradas localmente (Agente Cultural / Visitante)
   let users = [];
   try {
     users = JSON.parse(localStorage.getItem(USERS_STORAGE_KEY) || '[]');
@@ -687,10 +778,16 @@ export function loginUser({ email, password }) {
   const sessionUser = {
     id: found.id,
     isLoggedIn: true,
+    role: found.role || found.accountType || 'agent',
+    token: '',
+    permissions: [],
     profile: {
       id: found.id,
       name: found.name,
       email: found.email,
+      accountType: found.accountType || 'agent',
+      agentKind: found.agentKind || 'individual',
+      area: found.area || '',
       avatarUrl: found.avatarUrl || '',
       coverUrl: found.coverUrl || '',
       bio: found.bio || '',
@@ -751,6 +848,9 @@ export function registerUser({
   const sessionUser = {
     id: newUser.id,
     isLoggedIn: true,
+    role: accountType,
+    token: '',
+    permissions: [],
     profile: {
       id: newUser.id,
       name: newUser.name,
@@ -886,6 +986,43 @@ export function updateAuthProfile(patch) {
 }
 
 export function logoutUser() {
+  try {
+    const cur = getAuthUser();
+    if (cur?.token && cur.token !== 'local-admin-session') {
+      fetch('/api/admin/auth/logout', {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${cur.token}` },
+      }).catch(() => {});
+    }
+  } catch (_) {
+    // ignore
+  }
   localStorage.removeItem(AUTH_STORAGE_KEY);
   notifyAuthChange();
+}
+
+export function getLocalSnapshotForAdminSync() {
+  let users = [];
+  let registrations = [];
+  try {
+    users = JSON.parse(localStorage.getItem(USERS_STORAGE_KEY) || '[]');
+  } catch (_) {
+    users = [];
+  }
+  try {
+    registrations = JSON.parse(localStorage.getItem(REGISTRATIONS_STORAGE_KEY) || '[]');
+  } catch (_) {
+    registrations = [];
+  }
+  return {
+    entities: memoryStore,
+    users,
+    registrations,
+  };
+}
+
+export function replaceLocalEntityList(entityType, items) {
+  if (!memoryStore[entityType]) memoryStore[entityType] = [];
+  memoryStore[entityType] = Array.isArray(items) ? items : [];
+  saveLocalStore(memoryStore);
 }
