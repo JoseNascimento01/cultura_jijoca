@@ -334,27 +334,150 @@ export default function HomePage() {
       </section>
 
       {/* 7. home-developers */}
-      <section className="home-developers">
+      <section className="home-developers" aria-labelledby="home-developers-title">
         <div className="home-developers__content">
-          <span className="dev-icon">
-            <McIcon name="code" size={28} />
-          </span>
-          <h2 className="home-developers__content--title">Alô desenvolvedores</h2>
+          <div className="home-dev-badge-wrap">
+            <span className="dev-icon" aria-hidden="true">
+              <McIcon name="code" size={28} />
+            </span>
+            <svg
+              className="home-dev-badge-rays"
+              width="34"
+              height="34"
+              viewBox="0 0 34 34"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path d="M6 16 L12 4" stroke="#efb03c" strokeWidth="3" strokeLinecap="round" />
+              <path d="M13 21 L25 11" stroke="#efb03c" strokeWidth="3" strokeLinecap="round" />
+              <path d="M16 28 L29 24" stroke="#efb03c" strokeWidth="3" strokeLinecap="round" />
+            </svg>
+          </div>
+
+          <h2 id="home-developers-title" className="home-developers__content--title">
+            Alô, desenvolvedores!
+          </h2>
+          <svg
+            className="home-dev-underline"
+            viewBox="0 0 210 14"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M4 9 C26 2, 44 12, 68 6 C94 1, 118 11, 146 6 C170 2, 190 9, 206 5"
+              stroke="#efb03c"
+              strokeWidth="4"
+              strokeLinecap="round"
+            />
+          </svg>
+
           <p className="home-developers__content--description">
             O Mapas Culturais é um software livre de gestão do fomento à cultura e mapeamento
             colaborativo. Ele foi criado de forma colaborativa pela hacklab/, órgãos públicos de
             cultura, organizações não governamentais, empresas e coletivos que acreditam na
             plataforma. Você pode contribuir para o seu desenvolvimento através do GitHub.
           </p>
+
           <div className="home-developers__content--link">
+            <svg className="home-dev-cta-rays home-dev-cta-rays--left" width="26" height="32" viewBox="0 0 26 32" fill="none" aria-hidden="true">
+              <path d="M22 8 L8 4" stroke="#b9c9ad" strokeWidth="3" strokeLinecap="round" />
+              <path d="M21 16 L4 16" stroke="#b9c9ad" strokeWidth="3" strokeLinecap="round" />
+              <path d="M22 24 L9 28" stroke="#b9c9ad" strokeWidth="3" strokeLinecap="round" />
+            </svg>
             <a
-              className="link"
+              className="link home-dev-cta"
               href="https://github.com/culturagovbr/mapadacultura"
               target="_blank"
               rel="noreferrer"
             >
-              Conheça o repositório <McIcon name="github" size={20} />
+              <McIcon name="github" size={20} />
+              <span>Acessar repositório no GitHub</span>
+              <span aria-hidden="true">→</span>
             </a>
+            <svg className="home-dev-cta-rays home-dev-cta-rays--right" width="26" height="32" viewBox="0 0 26 32" fill="none" aria-hidden="true">
+              <path d="M4 8 L18 4" stroke="#b9c9ad" strokeWidth="3" strokeLinecap="round" />
+              <path d="M5 16 L22 16" stroke="#b9c9ad" strokeWidth="3" strokeLinecap="round" />
+              <path d="M4 24 L17 28" stroke="#b9c9ad" strokeWidth="3" strokeLinecap="round" />
+            </svg>
+          </div>
+
+          <div className="home-dev-strip">
+            <div className="home-dev-strip__intro">
+              <svg
+                className="home-dev-laptop"
+                viewBox="0 0 116 96"
+                fill="none"
+                aria-hidden="true"
+              >
+                <circle cx="44" cy="46" r="34" fill="#d7e2ca" opacity="0.7" />
+                <circle cx="80" cy="56" r="22" fill="#f3e2c4" opacity="0.8" />
+                <path d="M50 18 L46 10 M58 17 L59 8 M66 19 L72 12" stroke="#537a4e" strokeWidth="2.4" strokeLinecap="round" />
+                <rect x="22" y="24" width="60" height="40" rx="5" transform="rotate(-6 22 24)" fill="#1d4b2c" />
+                <rect x="27" y="29" width="50" height="30" rx="2.5" transform="rotate(-6 27 29)" fill="#fffaf0" />
+                <path
+                  d="M52 34 C46.5 34 42.5 38 42.5 43 C42.5 49.5 52 56 52 56 C52 56 61.5 49.5 61.5 43 C61.5 38 57.5 34 52 34 Z"
+                  fill="#eb9a36"
+                />
+                <circle cx="52" cy="43" r="3.8" fill="#fffaf0" />
+                <path d="M24 66 L86 59 L102 70 L42 79 Z" fill="#4f7c54" />
+                <path d="M36 69 L80 64 L84 67 L40 72 Z" fill="#1d4b2c" opacity="0.65" />
+              </svg>
+              <div className="home-dev-strip__intro-text">
+                <h3>Contribua com o projeto</h3>
+                <p>Existem várias formas de fazer parte do Mapas Culturais.</p>
+              </div>
+            </div>
+
+            <div className="home-dev-strip__divider" aria-hidden="true" />
+
+            <div className="home-dev-strip__items">
+              <a
+                className="home-dev-strip__item"
+                href="https://github.com/culturagovbr/mapadacultura"
+                target="_blank"
+                rel="noreferrer"
+              >
+                <span className="home-dev-strip__icon home-dev-strip__icon--green" aria-hidden="true">
+                  <McIcon name="code" size={20} />
+                </span>
+                <span className="home-dev-strip__item-text">
+                  <strong>Explorar o código-fonte</strong>
+                  <small>Conheça e estude o projeto.</small>
+                </span>
+              </a>
+
+              <a
+                className="home-dev-strip__item"
+                href="https://github.com/culturagovbr/mapadacultura/pulls"
+                target="_blank"
+                rel="noreferrer"
+              >
+                <span className="home-dev-strip__icon home-dev-strip__icon--warm" aria-hidden="true">
+                  <McIcon name="agent-2" size={20} />
+                </span>
+                <span className="home-dev-strip__item-text">
+                  <strong>Contribuir com o projeto</strong>
+                  <small>Envie melhorias e novas ideias.</small>
+                </span>
+              </a>
+
+              <a
+                className="home-dev-strip__item"
+                href="https://github.com/culturagovbr/mapadacultura/issues"
+                target="_blank"
+                rel="noreferrer"
+              >
+                <span className="home-dev-strip__icon home-dev-strip__icon--green" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M20 8h-2.81a5.985 5.985 0 0 0-1.82-1.96L17 4.41 15.59 3l-2.17 2.17a6.002 6.002 0 0 0-2.83 0L8.41 3 7 4.41l1.62 1.63C7.88 6.55 7.26 7.22 6.81 8H4v2h2.09c-.05.33-.09.66-.09 1v1H4v2h2v1c0 .34.04.67.09 1H4v2h2.81A5.998 5.998 0 0 0 12 21a5.998 5.998 0 0 0 5.19-3H20v-2h-2.09c.05-.33.09-.66.09-1v-1h2v-2h-2v-1c0-.34-.04-.67-.09-1H20V8zm-6 8h-4v-2h4v2zm0-4h-4v-2h4v2z" />
+                  </svg>
+                </span>
+                <span className="home-dev-strip__item-text">
+                  <strong>Reportar problemas</strong>
+                  <small>Ajude a tornar o Mapas ainda melhor.</small>
+                </span>
+              </a>
+            </div>
           </div>
         </div>
       </section>

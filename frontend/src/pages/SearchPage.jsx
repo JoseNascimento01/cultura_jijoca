@@ -219,7 +219,7 @@ export default function SearchPage({ entityType = 'opportunity' }) {
   const initialKeyword = searchParams.get('keyword') || '';
   const initialPage = Math.max(1, parseInt(searchParams.get('page') || '1', 10) || 1);
   const listCardRef = useRef(null);
-  const isFirstFilterRender = useRef(true);
+  const prevFiltersRef = useRef(null);
 
   const meta = ENTITY_META[entityType] || ENTITY_META.opportunity;
   const sortOptions =
@@ -311,13 +311,19 @@ export default function SearchPage({ entityType = 'opportunity' }) {
   }, [searchParams]);
 
   useEffect(() => {
-    if (isFirstFilterRender.current) {
-      isFirstFilterRender.current = false;
-      return;
-    }
+    const prev = prevFiltersRef.current;
+    prevFiltersRef.current = { keyword, selectedType, selectedArea, sortBy, cropBounds };
+    if (!prev) return;
+    const changed =
+      prev.keyword !== keyword ||
+      prev.selectedType !== selectedType ||
+      prev.selectedArea !== selectedArea ||
+      prev.sortBy !== sortBy ||
+      prev.cropBounds !== cropBounds;
+    if (!changed) return;
     setCurrentPage(1);
     updatePageInUrl(1);
-  }, [keyword, selectedType, selectedArea, sortBy, cropBounds, updatePageInUrl]);
+  }, [keyword, selectedType, selectedArea, sortBy, cropBounds]);
 
   useEffect(() => {
     const handleSync = () => loadAllJijocaEntities(true);
@@ -409,9 +415,8 @@ export default function SearchPage({ entityType = 'opportunity' }) {
             : 'opportunities';
   const activeFilterCount = (selectedType ? 1 : 0) + (selectedArea ? 1 : 0);
   const hasFilterApplied = Boolean(keyword.trim() || selectedType || selectedArea);
-  const resultsCountLabel = `${entities.length} ${
-    entities.length === 1 ? 'resultado encontrado' : 'resultados encontrados'
-  }`;
+  const resultsCountLabel = `${entities.length} ${entities.length === 1 ? 'resultado encontrado' : 'resultados encontrados'
+    }`;
   const lowerPlural = meta.pluralLabel.toLowerCase();
 
   return (
@@ -420,13 +425,12 @@ export default function SearchPage({ entityType = 'opportunity' }) {
     >
       {/* Banner Superior */}
       <header
-        className={`opp-cordel-banner ${
-          entityType === 'agent'
-            ? 'opp-cordel-banner--agents opp-cordel-banner--capoeira'
-            : hasMapView
-              ? `opp-cordel-banner--${themeSlug}`
-              : 'opp-cordel-banner--quadrilha'
-        }`}
+        className={`opp-cordel-banner ${entityType === 'agent'
+          ? 'opp-cordel-banner--agents opp-cordel-banner--capoeira'
+          : hasMapView
+            ? `opp-cordel-banner--${themeSlug}`
+            : 'opp-cordel-banner--quadrilha'
+          }`}
         aria-label={`Banner de ${meta.pluralLabel}`}
       >
         {entityType === 'agent' ? (
@@ -520,15 +524,7 @@ export default function SearchPage({ entityType = 'opportunity' }) {
               className="opp-quadrilha-banner__svg"
               fetchpriority="high"
             />
-            <div className="opp-quadrilha-banner__overlay">
-              <h1 className="opp-quadrilha-banner__title">Oportunidades</h1>
-              <p className="opp-quadrilha-banner__subtitle">
-                para a cultura de Jijoca de Jericoacoara
-              </p>
-              <p className="opp-quadrilha-banner__lead">
-                Explore editais, prêmios, chamadas públicas e muito mais.
-              </p>
-            </div>
+            <h1 className="a11y-bar__status">Oportunidades</h1>
           </div>
         )}
       </header>
@@ -555,9 +551,8 @@ export default function SearchPage({ entityType = 'opportunity' }) {
 
             <button
               type="button"
-              className={`opp-filter-btn ${
-                showOppFilters || activeFilterCount > 0 ? 'is-active' : ''
-              }`}
+              className={`opp-filter-btn ${showOppFilters || activeFilterCount > 0 ? 'is-active' : ''
+                }`}
               aria-expanded={showOppFilters}
               aria-controls="opp-filter-drawer"
               onClick={() => setShowOppFilters((v) => !v)}
@@ -715,145 +710,142 @@ export default function SearchPage({ entityType = 'opportunity' }) {
           ) : (
             <>
               <div className="opp-table-wrap">
-              <table className="opp-table">
-                <thead>
-                  <tr>
-                    <th className="opp-table__col-project">
-                      {hasMapView ? meta.label : 'Edital / Oportunidade'}
-                    </th>
-                    <th className="opp-table__col-type">Tipo</th>
-                    <th className="opp-table__col-areas">
-                      {entityType === 'opportunity'
-                        ? 'Período / Áreas'
-                        : 'Áreas de Atuação'}
-                    </th>
-                    <th className="opp-table__col-actions">Ações</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {paginatedEntities.map((entity, idx) => {
-                    const thumbKey = `${entityType}-${entity.id}`;
-                    const rawThumb =
-                      entity.thumbUrl ||
-                      entity.files?.avatar?.url ||
-                      (hasMapView
-                        ? null
-                        : OPP_FALLBACK_THUMBS[idx % OPP_FALLBACK_THUMBS.length]);
-                    const thumb =
-                      rawThumb && !failedThumbs[thumbKey] ? rawThumb : null;
-                    const singleUrl = `/${meta.singlePath}/${entity.id}`;
-                    const rawTypeName =
-                      typeof entity.type === 'object' && entity.type
-                        ? entity.type.name
-                        : String(entity.type || meta.label);
-                    const typeName = sanitizeText(rawTypeName) || meta.label;
-                    const rawAreas =
-                      entity.terms?.area?.length > 0
-                        ? entity.terms.area
-                        : entity.terms?.linguagens || [];
-                    const entityAreas = rawAreas
-                      .map((a) => sanitizeText(String(a || '')))
-                      .filter(Boolean);
-                    const regPeriod =
-                      entity.registrationFrom || entity.registrationTo
-                        ? `${formatBrDate(entity.registrationFrom) || 'Abertas'} até ${
-                            formatBrDate(entity.registrationTo) || 'Consultar edital'
+                <table className="opp-table">
+                  <thead>
+                    <tr>
+                      <th className="opp-table__col-project">
+                        {hasMapView ? meta.label : 'Edital / Oportunidade'}
+                      </th>
+                      <th className="opp-table__col-type">Tipo</th>
+                      <th className="opp-table__col-areas">
+                        {entityType === 'opportunity'
+                          ? 'Período / Áreas'
+                          : 'Áreas de Atuação'}
+                      </th>
+                      <th className="opp-table__col-actions">Ações</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {paginatedEntities.map((entity, idx) => {
+                      const thumbKey = `${entityType}-${entity.id}`;
+                      const rawThumb =
+                        entity.thumbUrl ||
+                        entity.files?.avatar?.url ||
+                        (hasMapView
+                          ? null
+                          : OPP_FALLBACK_THUMBS[idx % OPP_FALLBACK_THUMBS.length]);
+                      const thumb =
+                        rawThumb && !failedThumbs[thumbKey] ? rawThumb : null;
+                      const singleUrl = `/${meta.singlePath}/${entity.id}`;
+                      const rawTypeName =
+                        typeof entity.type === 'object' && entity.type
+                          ? entity.type.name
+                          : String(entity.type || meta.label);
+                      const typeName = sanitizeText(rawTypeName) || meta.label;
+                      const rawAreas =
+                        entity.terms?.area?.length > 0
+                          ? entity.terms.area
+                          : entity.terms?.linguagens || [];
+                      const entityAreas = rawAreas
+                        .map((a) => sanitizeText(String(a || '')))
+                        .filter(Boolean);
+                      const regPeriod =
+                        entity.registrationFrom || entity.registrationTo
+                          ? `${formatBrDate(entity.registrationFrom) || 'Abertas'} até ${formatBrDate(entity.registrationTo) || 'Consultar edital'
                           }`
-                        : '';
-                    const cleanDesc = sanitizeText(entity.shortDescription || '');
-                    const cleanOwner = sanitizeText(entity.ownerEntity?.name || '');
-                    const subLine =
-                      entityType === 'opportunity'
-                        ? cleanDesc
-                          ? `${cleanDesc.slice(0, 115)}${
-                              cleanDesc.length > 115 ? '…' : ''
+                          : '';
+                      const cleanDesc = sanitizeText(entity.shortDescription || '');
+                      const cleanOwner = sanitizeText(entity.ownerEntity?.name || '');
+                      const subLine =
+                        entityType === 'opportunity'
+                          ? cleanDesc
+                            ? `${cleanDesc.slice(0, 115)}${cleanDesc.length > 115 ? '…' : ''
                             }`
-                          : cleanOwner
-                        : sanitizeAddress(entity.endereco || entity.subTitle || '');
+                            : cleanOwner
+                          : sanitizeAddress(entity.endereco || entity.subTitle || '');
 
-                    return (
-                      <tr key={entity.id}>
-                        <td className="opp-table__project-cell">
-                          <div className="opp-project-item">
-                            {thumb ? (
-                              <img
-                                src={thumb}
-                                alt=""
-                                referrerPolicy="no-referrer"
-                                onError={() =>
-                                  setFailedThumbs((prev) => ({
-                                    ...prev,
-                                    [thumbKey]: true,
-                                  }))
-                                }
-                                className={`opp-project-item__thumb ${
-                                  hasMapView
+                      return (
+                        <tr key={entity.id}>
+                          <td className="opp-table__project-cell">
+                            <div className="opp-project-item">
+                              {thumb ? (
+                                <img
+                                  src={thumb}
+                                  alt=""
+                                  referrerPolicy="no-referrer"
+                                  onError={() =>
+                                    setFailedThumbs((prev) => ({
+                                      ...prev,
+                                      [thumbKey]: true,
+                                    }))
+                                  }
+                                  className={`opp-project-item__thumb ${hasMapView
                                     ? 'opp-project-item__thumb--circle'
                                     : ''
-                                }`}
-                                loading="lazy"
-                              />
-                            ) : (
-                              <span
-                                className="opp-project-item__avatar"
-                                aria-hidden="true"
-                              >
-                                {getEntityInitials(
-                                  entity.name,
-                                  meta.label.charAt(0)
+                                    }`}
+                                  loading="lazy"
+                                />
+                              ) : (
+                                <span
+                                  className="opp-project-item__avatar"
+                                  aria-hidden="true"
+                                >
+                                  {getEntityInitials(
+                                    entity.name,
+                                    meta.label.charAt(0)
+                                  )}
+                                </span>
+                              )}
+                              <div className="opp-project-item__info">
+                                <Link to={singleUrl} className="opp-project-item__title">
+                                  {entity.name}
+                                </Link>
+                                {subLine && (
+                                  <span className="opp-project-item__subline">
+                                    {subLine}
+                                  </span>
                                 )}
-                              </span>
+                              </div>
+                            </div>
+                          </td>
+                          <td className="opp-table__type-cell">
+                            <span className="opp-type-pill">{typeName}</span>
+                          </td>
+                          <td className="opp-table__areas-cell">
+                            {entityType === 'opportunity' && regPeriod ? (
+                              <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+                                <span style={{ fontWeight: 700, fontSize: '0.8rem' }}>
+                                  {regPeriod}
+                                </span>
+                                {entityAreas.length > 0 && (
+                                  <span style={{ fontSize: '0.77rem', color: '#6b5d4d' }}>
+                                    {entityAreas.join(', ')}
+                                  </span>
+                                )}
+                              </div>
+                            ) : (
+                              entityAreas.join(', ') || '—'
                             )}
-                            <div className="opp-project-item__info">
-                              <Link to={singleUrl} className="opp-project-item__title">
-                                {entity.name}
-                              </Link>
-                              {subLine && (
-                                <span className="opp-project-item__subline">
-                                  {subLine}
-                                </span>
-                              )}
-                            </div>
-                          </div>
-                        </td>
-                        <td className="opp-table__type-cell">
-                          <span className="opp-type-pill">{typeName}</span>
-                        </td>
-                        <td className="opp-table__areas-cell">
-                          {entityType === 'opportunity' && regPeriod ? (
-                            <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
-                              <span style={{ fontWeight: 700, fontSize: '0.8rem' }}>
-                                {regPeriod}
-                              </span>
-                              {entityAreas.length > 0 && (
-                                <span style={{ fontSize: '0.77rem', color: '#6b5d4d' }}>
-                                  {entityAreas.join(', ')}
-                                </span>
-                              )}
-                            </div>
-                          ) : (
-                            entityAreas.join(', ') || '—'
-                          )}
-                        </td>
-                        <td className="opp-table__actions-cell">
-                          <Link to={singleUrl} className="opp-view-btn">
-                            <McIcon name="eye" size={16} />
-                            <span>Visualizar</span>
-                          </Link>
-                        </td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
-            </div>
-            <Pagination
-              currentPage={safePage}
-              totalItems={entities.length}
-              pageSize={PAGE_SIZE}
-              onPageChange={handlePageChange}
-              disabled={loading || isPageLoading}
-            />
+                          </td>
+                          <td className="opp-table__actions-cell">
+                            <Link to={singleUrl} className="opp-view-btn">
+                              <McIcon name="eye" size={16} />
+                              <span>Visualizar</span>
+                            </Link>
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+              <Pagination
+                currentPage={safePage}
+                totalItems={entities.length}
+                pageSize={PAGE_SIZE}
+                onPageChange={handlePageChange}
+                disabled={loading || isPageLoading}
+              />
             </>
           )}
         </section>

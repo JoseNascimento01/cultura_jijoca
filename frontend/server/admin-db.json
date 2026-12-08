@@ -11,6 +11,18 @@
       "active": true,
       "avatarUrl": "",
       "createdAt": "2026-12-06T22:22:00.000Z"
+    },
+    {
+      "id": 1796739764943,
+      "name": "f syhnryuki",
+      "email": "dgfe56@gmail.com",
+      "password": "1234",
+      "role": "visitor",
+      "accountType": "visitor",
+      "department": "Comunidade Cultural",
+      "active": true,
+      "avatarUrl": "",
+      "createdAt": "2026-12-08T14:27:34.577Z"
     }
   ],
   "roles": [
@@ -63,13 +75,15 @@
       "permissions": []
     }
   ],
-  "sessions": {
-    "6642da67427ec5d84aede2b9536e6d4c931562a12f1b7368": {
-      "userId": "admin-1",
-      "createdAt": "2026-12-07T01:41:24.002Z"
-    }
-  },
+  "sessions": {},
   "entities": {
+    "agent": [],
+    "event": [],
+    "space": [],
+    "project": [],
+    "opportunity": []
+  },
+  "deletedIds": {
     "agent": [],
     "event": [],
     "space": [],
@@ -78,6 +92,17 @@
   },
   "registrations": [],
   "auditLogs": [
+    {
+      "id": "aud-1796740054554-jzaq",
+      "actorId": "admin-1",
+      "actorName": "Administrador",
+      "actorRole": "admin",
+      "action": "login",
+      "module": "auth",
+      "targetName": "admin@gmail.com",
+      "details": "Acesso administrativo realizado por Administrador",
+      "createdAt": "2026-12-08T14:27:34.554Z"
+    },
     {
       "id": "aud-1796607684002-50l3",
       "actorId": "admin-1",

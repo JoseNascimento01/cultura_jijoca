@@ -3,6 +3,7 @@ import { NavLink, Link, useLocation, useNavigate } from 'react-router-dom';
 import McIcon from './McIcon';
 import ThemeLogo from './ThemeLogo';
 import { INITIAL_CONFIG, getAuthUser, logoutUser } from '../services/api';
+import { subscribeGlobalLoading, triggerRouteLoading } from '../services/loadingTracker';
 
 export default function MainHeader() {
   const { enabledEntities } = INITIAL_CONFIG;
@@ -10,6 +11,8 @@ export default function MainHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [headerHidden, setHeaderHidden] = useState(false);
+  const [isGlobalLoading, setIsGlobalLoading] = useState(false);
+  const isFirstRouteRef = useRef(true);
   const menuRef = useRef(null);
   const mobileMenuRef = useRef(null);
   const lastScrollY = useRef(0);
@@ -26,11 +29,18 @@ export default function MainHeader() {
     };
   }, []);
 
+  useEffect(() => subscribeGlobalLoading(setIsGlobalLoading), []);
+
   useEffect(() => {
     setMenuOpen(false);
     setMobileMenuOpen(false);
     setHeaderHidden(false);
     lastScrollY.current = window.scrollY || 0;
+    if (isFirstRouteRef.current) {
+      isFirstRouteRef.current = false;
+    } else {
+      triggerRouteLoading(320);
+    }
   }, [location.pathname, location.search]);
 
   useEffect(() => {
@@ -388,6 +398,14 @@ export default function MainHeader() {
           )}
         </div>
       )}
+
+      <div
+        className={`mc-header-progress ${isGlobalLoading ? 'is-loading' : ''}`}
+        role="progressbar"
+        aria-label="Carregando conteúdo"
+        aria-busy={isGlobalLoading}
+        aria-hidden={!isGlobalLoading}
+      />
     </header>
   );
 }
