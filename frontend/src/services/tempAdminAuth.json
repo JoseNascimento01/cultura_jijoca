@@ -7,5 +7,16 @@
     "role": "admin",
     "accountType": "admin",
     "department": "Secretaria de Cultura"
+  },
+  "defaultAgent": {
+    "id": "agent-test-1",
+    "name": "José",
+    "email": "agente@gmail.com",
+    "password": "1234",
+    "role": "agent",
+    "accountType": "individual",
+    "area": "Cultura Popular",
+    "city": "Jijoca de Jericoacoara - CE",
+    "bio": "Agente cultural de teste da plataforma Mapa da Cultura de Jijoca de Jericoacoara."
   }
 }

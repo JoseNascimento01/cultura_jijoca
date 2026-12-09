@@ -4,6 +4,7 @@ import McIcon from '../components/McIcon';
 import InteractiveMap from '../components/InteractiveMap';
 import CreateEntityModal from '../components/CreateEntityModal';
 import Pagination from '../components/Pagination';
+import Reveal from '../components/Reveal';
 import { SkeletonCardGrid } from '../components/Skeleton';
 import {
   CardCornerPetals,
@@ -669,7 +670,8 @@ export default function SearchPage({ entityType = 'opportunity' }) {
           </div>
         )}
 
-        <section
+        <Reveal
+          as="section"
           ref={listCardRef}
           className="opp-panel-card"
           aria-labelledby="opp-panel-heading"
@@ -809,7 +811,9 @@ export default function SearchPage({ entityType = 'opportunity' }) {
                             </div>
                           </td>
                           <td className="opp-table__type-cell">
-                            <span className="opp-type-pill">{typeName}</span>
+                            <span className="opp-type-pill" title={typeName}>
+                              {typeName}
+                            </span>
                           </td>
                           <td className="opp-table__areas-cell">
                             {entityType === 'opportunity' && regPeriod ? (
@@ -848,7 +852,7 @@ export default function SearchPage({ entityType = 'opportunity' }) {
               />
             </>
           )}
-        </section>
+        </Reveal>
       </div>
 
       {!hasMapView && <OpportunitiesBottomWave />}

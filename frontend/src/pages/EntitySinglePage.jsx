@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import McIcon from '../components/McIcon';
 import { SkeletonEntityDetail } from '../components/Skeleton';
 import {
@@ -8,6 +8,7 @@ import {
   updateEntity,
   deleteEntity,
   submitRegistration,
+  getAuthUser,
 } from '../services/api';
 
 function formatAgendaDate(raw) {
@@ -22,7 +23,9 @@ function formatAgendaDate(raw) {
 export default function EntitySinglePage({ entityType = 'agent' }) {
   const { id } = useParams();
   const navigate = useNavigate();
+  const location = useLocation();
   const meta = ENTITY_META[entityType] || ENTITY_META.agent;
+  const [registrationPrompt, setRegistrationPrompt] = useState(null);
 
   const [entity, setEntity] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -323,161 +326,119 @@ export default function EntitySinglePage({ entityType = 'agent' }) {
         <strong>{entity.name}</strong>
       </nav>
 
-      {/* Cabeçalho com banner de capa real e avatar */}
-      <header className="entity-header">
-        <div className="entity-header__banner-wrap">
-          <div
-            className={`entity-header__cover ${
-              hasCoverImage
-                ? `entity-header__cover--has-image ${
-                    isAgent && coverIsLogoOrPortrait ? 'entity-header__cover--contain' : ''
-                  }`
-                : `entity-header__cover--no-image ${meta.colorClass}__background`
-            }`}
-            style={
-              isAgent && hasCoverImage && coverIsLogoOrPortrait && coverSrc
-                ? { '--agent-cover-bg': `url("${coverSrc}")` }
-                : undefined
-            }
-          >
-            {hasCoverImage && coverSrc && (
-              <img
-                src={coverSrc}
-                alt={`Capa de ${entity.name}`}
-                referrerPolicy="no-referrer"
-                onLoad={(e) => {
-                  if (!isAgent) return;
-                  const { naturalWidth, naturalHeight } = e.currentTarget;
-                  if (naturalWidth > 0 && naturalHeight > 0) {
-                    setCoverIsLogoOrPortrait(naturalWidth / naturalHeight < 1.35);
-                  }
-                }}
-                onError={() => setCoverFailed(true)}
-                className="entity-header__cover-img"
-              />
-            )}
-          </div>
-        </div>
+      {/* Cabeçalho unificado com banner de capa e 3 faixas verticais */}
+      <header className="entity-header entity-header--unified">
+        <div className="mc-container">
+          <div className="entity-header__card">
+            <div className="entity-header__banner-wrap">
+              <div
+                className={`entity-header__cover ${
+                  hasCoverImage
+                    ? `entity-header__cover--has-image ${
+                        isAgent && coverIsLogoOrPortrait ? 'entity-header__cover--contain' : ''
+                      }`
+                    : `entity-header__cover--no-image ${meta.colorClass}__background`
+                }`}
+                style={
+                  isAgent && hasCoverImage && coverIsLogoOrPortrait && coverSrc
+                    ? { '--agent-cover-bg': `url("${coverSrc}")` }
+                    : undefined
+                }
+              >
+                {hasCoverImage && coverSrc && (
+                  <img
+                    src={coverSrc}
+                    alt={`Capa de ${entity.name}`}
+                    referrerPolicy="no-referrer"
+                    onLoad={(e) => {
+                      if (!isAgent) return;
+                      const { naturalWidth, naturalHeight } = e.currentTarget;
+                      if (naturalWidth > 0 && naturalHeight > 0) {
+                        setCoverIsLogoOrPortrait(naturalWidth / naturalHeight < 1.35);
+                      }
+                    }}
+                    onError={() => setCoverFailed(true)}
+                    className="entity-header__cover-img"
+                  />
+                )}
+              </div>
+            </div>
 
-        <div className="entity-header__card">
-          <div className="entity-header__body">
-            <div className="entity-header__top-row">
-              <div className="entity-header__main">
-                <div className={`entity-header__avatar ${meta.colorClass}__background`}>
-                  {avatarSrc && !avatarFailed ? (
-                    <img
-                      src={avatarSrc}
-                      alt={entity.name}
-                      referrerPolicy="no-referrer"
-                      onError={() => setAvatarFailed(true)}
-                      style={{
-                        width: '100%',
-                        height: '100%',
-                        objectFit: 'cover',
-                        borderRadius: 'inherit',
-                      }}
-                    />
-                  ) : (
-                    entity.name.charAt(0).toUpperCase()
-                  )}
-                </div>
-
-                <div className="entity-header__info" style={{ minWidth: 0 }}>
-                  <span className={`entity-card__badge ${meta.colorClass}__background`}>
-                    <McIcon name={entityType} size={13} /> {meta.label}
-                  </span>
-                  <h1 className="entity-header__title" style={{ fontSize: '1.85rem', fontWeight: 800, lineHeight: 1.2 }}>
-                    {entity.name}
-                  </h1>
-                  {entity.subTitle && (
-                    <p
-                      style={{
-                        fontWeight: 600,
-                        color: 'var(--mc-gray-700)',
-                        marginTop: '0.25rem',
-                      }}
-                    >
-                      {entity.subTitle}
-                    </p>
-                  )}
-
-                  <div className="entity-header__metadata">
-                    <dl>
-                      <dt>ID:</dt>
-                      <dd>#{entity.id}</dd>
-                    </dl>
-                    {entity.type && (
-                      <dl>
-                        <dt>Tipo:</dt>
-                        <dd className={`${meta.colorClass}__color`}>{typeObjName}</dd>
-                      </dl>
+            <div className="entity-header__body">
+              {/* Faixa 1: Avatar + Badges à esquerda | Ações à direita */}
+              <div className="entity-header__top-row">
+                <div className="entity-header__identity">
+                  <div className={`entity-header__avatar ${meta.colorClass}__background`}>
+                    {avatarSrc && !avatarFailed ? (
+                      <img
+                        src={avatarSrc}
+                        alt={entity.name}
+                        referrerPolicy="no-referrer"
+                        onError={() => setAvatarFailed(true)}
+                        style={{
+                          width: '100%',
+                          height: '100%',
+                          objectFit: 'cover',
+                          borderRadius: 'inherit',
+                        }}
+                      />
+                    ) : (
+                      entity.name.charAt(0).toUpperCase()
                     )}
-                    {entity.ownerEntity && (
-                      <dl>
-                        <dt>Responsável:</dt>
-                        <dd>
-                          {entity.ownerEntity.id ? (
-                            <Link
-                              to={`/agente/${entity.ownerEntity.id}`}
-                              style={{
-                                color: 'var(--mc-primary-500)',
-                                textDecoration: 'underline',
-                              }}
-                            >
-                              {entity.ownerEntity.name}
-                            </Link>
-                          ) : (
-                            entity.ownerEntity.name
-                          )}
-                        </dd>
-                      </dl>
+                  </div>
+
+                  <div className="entity-header__badges">
+                    <span className={`entity-card__badge ${meta.colorClass}__background`}>
+                      <McIcon name={entityType} size={13} /> {meta.label}
+                    </span>
+                    {Boolean(typeObjName) && typeObjName !== meta.label && (
+                      <span className="entity-header__type-pill">{typeObjName}</span>
                     )}
                   </div>
                 </div>
-              </div>
 
-              <div className="entity-header__actions">
-                {(hasGps || isAgent) && (
-                  <Link
-                    to={
-                      hasGps
-                        ? `/?tab=map&lat=${latNum.toFixed(6)}&lng=${lngNum.toFixed(6)}&zoom=16#home-map`
-                        : '/?tab=map#home-map'
-                    }
-                    className="button button--primary entity-action-btn"
-                  >
-                    <McIcon name="map" size={16} /> <span>Ver no Mapa</span>
-                  </Link>
-                )}
-
-                <div className="entity-share-wrap">
-                  <button
-                    type="button"
-                    className="button button--primary-outline entity-action-btn"
-                    aria-expanded={shareOpen}
-                    onClick={handleShareClick}
-                  >
-                    <span>Compartilhar</span>
-                  </button>
-                  {shareOpen && (
-                    <div
-                      className="entity-share-popover"
-                      role="dialog"
-                      aria-label="Opções de compartilhamento"
+                <div className="entity-header__actions">
+                  {(hasGps || isAgent) && (
+                    <Link
+                      to={
+                        hasGps
+                          ? `/?tab=map&lat=${latNum.toFixed(6)}&lng=${lngNum.toFixed(6)}&zoom=16#home-map`
+                          : '/?tab=map#home-map'
+                      }
+                      className="button button--primary entity-action-btn"
                     >
+                      <McIcon name="map" size={16} /> <span>Ver no Mapa</span>
+                    </Link>
+                  )}
+
+                  <div className="entity-share-wrap">
+                    <button
+                      type="button"
+                      className="button button--primary-outline entity-action-btn"
+                      aria-expanded={shareOpen}
+                      onClick={handleShareClick}
+                    >
+                      <span>Compartilhar</span>
+                    </button>
+                    {shareOpen && (
                       <div
-                        style={{
-                          display: 'flex',
-                          alignItems: 'center',
-                          justifyContent: 'space-between',
-                        }}
+                        className="entity-share-popover"
+                        role="dialog"
+                        aria-label="Opções de compartilhamento"
                       >
-                        <span className="entity-share-popover__title">
-                          Compartilhar página
-                        </span>
-                        <button
-                          type="button"
-                          aria-label="Fechar compartilhamento"
+                        <div
+                          style={{
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'space-between',
+                          }}
+                        >
+                          <span className="entity-share-popover__title">
+                            Compartilhar página
+                          </span>
+                          <button
+                            type="button"
+                            aria-label="Fechar compartilhamento"
                           onClick={() => setShareOpen(false)}
                           style={{
                             background: 'transparent',
@@ -545,6 +506,68 @@ export default function EntitySinglePage({ entityType = 'agent' }) {
                 </button>
               </div>
             </div>
+
+            {/* Faixa 2: Título em 100% da largura */}
+            <div className="entity-header__title-band">
+              <h1 className="entity-header__title">{entity.name}</h1>
+              {Boolean(
+                entity.subTitle &&
+                  String(entity.subTitle).trim() &&
+                  String(entity.subTitle).trim() !== '0'
+              ) && <p className="entity-header__subtitle">{entity.subTitle}</p>}
+            </div>
+
+            {/* Faixa 3: Barra de metadados com ícones discretos */}
+            <div className="entity-header__metadata">
+              {Boolean(entity.ownerEntity?.name) && (
+                <dl className="entity-header__meta-item">
+                  <dt>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                      <circle cx="12" cy="7" r="4" />
+                    </svg>
+                    <span>Responsável:</span>
+                  </dt>
+                  <dd>
+                    {entity.ownerEntity.id ? (
+                      <Link
+                        to={`/agente/${entity.ownerEntity.id}`}
+                        className="entity-header__owner-link"
+                      >
+                        {entity.ownerEntity.name}
+                      </Link>
+                    ) : (
+                      entity.ownerEntity.name
+                    )}
+                  </dd>
+                </dl>
+              )}
+              <dl className="entity-header__meta-item">
+                <dt>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <line x1="4" y1="9" x2="20" y2="9" />
+                    <line x1="4" y1="15" x2="20" y2="15" />
+                    <line x1="10" y1="3" x2="8" y2="21" />
+                    <line x1="16" y1="3" x2="14" y2="21" />
+                  </svg>
+                  <span>ID:</span>
+                </dt>
+                <dd>#{entity.id}</dd>
+              </dl>
+              {Boolean(entity.type && typeObjName) && (
+                <dl className="entity-header__meta-item">
+                  <dt>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z" />
+                      <line x1="7" y1="7" x2="7.01" y2="7" />
+                    </svg>
+                    <span>Tipo:</span>
+                  </dt>
+                  <dd className={`${meta.colorClass}__color`}>{typeObjName}</dd>
+                </dl>
+              )}
+            </div>
+          </div>
           </div>
         </div>
       </header>
@@ -704,18 +727,126 @@ export default function EntitySinglePage({ entityType = 'agent' }) {
                 >
                   ✔ Inscrição registrada com sucesso! Acompanhe no seu Painel de Controle.
                 </div>
-              ) : (
-                <button
-                  type="button"
-                  className="button opportunity__background"
-                  onClick={() => {
-                    submitRegistration(entity);
-                    setSubscribed(true);
-                  }}
-                >
-                  Fazer Inscrição neste Edital
-                </button>
-              )}
+              ) : (() => {
+                const authUser = getAuthUser();
+                const isAdminAccount = Boolean(
+                  authUser?.isLoggedIn &&
+                    (['admin', 'gestor', 'avaliador'].includes(authUser.role) ||
+                      authUser.profile?.email?.toLowerCase() === 'admin@gmail.com')
+                );
+                const isVisitorAccount = Boolean(
+                  authUser?.isLoggedIn &&
+                    !isAdminAccount &&
+                    (authUser.role === 'visitor' ||
+                      authUser.role === 'visitante' ||
+                      authUser.profile?.accountType === 'visitor' ||
+                      authUser.profile?.accountType === 'visitante' ||
+                      (!authUser.profile?.area && !authUser.profile?.bio))
+                );
+
+                if (isAdminAccount) {
+                  return (
+                    <div
+                      role="note"
+                      style={{
+                        padding: '0.85rem 1rem',
+                        borderRadius: '10px',
+                        background: '#f5f0e4',
+                        border: '1px solid #dfd3bc',
+                        color: '#5a4a38',
+                        fontSize: '0.9rem',
+                        fontWeight: 600,
+                      }}
+                    >
+                      Contas administrativas da Secretaria de Cultura não realizam inscrições em
+                      editais. Para participar, acesse com uma conta de Agente Cultural.
+                    </div>
+                  );
+                }
+
+                return (
+                  <button
+                    type="button"
+                    className="button opportunity__background"
+                    onClick={() => {
+                      if (!authUser?.isLoggedIn) {
+                        setRegistrationPrompt('login');
+                        return;
+                      }
+                      if (isVisitorAccount) {
+                        setRegistrationPrompt('visitor');
+                        return;
+                      }
+                      submitRegistration(entity);
+                      setSubscribed(true);
+                    }}
+                  >
+                    Fazer Inscrição neste Edital
+                  </button>
+                );
+              })()}
+            </div>
+          )}
+
+          {registrationPrompt && (
+            <div
+              className="mc-modal-backdrop"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="reg-prompt-title"
+              onClick={() => setRegistrationPrompt(null)}
+            >
+              <div
+                className="mc-modal"
+                style={{ maxWidth: '460px' }}
+                onClick={(e) => e.stopPropagation()}
+              >
+                <header className="mc-modal__header">
+                  <h2 id="reg-prompt-title" className="mc-modal__title">
+                    {registrationPrompt === 'login'
+                      ? 'Login necessário'
+                      : 'Complete seu cadastro de Agente'}
+                  </h2>
+                  <button
+                    type="button"
+                    className="button button--sm"
+                    onClick={() => setRegistrationPrompt(null)}
+                    aria-label="Fechar aviso"
+                  >
+                    ✕
+                  </button>
+                </header>
+                <div className="mc-modal__body">
+                  <p style={{ margin: 0, lineHeight: 1.6, color: '#3a2d20' }}>
+                    {registrationPrompt === 'login'
+                      ? 'Para fazer inscrição neste edital, é necessário entrar na sua conta de Agente Cultural. Deseja ser direcionado para a tela de login?'
+                      : 'Sua conta está como visitante. Para realizar inscrições em editais, é necessário complementar seus dados cadastrais (como área de atuação e biografia) no seu perfil. Deseja completar seus dados agora?'}
+                  </p>
+                </div>
+                <footer className="mc-modal__footer">
+                  <button
+                    type="button"
+                    className="button"
+                    onClick={() => setRegistrationPrompt(null)}
+                  >
+                    Cancelar
+                  </button>
+                  <button
+                    type="button"
+                    className="button mc-modal__draft-btn"
+                    onClick={() => {
+                      const target =
+                        registrationPrompt === 'login'
+                          ? '/login'
+                          : '/painel/configuracoes-privacidade';
+                      setRegistrationPrompt(null);
+                      navigate(target, { state: { from: location } });
+                    }}
+                  >
+                    {registrationPrompt === 'login' ? 'Ir para Login' : 'Completar Cadastro'}
+                  </button>
+                </footer>
+              </div>
             </div>
           )}
 

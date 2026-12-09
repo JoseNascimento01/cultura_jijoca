@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { ENTITY_META, INITIAL_CONFIG, createEntity } from '../services/api';
+import CustomSelect from './CustomSelect';
 
 export default function CreateEntityModal({ entityType = 'agent', isOpen, onClose, onCreated }) {
   const meta = ENTITY_META[entityType] || ENTITY_META.agent;
@@ -67,34 +68,25 @@ export default function CreateEntityModal({ entityType = 'agent', isOpen, onClos
 
             <div className="search-filter__group">
               <label htmlFor="create-type">Tipo *</label>
-              <select
+              <CustomSelect
                 id="create-type"
-                className="search-filter__select"
                 value={type}
-                onChange={(e) => setType(e.target.value)}
-              >
-                {meta.types.map((t) => (
-                  <option key={t.id} value={t.id}>
-                    {t.name}
-                  </option>
-                ))}
-              </select>
+                onChange={(val) => setType(val)}
+                options={meta.types.map((t) => ({ value: t.id, label: t.name }))}
+                ariaLabel="Tipo de cadastro"
+              />
             </div>
 
             <div className="search-filter__group">
               <label htmlFor="create-area">Área de Atuação Principal</label>
-              <select
+              <CustomSelect
                 id="create-area"
-                className="search-filter__select"
                 value={area}
-                onChange={(e) => setArea(e.target.value)}
-              >
-                {areas.map((a) => (
-                  <option key={a} value={a}>
-                    {a}
-                  </option>
-                ))}
-              </select>
+                onChange={(val) => setArea(val)}
+                options={areas.map((a) => ({ value: a, label: a }))}
+                searchPlaceholder="Buscar área de atuação..."
+                ariaLabel="Área de Atuação Principal"
+              />
             </div>
 
             <div className="search-filter__group">
@@ -142,7 +134,7 @@ export default function CreateEntityModal({ entityType = 'agent', isOpen, onClos
             <button
               type="button"
               disabled={saving || !name.trim()}
-              className="button button--primary-outline"
+              className="button mc-modal__draft-btn"
               onClick={() => handleSubmit(null, 0)}
             >
               Salvar Rascunho

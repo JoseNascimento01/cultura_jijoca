@@ -26,15 +26,6 @@ const DUNE_BOTTOM_EDGE =
 export function DuneHeroTransition({ showPalms = true }) {
   return (
     <div className="dune-hero-transition" aria-hidden="true">
-      <svg
-        className="dune-hero-transition__cap"
-        viewBox="0 0 1440 160"
-        preserveAspectRatio="none"
-        focusable="false"
-      >
-        <path d={`M0,0 H1440 ${DUNE_INNER_EDGE}`} fill="#f6ead2" />
-      </svg>
-
       {showPalms && <PalmDune className="dune-hero-transition__palms" />}
 
       <svg
@@ -44,17 +35,15 @@ export function DuneHeroTransition({ showPalms = true }) {
         focusable="false"
       >
         <path
-          d={`M0,100 C140,40 250,18 360,30 C490,44 590,96 720,94 C860,92 1010,34 1150,38 C1270,42 1365,84 1440,112 ${DUNE_INNER_EDGE}`}
+          d={`M0,92 C140,40 250,18 360,30 C490,44 590,90 720,88 C860,86 1010,34 1150,38 C1270,42 1365,76 1440,90 ${DUNE_BOTTOM_EDGE}`}
           fill="#e5d1a7"
-          opacity=".76"
         />
         <path
-          d={`M0,122 C150,72 260,52 380,62 C510,73 600,110 730,108 C870,106 1015,52 1155,54 C1275,56 1368,94 1440,118 ${DUNE_INNER_EDGE}`}
+          d={`M0,118 C150,72 260,52 380,62 C510,73 600,106 730,104 C870,102 1015,52 1155,54 C1275,56 1368,88 1440,110 ${DUNE_BOTTOM_EDGE}`}
           fill="#9aaf83"
-          opacity=".92"
         />
         <path
-          d={`M0,140 C160,98 270,82 395,88 C525,94 610,122 735,120 C875,118 1020,70 1160,72 C1280,74 1370,104 1440,126 ${DUNE_BOTTOM_EDGE}`}
+          d={`M0,138 C160,98 270,82 395,88 C525,94 610,120 735,118 C875,116 1020,70 1160,72 C1280,74 1370,102 1440,124 ${DUNE_BOTTOM_EDGE}`}
           fill="#C2E2F0"
         />
       </svg>

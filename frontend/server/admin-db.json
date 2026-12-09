@@ -23,6 +23,18 @@
       "active": true,
       "avatarUrl": "",
       "createdAt": "2026-12-08T14:27:34.577Z"
+    },
+    {
+      "id": 1796740263217,
+      "name": "afvteb",
+      "email": "dgfefe56@gmail.com",
+      "password": "1234",
+      "role": "visitor",
+      "accountType": "visitor",
+      "department": "Comunidade Cultural",
+      "active": true,
+      "avatarUrl": "",
+      "createdAt": "2026-12-09T00:59:16.322Z"
     }
   ],
   "roles": [
@@ -75,7 +87,12 @@
       "permissions": []
     }
   ],
-  "sessions": {},
+  "sessions": {
+    "248ff6e5241543caa796987eb4e28b96a3b91acded7c6c19": {
+      "userId": "admin-1",
+      "createdAt": "2026-12-09T00:59:16.239Z"
+    }
+  },
   "entities": {
     "agent": [],
     "event": [],
@@ -90,8 +107,55 @@
     "project": [],
     "opportunity": []
   },
-  "registrations": [],
+  "registrations": [
+    {
+      "id": "on-6776627197",
+      "code": "on-6776627197",
+      "opportunityId": 7377,
+      "title": "EDITAL DE CREDENCIAMENTO DE ARTISTAS, GRUPOS E BANDAS MUSICAIS, PESSOAS FÍSICAS OU JURÍDICAS, PARA FUTURAS CONTRATAÇÕES EM EVENTOS PROMOVIDOS, APOIADOS OU PATROCINADOS PELO MUNICÍPIO DE JIJOCA DE JERICOACOARA/CE",
+      "thumbUrl": "/quadrilha_azul.svg",
+      "responsible": "Agente Cultural",
+      "institution": "SECRETARIA DE CULTURA E TURISMO DE JIJOCA DE JERICOACOARA",
+      "category": "Edital / Jijoca de Jericoacoara / Credenciamento / Artistas",
+      "sentAt": "2026-12-09",
+      "status": "Enviada"
+    },
+    {
+      "id": "on-1187025792",
+      "code": "on-1187025792",
+      "opportunityId": 2252,
+      "title": "LEI ALDIR BLANC - INCISO II | JIJOCA DE JERICOACOARA",
+      "thumbUrl": "/quadrilha_azul.svg",
+      "responsible": "Agente Cultural",
+      "institution": "ASSOCIAÇÃO CULTURAL E ARTÍSTICA DOS FAZEDORES DE CULTURA DE JIJOCA DE JERICOACOARA",
+      "category": "Subsídio Cultural Municipal - Jijoca de Jericoacoara",
+      "sentAt": "2026-11-28",
+      "status": "Enviada"
+    }
+  ],
   "auditLogs": [
+    {
+      "id": "aud-1796777984064-gmm1",
+      "actorId": "admin-1",
+      "actorName": "Administrador",
+      "actorRole": "admin",
+      "action": "export",
+      "module": "reports",
+      "targetName": "Relatório PDF",
+      "details": "Exportação realizada em formato PDF (Indicadores e Cadastros Culturais)",
+      "createdAt": "2026-12-09T00:59:44.064Z"
+    },
+    {
+      "id": "aud-1796777956239-96oe",
+      "actorId": "admin-1",
+      "actorName": "Administrador",
+      "actorRole": "admin",
+      "action": "login",
+      "module": "auth",
+      "targetName": "admin@gmail.com",
+      "details": "Acesso administrativo realizado por Administrador",
+      "createdAt": "2026-12-09T00:59:16.239Z"
+    },
     {
       "id": "aud-1796740054554-jzaq",
       "actorId": "admin-1",

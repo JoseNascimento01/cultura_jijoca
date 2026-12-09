@@ -316,6 +316,9 @@ export default function AdminPanelPage() {
   const [notifOpen, setNotifOpen] = useState(false);
   const [notifAlignLeft, setNotifAlignLeft] = useState(false);
   const [notifMobileTop, setNotifMobileTop] = useState(72);
+  const [areaSearch, setAreaSearch] = useState('');
+  const [areaPageSize, setAreaPageSize] = useState('10');
+  const [areaPage, setAreaPage] = useState(1);
   const [exportOpen, setExportOpen] = useState(false);
   const [toast, setToast] = useState('');
 
@@ -1844,26 +1847,161 @@ export default function AdminPanelPage() {
             </h3>
             {byArea.length === 0 ? (
               <div className="adm-empty">Nenhuma área cultural contabilizada até o momento.</div>
-            ) : (
-              <table className="adm-table">
-                <thead>
-                  <tr>
-                    <th>Área de Atuação</th>
-                    <th>Cadastros</th>
-                    <th>Proporção</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {byArea.map((a) => (
-                    <tr key={a.area}>
-                      <td>{a.area}</td>
-                      <td><strong>{a.count}</strong></td>
-                      <td>{a.percentage}%</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            )}
+            ) : (() => {
+              const normalizeStr = (s) =>
+                String(s || '')
+                  .normalize('NFD')
+                  .replace(/[\u0300-\u036f]/g, '')
+                  .toLowerCase();
+              const cleanQuery = areaSearch.trim();
+              const normQuery = normalizeStr(cleanQuery);
+              const filteredAreas = normQuery
+                ? byArea.filter((a) => normalizeStr(a.area).includes(normQuery))
+                : byArea;
+              const isShowAll = areaPageSize === 'all';
+              const numericSize = isShowAll
+                ? Math.max(1, filteredAreas.length)
+                : Math.max(1, parseInt(areaPageSize, 10) || 10);
+              const totalAreaPages = isShowAll
+                ? 1
+                : Math.max(1, Math.ceil(filteredAreas.length / numericSize));
+              const safeAreaPage = Math.min(Math.max(1, areaPage), totalAreaPages);
+              const startIdx = isShowAll ? 0 : (safeAreaPage - 1) * numericSize;
+              const visibleAreas = isShowAll
+                ? filteredAreas
+                : filteredAreas.slice(startIdx, startIdx + numericSize);
+              const showingStart = filteredAreas.length === 0 ? 0 : startIdx + 1;
+              const showingEnd = Math.min(startIdx + visibleAreas.length, filteredAreas.length);
+
+              return (
+                <>
+                  <div className="adm-areas-toolbar">
+                    <div className="adm-areas-search">
+                      <svg
+                        className="adm-areas-search__icon"
+                        width="15"
+                        height="15"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2.2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        aria-hidden="true"
+                      >
+                        <circle cx="11" cy="11" r="8" />
+                        <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                      </svg>
+                      <input
+                        type="search"
+                        className="adm-areas-search__input"
+                        placeholder="Buscar área cultural..."
+                        aria-label="Buscar área cultural"
+                        value={areaSearch}
+                        onChange={(e) => {
+                          setAreaSearch(e.target.value);
+                          setAreaPage(1);
+                        }}
+                      />
+                      {areaSearch && (
+                        <button
+                          type="button"
+                          className="adm-areas-search__clear"
+                          aria-label="Limpar busca de área cultural"
+                          onClick={() => {
+                            setAreaSearch('');
+                            setAreaPage(1);
+                          }}
+                        >
+                          ×
+                        </button>
+                      )}
+                    </div>
+
+                    <label className="adm-areas-size">
+                      <span>Exibir:</span>
+                      <select
+                        className="adm-select adm-areas-size__select"
+                        aria-label="Quantidade de áreas culturais por página"
+                        value={areaPageSize}
+                        onChange={(e) => {
+                          setAreaPageSize(e.target.value);
+                          setAreaPage(1);
+                        }}
+                      >
+                        <option value="5">5</option>
+                        <option value="10">10</option>
+                        <option value="20">20</option>
+                        <option value="all">Todos</option>
+                      </select>
+                    </label>
+                  </div>
+
+                  {filteredAreas.length === 0 ? (
+                    <div className="adm-empty">
+                      Nenhuma área encontrada para &lsquo;{cleanQuery}&rsquo;.
+                    </div>
+                  ) : (
+                    <>
+                      <div className="adm-table-wrap">
+                        <table className="adm-table adm-table--areas">
+                          <thead>
+                            <tr>
+                              <th>Área de Atuação</th>
+                              <th>Cadastros</th>
+                              <th>Proporção</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            {visibleAreas.map((a) => (
+                              <tr key={a.area}>
+                                <td>{a.area}</td>
+                                <td className="adm-num-cell">
+                                  <strong>{a.count}</strong>
+                                </td>
+                                <td className="adm-num-cell">{a.percentage}%</td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+
+                      <div className="adm-areas-footer">
+                        <span className="adm-areas-footer__summary">
+                          Mostrando <strong>{showingStart}–{showingEnd}</strong> de{' '}
+                          <strong>{filteredAreas.length}</strong>{' '}
+                          {filteredAreas.length === 1 ? 'área' : 'áreas'}
+                        </span>
+
+                        {!isShowAll && totalAreaPages > 1 && (
+                          <div className="adm-areas-footer__nav">
+                            <button
+                              type="button"
+                              className="adm-btn-ghost"
+                              disabled={safeAreaPage <= 1}
+                              onClick={() => setAreaPage((p) => Math.max(1, p - 1))}
+                            >
+                              Anterior
+                            </button>
+                            <span className="adm-areas-footer__page">
+                              {safeAreaPage} / {totalAreaPages}
+                            </span>
+                            <button
+                              type="button"
+                              className="adm-btn-ghost"
+                              disabled={safeAreaPage >= totalAreaPages}
+                              onClick={() => setAreaPage((p) => Math.min(totalAreaPages, p + 1))}
+                            >
+                              Próxima
+                            </button>
+                          </div>
+                        )}
+                      </div>
+                    </>
+                  )}
+                </>
+              );
+            })()}
           </div>
         </div>
       </div>

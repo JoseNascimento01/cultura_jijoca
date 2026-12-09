@@ -740,6 +740,37 @@ export async function loginUser({ email, password }) {
     return sessionUser;
   }
 
+  const fallbackAgent = tempAdminAuth?.defaultAgent;
+  if (
+    fallbackAgent &&
+    cleanEmail === fallbackAgent.email.toLowerCase() &&
+    String(password) === String(fallbackAgent.password)
+  ) {
+    const sessionUser = {
+      id: fallbackAgent.id,
+      isLoggedIn: true,
+      role: fallbackAgent.role,
+      token: 'local-agent-test-session',
+      permissions: [],
+      profile: {
+        id: fallbackAgent.id,
+        name: fallbackAgent.name,
+        email: fallbackAgent.email,
+        role: fallbackAgent.role,
+        accountType: fallbackAgent.accountType,
+        area: fallbackAgent.area,
+        city: fallbackAgent.city,
+        avatarUrl: '',
+        coverUrl: '',
+        bio: fallbackAgent.bio,
+        singleUrl: `/agente/${fallbackAgent.id}`,
+      },
+    };
+    localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(sessionUser));
+    notifyAuthChange();
+    return sessionUser;
+  }
+
   let users = [];
   try {
     users = JSON.parse(localStorage.getItem(USERS_STORAGE_KEY) || '[]');

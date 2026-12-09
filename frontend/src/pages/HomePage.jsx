@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import McIcon from '../components/McIcon';
+import Reveal from '../components/Reveal';
 import EntityCard from '../components/EntityCard';
 import InteractiveMap from '../components/InteractiveMap';
 import { SunMotif, DuneWave, DuneHeroTransition, RegisterDuneCorner } from '../components/DuneDecor';
@@ -56,32 +57,7 @@ export default function HomePage() {
   return (
     <div className="home-page">
       {/* 1. home-header */}
-      <section className="home-header">
-        <div className="home-header__media" aria-hidden="true">
-          <img
-            src="/praia.png"
-            alt=""
-            className="home-header__photo"
-            fetchpriority="high"
-          />
-          <svg
-            className="home-header__media-wave"
-            viewBox="0 0 1440 90"
-            preserveAspectRatio="none"
-          >
-            <path
-              d="M0,26 C260,84 520,68 760,36 C1010,4 1230,66 1440,22 L1440,90 L0,90 Z"
-              fill="#e6d2a8"
-              opacity=".72"
-            />
-            <path
-              d="M0,48 C270,94 530,82 770,54 C1020,24 1235,78 1440,42 L1440,90 L0,90 Z"
-              fill="#fbf3e4"
-            />
-          </svg>
-        </div>
-        <SunMotif className="home-header__sun" />
-
+      <section className="home-header home-header--collage">
         <div className="home-header__content">
           <div className="home-header__main">
             <h1 className="home-header__title">
@@ -108,13 +84,21 @@ export default function HomePage() {
             </a>
           </div>
         </div>
+
+        <div className="home-header__media" aria-hidden="true">
+          <img
+            src="/hero-colagem-cultural.jpg"
+            alt="Colagem cultural com dançarinos e quadrilhas juninas de Jijoca de Jericoacoara"
+            className="home-header__photo home-header__photo--collage"
+            fetchpriority="high"
+          />
+        </div>
       </section>
 
       {/* 3. home-entities */}
       <section className="home-entities">
-        <DuneHeroTransition />
         <div className="home-entities__content">
-          <div className="home-entities__content--header">
+          <Reveal className="home-entities__content--header">
             <h2 className="section-title">
               Aqui você encontra as informações da cultura de sua região!
             </h2>
@@ -122,7 +106,7 @@ export default function HomePage() {
               Faça parte você também: cadastre seus agentes, projetos, espaços, eventos e
               oportunidades.
             </p>
-          </div>
+          </Reveal>
 
           <div className="home-entities__content--cards" aria-busy={loading}>
             {enabledEntities.opportunities && (
@@ -265,15 +249,15 @@ export default function HomePage() {
         <DuneWave className="home-register__wave-top" />
         <div className="home-register__media" aria-hidden="true">
           <img
-            src="/artesanato-bolsa.jpg"
-            alt="Artesanato em crochê tradicional de Jijoca de Jericoacoara"
+            src="/artesanato-barro-farol.jpg"
+            alt="Artesanato em barro com farol e vasos de cerâmica de Jijoca de Jericoacoara"
             className="home-register__photo-main"
             loading="lazy"
           />
           <div className="home-register__photo-detail-wrap">
             <img
-              src="/artesanato-flores.jpg"
-              alt="Detalhe de flores de crochê artesanal"
+              src="/artesanato-barro-escultura.jpg"
+              alt="Escultura artesanal em barro com chapéu e cachimbo"
               className="home-register__photo-detail"
               loading="lazy"
             />
@@ -282,7 +266,7 @@ export default function HomePage() {
 
         <SunMotif className="home-register__sun" />
 
-        <div className="home-register__container">
+        <Reveal className="home-register__container" delay={60}>
           <div className="home-register__content">
             <h2 className="home-register__content--title">
               Faça seu cadastro e<br />
@@ -303,7 +287,7 @@ export default function HomePage() {
               <McIcon name="chevron" size={20} />
             </Link>
           </div>
-        </div>
+        </Reveal>
 
         <RegisterDuneCorner className="home-register__embroidery-corner" />
       </section>
@@ -312,13 +296,13 @@ export default function HomePage() {
 
       {/* 6. home-map */}
       <section className="home-map" id="home-map">
-        <div className="home-map__header">
+        <Reveal className="home-map__header">
           <h2 className="section-title section-title--bar">Visualize também no mapa</h2>
           <p className="section-description">
             Os agentes, espaços e eventos cadastrados contam com a geolocalização de seus
             endereços, encontre-os aqui:
           </p>
-        </div>
+        </Reveal>
         <div className="home-map__content" aria-busy={loading}>
           {loading ? (
             <SkeletonMapPlaceholder height="460px" />
@@ -335,7 +319,7 @@ export default function HomePage() {
 
       {/* 7. home-developers */}
       <section className="home-developers" aria-labelledby="home-developers-title">
-        <div className="home-developers__content">
+        <Reveal className="home-developers__content">
           <div className="home-dev-badge-wrap">
             <span className="dev-icon" aria-hidden="true">
               <McIcon name="code" size={28} />
@@ -386,7 +370,7 @@ export default function HomePage() {
             </svg>
             <a
               className="link home-dev-cta"
-              href="https://github.com/culturagovbr/mapadacultura"
+              href="https://github.com/JoseNascimento01/cultura_jijoca"
               target="_blank"
               rel="noreferrer"
             >
@@ -433,7 +417,7 @@ export default function HomePage() {
             <div className="home-dev-strip__items">
               <a
                 className="home-dev-strip__item"
-                href="https://github.com/culturagovbr/mapadacultura"
+                href="https://github.com/JoseNascimento01/cultura_jijoca"
                 target="_blank"
                 rel="noreferrer"
               >
@@ -448,7 +432,7 @@ export default function HomePage() {
 
               <a
                 className="home-dev-strip__item"
-                href="https://github.com/culturagovbr/mapadacultura/pulls"
+                href="https://github.com/JoseNascimento01/cultura_jijoca/pulls"
                 target="_blank"
                 rel="noreferrer"
               >
@@ -463,7 +447,7 @@ export default function HomePage() {
 
               <a
                 className="home-dev-strip__item"
-                href="https://github.com/culturagovbr/mapadacultura/issues"
+                href="https://github.com/JoseNascimento01/cultura_jijoca/issues"
                 target="_blank"
                 rel="noreferrer"
               >
@@ -479,7 +463,7 @@ export default function HomePage() {
               </a>
             </div>
           </div>
-        </div>
+        </Reveal>
       </section>
     </div>
   );

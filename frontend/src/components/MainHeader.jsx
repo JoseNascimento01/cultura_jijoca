@@ -10,7 +10,7 @@ export default function MainHeader() {
   const [authUser, setAuthUser] = useState(() => getAuthUser());
   const [menuOpen, setMenuOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [headerHidden, setHeaderHidden] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
   const [isGlobalLoading, setIsGlobalLoading] = useState(false);
   const isFirstRouteRef = useRef(true);
   const menuRef = useRef(null);
@@ -34,8 +34,8 @@ export default function MainHeader() {
   useEffect(() => {
     setMenuOpen(false);
     setMobileMenuOpen(false);
-    setHeaderHidden(false);
     lastScrollY.current = window.scrollY || 0;
+    setIsScrolled(lastScrollY.current > 20);
     if (isFirstRouteRef.current) {
       isFirstRouteRef.current = false;
     } else {
@@ -46,18 +46,13 @@ export default function MainHeader() {
   useEffect(() => {
     const handleScroll = () => {
       const currentY = window.scrollY || 0;
-      if (mobileMenuOpen || currentY <= 60) {
-        setHeaderHidden(false);
-      } else if (currentY > lastScrollY.current + 6) {
-        setHeaderHidden(true);
-      } else if (currentY < lastScrollY.current - 4) {
-        setHeaderHidden(false);
-      }
+      setIsScrolled(currentY > 20);
       lastScrollY.current = currentY;
     };
+    handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
-  }, [mobileMenuOpen]);
+  }, []);
 
   useEffect(() => {
     const handleOutside = (e) => {
@@ -158,7 +153,7 @@ export default function MainHeader() {
   return (
     <header
       ref={mobileMenuRef}
-      className={`main-header ${headerHidden ? 'main-header--hidden-mobile' : ''} ${isOpportunitiesTheme ? 'main-header--opportunities' : ''} ${isAgentsTheme ? 'main-header--agents' : ''} ${isAgentPanelRoute ? 'main-header--agent-panel' : ''} ${isEventsTheme ? 'main-header--events' : ''} ${isSpacesTheme ? 'main-header--spaces' : ''} ${isProjectsTheme ? 'main-header--projects' : ''}`}
+      className={`main-header ${isScrolled ? 'main-header--scrolled' : ''} ${isOpportunitiesTheme ? 'main-header--opportunities' : ''} ${isAgentsTheme ? 'main-header--agents' : ''} ${isAgentPanelRoute ? 'main-header--agent-panel' : ''} ${isEventsTheme ? 'main-header--events' : ''} ${isSpacesTheme ? 'main-header--spaces' : ''} ${isProjectsTheme ? 'main-header--projects' : ''}`}
       id="main-header"
     >
       <div className="main-header__content">
