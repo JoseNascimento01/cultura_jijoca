@@ -1541,3 +1541,140 @@
     justify-content: space-between;
   }
 }
+
+
+/* ==========================================================================
+   ALTO CONTRASTE — PAINEL ADMINISTRATIVO
+   ========================================================================== */
+html[data-contrast='high'] .adm-shell,
+html[data-contrast='high'] .adm-main,
+html[data-contrast='high'] .adm-sidebar {
+  background: #000000 !important;
+  background-image: none !important;
+  color: #ffffff !important;
+}
+
+html[data-contrast='high'] .adm-kpi-card,
+html[data-contrast='high'] .adm-banner-card,
+html[data-contrast='high'] .adm-panel-card,
+html[data-contrast='high'] .adm-table,
+html[data-contrast='high'] .adm-table th,
+html[data-contrast='high'] .adm-table td,
+html[data-contrast='high'] .adm-search,
+html[data-contrast='high'] .adm-icon-btn {
+  background: #000000 !important;
+  background-color: #000000 !important;
+  background-image: none !important;
+  color: #ffffff !important;
+  border: 1px solid #ffffff !important;
+  box-shadow: none !important;
+}
+
+html[data-contrast='high'] .adm-table th,
+html[data-contrast='high'] .adm-table td {
+  border-left: none !important;
+  border-right: none !important;
+  border-top: none !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.35) !important;
+}
+
+html[data-contrast='high'] .adm-table th {
+  color: #ffd700 !important;
+  border-bottom: 2px solid #ffd700 !important;
+}
+
+html[data-contrast='high'] .adm-kpi-card__label,
+html[data-contrast='high'] .adm-banner-card__title,
+html[data-contrast='high'] .adm-panel-card__title,
+html[data-contrast='high'] .adm-topbar__title,
+html[data-contrast='high'] .adm-nav-link.is-active {
+  color: #ffd700 !important;
+}
+
+html[data-contrast='high'] .adm-nav-link.is-active {
+  background: #ffd700 !important;
+  color: #000000 !important;
+}
+
+html[data-contrast='high'] .adm-nav-link.is-active span,
+html[data-contrast='high'] .adm-nav-link.is-active svg {
+  color: #000000 !important;
+}
+
+html[data-contrast='high'] .adm-kpi-card__value,
+html[data-contrast='high'] .adm-kpi-card__trend,
+html[data-contrast='high'] .adm-banner-card__sub,
+html[data-contrast='high'] .adm-topbar__subtitle,
+html[data-contrast='high'] .adm-search input {
+  color: #ffffff !important;
+}
+
+html[data-contrast='high'] .adm-search input {
+  background: #000000 !important;
+  border: none !important;
+}
+
+html[data-contrast='high'] .adm-search input::placeholder {
+  color: #d4d4d4 !important;
+}
+
+html[data-contrast='high'] .adm-dept-pill,
+html[data-contrast='high'] .adm-btn-ghost,
+html[data-contrast='high'] .adm-btn-approve,
+html[data-contrast='high'] .adm-export-btn,
+html[data-contrast='high'] .adm-banner-card__btn {
+  background: #000000 !important;
+  background-color: #000000 !important;
+  color: #ffd700 !important;
+  border: 1px solid #ffd700 !important;
+  text-decoration: none !important;
+}
+
+html[data-contrast='high'] .adm-dept-pill span,
+html[data-contrast='high'] .adm-dept-pill svg,
+html[data-contrast='high'] .adm-btn-ghost svg,
+html[data-contrast='high'] .adm-export-btn svg {
+  color: #ffd700 !important;
+}
+
+html[data-contrast='high'] .adm-dept-pill:hover,
+html[data-contrast='high'] .adm-btn-ghost:hover,
+html[data-contrast='high'] .adm-btn-approve:hover,
+html[data-contrast='high'] .adm-export-btn:hover,
+html[data-contrast='high'] .adm-banner-card__btn:hover {
+  background: #ffd700 !important;
+  color: #000000 !important;
+}
+
+html[data-contrast='high'] .adm-dept-pill:hover span,
+html[data-contrast='high'] .adm-dept-pill:hover svg {
+  color: #000000 !important;
+}
+
+/* Gráficos e Atividades Recentes */
+html[data-contrast='high'] .adm-donut__center,
+html[data-contrast='high'] .adm-donut__total,
+html[data-contrast='high'] .adm-donut__sub,
+html[data-contrast='high'] .adm-donut-legend,
+html[data-contrast='high'] .adm-barchart__value,
+html[data-contrast='high'] .adm-barchart__xlabels,
+html[data-contrast='high'] .adm-activity-item__title,
+html[data-contrast='high'] .adm-activity-item__time {
+  color: #ffffff !important;
+}
+
+html[data-contrast='high'] .adm-donut text,
+html[data-contrast='high'] .adm-panel-card svg text {
+  fill: #ffffff !important;
+}
+
+html[data-contrast='high'] .adm-activity-item__icon,
+html[data-contrast='high'] .adm-activity-item__icon--space {
+  background: #000000 !important;
+  border: 1px solid #ffffff !important;
+  color: #ffd700 !important;
+}
+
+html[data-contrast='high'] .adm-activity-item__icon svg {
+  color: #ffd700 !important;
+}

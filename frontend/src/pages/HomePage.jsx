@@ -97,6 +97,7 @@ export default function HomePage() {
 
       {/* 3. home-entities */}
       <section className="home-entities">
+        <DuneHeroTransition showPalms={false} />
         <div className="home-entities__content">
           <Reveal className="home-entities__content--header">
             <h2 className="section-title">

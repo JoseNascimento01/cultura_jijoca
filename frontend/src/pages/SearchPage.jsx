@@ -5,6 +5,8 @@ import InteractiveMap from '../components/InteractiveMap';
 import CreateEntityModal from '../components/CreateEntityModal';
 import Pagination from '../components/Pagination';
 import Reveal from '../components/Reveal';
+import RatingBadge from '../components/reviews/RatingBadge';
+import { ExpandableDescription } from '../components/ExpandableDescription';
 import { SkeletonCardGrid } from '../components/Skeleton';
 import {
   CardCornerPetals,
@@ -25,7 +27,9 @@ import {
   INITIAL_CONFIG,
   findEntities,
   getCachedEntitiesSnapshot,
+  getReviewSummaries,
   matchesEntityFilters,
+  reviewTipoFromEntityType,
   sortEntities,
 } from '../services/api';
 
@@ -95,6 +99,7 @@ const SORT_OPTIONS_BY_ENTITY = {
   ],
   agent: [
     { value: 'alphabetical', label: 'Ordem alfabética (A-Z)' },
+    { value: 'nota_desc', label: 'Maior nota' },
     { value: 'alphabetical_desc', label: 'Ordem alfabética (Z-A)' },
     { value: 'recent', label: 'Mais recentes' },
   ],
@@ -158,7 +163,22 @@ function getEventTimestamp(entity) {
   return null;
 }
 
-function sortEntitiesByMode(list, sortBy) {
+function sortEntitiesByMode(list, sortBy, reviewSummaries = {}) {
+  if (sortBy === 'nota_desc') {
+    return [...list].sort((a, b) => {
+      const ra = reviewSummaries[String(a.id)];
+      const rb = reviewSummaries[String(b.id)];
+      const avgA = ra && ra.total > 0 ? Number(ra.average || 0) : -1;
+      const avgB = rb && rb.total > 0 ? Number(rb.average || 0) : -1;
+      if (avgB !== avgA) return avgB - avgA;
+      const totA = ra ? Number(ra.total || 0) : 0;
+      const totB = rb ? Number(rb.total || 0) : 0;
+      if (totB !== totA) return totB - totA;
+      return String(a.name || '').localeCompare(String(b.name || ''), 'pt-BR', {
+        sensitivity: 'base',
+      });
+    });
+  }
   if (sortBy === 'alphabetical' || sortBy === 'alphabetical_desc') {
     return sortEntities(list, sortBy);
   }
@@ -247,6 +267,26 @@ export default function SearchPage({ entityType = 'opportunity' }) {
   const [isCreateOpen, setIsCreateOpen] = useState(false);
   const [showOppFilters, setShowOppFilters] = useState(false);
   const [failedThumbs, setFailedThumbs] = useState({});
+  const [reviewSummaries, setReviewSummaries] = useState({});
+  const reviewTipo = reviewTipoFromEntityType(entityType);
+
+  useEffect(() => {
+    if (!reviewTipo) {
+      setReviewSummaries({});
+      return undefined;
+    }
+    let active = true;
+    getReviewSummaries(reviewTipo)
+      .then((map) => {
+        if (active) setReviewSummaries(map || {});
+      })
+      .catch(() => {
+        if (active) setReviewSummaries({});
+      });
+    return () => {
+      active = false;
+    };
+  }, [reviewTipo]);
 
   const loadAllJijocaEntities = useCallback(
     async (refreshFromServer = true) => {
@@ -341,8 +381,8 @@ export default function SearchPage({ entityType = 'opportunity' }) {
         bounds: cropBounds,
       })
     );
-    return sortEntitiesByMode(filtered, sortBy);
-  }, [allEntities, keyword, selectedType, selectedArea, cropBounds, sortBy]);
+    return sortEntitiesByMode(filtered, sortBy, reviewSummaries);
+  }, [allEntities, keyword, selectedType, selectedArea, cropBounds, sortBy, reviewSummaries]);
 
   const totalPages = Math.max(1, Math.ceil(entities.length / PAGE_SIZE));
   const safePage = Math.min(Math.max(1, currentPage), totalPages);
@@ -802,10 +842,29 @@ export default function SearchPage({ entityType = 'opportunity' }) {
                                 <Link to={singleUrl} className="opp-project-item__title">
                                   {entity.name}
                                 </Link>
+                                {reviewTipo && reviewSummaries[String(entity.id)] ? (
+                                  <RatingBadge
+                                    compact
+                                    average={reviewSummaries[String(entity.id)].average}
+                                    total={reviewSummaries[String(entity.id)].total}
+                                  />
+                                ) : entityType === 'agent' ? (
+                                  <span className="mc-rating-badge mc-rating-badge--compact mc-rating-badge--empty">
+                                    Sem avaliações
+                                  </span>
+                                ) : null}
                                 {subLine && (
                                   <span className="opp-project-item__subline">
                                     {subLine}
                                   </span>
+                                )}
+                                {entityType === 'agent' && cleanDesc && (
+                                  <ExpandableDescription
+                                    text={cleanDesc}
+                                    mobileMaxWords={48}
+                                    desktopMaxWords={80}
+                                    compact
+                                  />
                                 )}
                               </div>
                             </div>

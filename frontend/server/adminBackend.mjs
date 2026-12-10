@@ -19,6 +19,12 @@ import {
   queryPortalEntities,
   querySinglePortalEntity,
 } from './mapasBridge.mjs';
+import {
+  ensureReviewCollections,
+  handleReviewRoutes,
+  seedTestUsers,
+  upgradeReviewRoles,
+} from './reviewsBackend.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -120,9 +126,27 @@ const DEFAULT_DB = {
   },
   registrations: [],
   auditLogs: [],
+  reviews: [],
+  criteria: [],
+  inscricoes: [],
+  technicalEvaluations: [],
+  technicalScores: [],
+  resultsPublished: {},
+  settings: { reviews: { commentRequired: false, moderationRequired: false } },
 };
 
+function finalizeDb(db) {
+  ensureReviewCollections(db);
+  upgradeReviewRoles(db);
+  seedTestUsers(db);
+  return db;
+}
+
 export function readAdminDb() {
+  return finalizeDb(readAdminDbRaw());
+}
+
+function readAdminDbRaw() {
   try {
     if (!fs.existsSync(DB_PATH)) {
       fs.writeFileSync(DB_PATH, JSON.stringify(DEFAULT_DB, null, 2), 'utf-8');
@@ -715,17 +739,48 @@ export function createAdminMiddleware() {
          1. INFRAESTRUTURA PÚBLICA DE DADOS DO REPOSITÓRIO MAPATESTE (/api/*)
          ===================================================================== */
 
-      // /api/:entityType/find (Agentes, Eventos, Espaços, Oportunidades/Editais, Projetos)
+      // /api/:entityType/find (e alias /api/agentes) com suporte a sort=nota_desc
       const findMatch = pathname.match(/^\/api\/([a-z]+)\/find$/);
-      if (findMatch && method === 'GET') {
-        const [, rawType] = findMatch;
+      const isAgentesAlias = pathname === '/api/agentes';
+      if ((findMatch || isAgentesAlias) && method === 'GET') {
+        const rawType = isAgentesAlias ? 'agent' : findMatch[1];
         if (isValidEntityType(rawType)) {
           const queryObj = {};
           for (const [k, v] of parsedUrl.searchParams.entries()) {
             queryObj[k] = v;
           }
           const merged = await getMergedEntitiesForType(db, rawType, queryObj);
-          const publishedOnly = merged.filter((item) => Number(item.status ?? 1) === 1);
+          let publishedOnly = merged.filter((item) => Number(item.status ?? 1) === 1);
+
+          const sortParam = (
+            parsedUrl.searchParams.get('sort') ||
+            parsedUrl.searchParams.get('ordenar') ||
+            ''
+          ).toLowerCase();
+          if (rawType === 'agent' && (sortParam === 'nota_desc' || sortParam === 'maior_nota')) {
+            const grouped = new Map();
+            for (const r of db.reviews || []) {
+              if (r.entidadeTipo !== 'agente' || r.status !== 'aprovada') continue;
+              const k = String(r.entidadeId);
+              if (!grouped.has(k)) grouped.set(k, { sum: 0, total: 0 });
+              const g = grouped.get(k);
+              g.sum += Number(r.nota || 0);
+              g.total += 1;
+            }
+            publishedOnly = [...publishedOnly].sort((a, b) => {
+              const ga = grouped.get(String(a.id));
+              const gb = grouped.get(String(b.id));
+              const avgA = ga && ga.total > 0 ? ga.sum / ga.total : -1;
+              const avgB = gb && gb.total > 0 ? gb.sum / gb.total : -1;
+              if (avgB !== avgA) return avgB - avgA;
+              const totA = ga ? ga.total : 0;
+              const totB = gb ? gb.total : 0;
+              if (totB !== totA) return totB - totA;
+              return String(a.name || '').localeCompare(String(b.name || ''), 'pt-BR', {
+                sensitivity: 'base',
+              });
+            });
+          }
           return sendJson(res, 200, publishedOnly);
         }
       }
@@ -867,6 +922,27 @@ export function createAdminMiddleware() {
         fs.createReadStream(filePath).pipe(res);
         return;
       }
+
+      // Sistema de Avaliação (pública + técnica), auth pública e inscrições
+      await handleReviewRoutes({
+        req,
+        res,
+        pathname,
+        method,
+        parsedUrl,
+        db,
+        helpers: {
+          authenticateRequest,
+          readJsonBody,
+          sendJson,
+          writeAdminDb,
+          recordAudit,
+          getMergedSingleEntity,
+          getPermissionsForRole,
+          sanitizeUser,
+        },
+      });
+      if (res.writableEnded) return;
 
       // Se não for rota /api/admin, passa adiante para o proxy PHP (se houver)
       if (!pathname.startsWith('/api/admin')) {

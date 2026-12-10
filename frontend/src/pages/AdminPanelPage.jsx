@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, NavLink, Navigate, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import ThemeLogo from '../components/ThemeLogo';
 import McIcon from '../components/McIcon';
+import AdminReviewsModule from '../components/reviews/AdminReviewsModule';
 import { ENTITY_META, INITIAL_CONFIG, getAuthUser, logoutUser } from '../services/api';
 import {
   PERMISSION_CATALOG,
@@ -35,6 +36,7 @@ const NAV_ITEMS = [
   { key: 'espacos', to: '/painel/admin/espacos', label: 'Espaços Culturais', entityType: 'space' },
   { key: 'projetos', to: '/painel/admin/projetos', label: 'Projetos', entityType: 'project' },
   { key: 'oportunidades', to: '/painel/admin/oportunidades', label: 'Editais e Oportunidades', entityType: 'opportunity' },
+  { key: 'avaliacoes', to: '/painel/admin/avaliacoes', label: 'Avaliações e Pareceres' },
   { key: 'usuarios', to: '/painel/admin/usuarios', label: 'Usuários e Permissões' },
   { key: 'relatorios', to: '/painel/admin/relatorios', label: 'Relatórios' },
   { key: 'auditoria', to: '/painel/admin/auditoria', label: 'Auditoria' },
@@ -98,6 +100,13 @@ function AdminOutlineIcon({ name, size = 19 }) {
           <path d="M3 10.5L12 3l9 7.5" />
           <path d="M5 9.5V20h14V9.5" />
           <path d="M9.5 20v-6h5v6" />
+        </svg>
+      );
+    case 'avaliacoes':
+    case 'pareceres':
+      return (
+        <svg {...props}>
+          <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
         </svg>
       );
     case 'agentes':
@@ -1076,7 +1085,10 @@ export default function AdminPanelPage() {
             ) : (
               <div className="adm-activity-list">
                 {activities.slice(0, 5).map((act) => {
-                  const isGreen = act.module === 'space' || act.action === 'approve';
+                  const isGreen =
+                    act.module === 'space' ||
+                    act.action === 'approve' ||
+                    act.module === 'pareceres';
                   return (
                     <div key={act.id} className="adm-activity-item">
                       <span
@@ -1084,13 +1096,15 @@ export default function AdminPanelPage() {
                       >
                         <AdminOutlineIcon
                           name={
-                            act.module === 'space'
-                              ? 'space'
-                              : act.module === 'event'
-                                ? 'event'
-                                : act.module === 'opportunity' || act.module === 'reports'
-                                  ? 'oportunidades'
-                                  : 'agent'
+                            act.module === 'avaliacoes' || act.module === 'pareceres'
+                              ? 'avaliacoes'
+                              : act.module === 'space'
+                                ? 'space'
+                                : act.module === 'event'
+                                  ? 'event'
+                                  : act.module === 'opportunity' || act.module === 'reports'
+                                    ? 'oportunidades'
+                                    : 'agent'
                           }
                           size={16}
                         />
@@ -2247,36 +2261,6 @@ export default function AdminPanelPage() {
                 )}
               </div>
 
-              {/* Exportação */}
-              <div className="adm-popover-anchor" ref={exportRef}>
-                <button
-                  type="button"
-                  className="adm-export-btn"
-                  onClick={() => setExportOpen((v) => !v)}
-                  aria-expanded={exportOpen}
-                >
-                  <AdminOutlineIcon name="download" size={17} />
-                  <span>Exportar (CSV / Excel / PDF)</span>
-                </button>
-                {exportOpen && (
-                  <div className="adm-dropdown" role="menu">
-                    <div className="adm-dropdown__head">Exportar dados reais</div>
-                    <button type="button" className="adm-dropdown__item" onClick={() => handleExport('csv')}>
-                      <strong>Exportar CSV (.csv)</strong>
-                      <small>Compatível com Excel, LibreOffice e BI</small>
-                    </button>
-                    <button type="button" className="adm-dropdown__item" onClick={() => handleExport('excel')}>
-                      <strong>Exportar Planilha Excel (.xls)</strong>
-                      <small>Tabela formatada da Secretaria de Cultura</small>
-                    </button>
-                    <button type="button" className="adm-dropdown__item" onClick={() => handleExport('pdf')}>
-                      <strong>Exportar Relatório PDF</strong>
-                      <small>Documento oficial pronto para impressão/PDF</small>
-                    </button>
-                  </div>
-                )}
-              </div>
-
               <Link to="/" className="adm-dept-pill" title="Voltar ao Mapa Público">
                 <AdminOutlineIcon name="usuarios" size={17} />
                 <span>{authUser?.profile?.department || 'Secretaria de Cultura'}</span>
@@ -2287,6 +2271,7 @@ export default function AdminPanelPage() {
           {/* CONTEÚDO DO MÓDULO SELECIONADO */}
           {activeModule === 'dashboard' && renderDashboard()}
           {activeEntityType && renderEntityModule()}
+          {activeModule === 'avaliacoes' && <AdminReviewsModule onNotify={showToast} />}
           {activeModule === 'usuarios' && renderUsersAndPermissions()}
           {activeModule === 'relatorios' && renderReports()}
           {activeModule === 'auditoria' && renderAudit()}

@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { NavLink, Link, useLocation, useNavigate } from 'react-router-dom';
 import McIcon from './McIcon';
 import ThemeLogo from './ThemeLogo';
-import { INITIAL_CONFIG, getAuthUser, logoutUser } from '../services/api';
+import { INITIAL_CONFIG, getAuthUser, isVisitorRole, logoutUser } from '../services/api';
 import { subscribeGlobalLoading, triggerRouteLoading } from '../services/loadingTracker';
 
 export default function MainHeader() {
@@ -120,6 +120,17 @@ export default function MainHeader() {
   const isAdminAccount =
     ['admin', 'gestor', 'avaliador'].includes(authUser?.role) ||
     authUser?.profile?.email?.toLowerCase() === 'admin@gmail.com';
+  const isVisitorAccount = isVisitorRole(authUser);
+  const panelLinkTo = isAdminAccount
+    ? '/painel/admin'
+    : isVisitorAccount
+      ? '/painel/visitante'
+      : '/painel';
+  const panelLinkLabel = isAdminAccount
+    ? 'Painel Administrativo'
+    : isVisitorAccount
+      ? 'Painel do Visitante'
+      : 'Painel do Agente';
 
   const renderUserDropdown = () => {
     if (!menuOpen || !authUser?.isLoggedIn) return null;
@@ -129,11 +140,11 @@ export default function MainHeader() {
           <span>Perfil e Privacidade</span>
         </Link>
         <Link
-          to={isAdminAccount ? '/painel/admin' : '/painel'}
+          to={panelLinkTo}
           className="mc-user-dropdown__item"
           role="menuitem"
         >
-          <span>{isAdminAccount ? 'Painel Administrativo' : 'Painel do Agente'}</span>
+          <span>{panelLinkLabel}</span>
         </Link>
 
         <div className="mc-user-dropdown__divider" role="separator" />
@@ -374,9 +385,9 @@ export default function MainHeader() {
                 <McIcon name="agent-1" size={18} />
                 <span>Perfil e Privacidade</span>
               </Link>
-              <Link to={isAdminAccount ? '/painel/admin' : '/painel'} className="mc-mobile-drawer__link">
+              <Link to={panelLinkTo} className="mc-mobile-drawer__link">
                 <McIcon name="dashboard" size={18} />
-                <span>{isAdminAccount ? 'Painel Administrativo' : 'Painel do Agente'}</span>
+                <span>{panelLinkLabel}</span>
               </Link>
               <button type="button" className="mc-mobile-drawer__link mc-mobile-drawer__logout" onClick={handleLogout}>
                 <McIcon name="logout" size={18} />

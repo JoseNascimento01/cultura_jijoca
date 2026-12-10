@@ -64,6 +64,11 @@ export function DuneWave({ className = '' }) {
       aria-hidden="true"
       focusable="false"
     >
+      <defs>
+        <clipPath id="home-register-wave-clip" clipPathUnits="objectBoundingBox">
+          <path d="M0,0.228 C0.142,0.140 0.267,0.151 0.396,0.225 C0.528,0.299 0.656,0.293 0.792,0.202 C0.878,0.145 0.951,0.157 1,0.196 L1,1 L0,1 Z" />
+        </clipPath>
+      </defs>
       <path
         d={`M0,18 C190,-6 370,-2 550,32 C740,68 930,70 1130,30 C1255,6 1365,10 1440,28 ${bottomEdge}`}
         fill="#e5d1a7"

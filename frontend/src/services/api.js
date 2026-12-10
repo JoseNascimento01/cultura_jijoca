@@ -682,6 +682,9 @@ export async function loginUser({ email, password }) {
             name: data.user.name,
             email: data.user.email,
             role: data.user.role || 'visitor',
+            accountType: data.user.accountType || data.user.role || 'visitor',
+            agentKind: data.user.agentKind || 'individual',
+            area: data.user.area || '',
             department: data.user.department || 'Secretaria de Cultura',
             avatarUrl: data.user.avatarUrl || '',
             coverUrl: data.user.coverUrl || '',
@@ -804,7 +807,46 @@ export async function loginUser({ email, password }) {
   };
   localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(sessionUser));
   notifyAuthChange();
+  syncServerSession(found, password);
   return sessionUser;
+}
+
+/**
+ * Cria/recupera a conta no backend para que avaliações, inscrições e pareceres
+ * sejam validados no servidor (RBAC real). Falha silenciosa se o servidor estiver offline.
+ */
+async function syncServerSession(user, password) {
+  try {
+    const res = await fetch('/api/auth/register', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({
+        id: user.id,
+        name: user.name,
+        email: user.email,
+        password,
+        accountType: user.accountType || 'visitor',
+        agentKind: user.agentKind || 'individual',
+        area: user.area || '',
+        bio: user.bio || '',
+      }),
+    });
+    if (!res.ok) return;
+    const data = await res.json();
+    const current = getAuthUser();
+    if (data?.token && current?.isLoggedIn && String(current.id) === String(user.id)) {
+      const merged = {
+        ...current,
+        token: data.token,
+        role: data.user?.role || current.role,
+        permissions: data.permissions || current.permissions || [],
+      };
+      localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(merged));
+      notifyAuthChange();
+    }
+  } catch (_) {
+    // servidor indisponível: mantém sessão local
+  }
 }
 
 export function registerUser({
@@ -874,6 +916,7 @@ export function registerUser({
   };
   localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(sessionUser));
   notifyAuthChange();
+  syncServerSession(newUser, password);
   return sessionUser;
 }
 
@@ -903,6 +946,10 @@ export function getOwnedEntities(entityType, userId) {
 const REGISTRATIONS_STORAGE_KEY = 'mapadacultura_jijoca_registrations_v1';
 
 export function getUserRegistrations(user) {
+  const email = String(user?.profile?.email || '').toLowerCase();
+  if (email === 'agente@gmail.com') {
+    return [];
+  }
   const defaultResponsible = user?.profile?.name || 'Agente Cultural';
   const defaultSeed = [
     {
@@ -961,6 +1008,15 @@ export function submitRegistration(opportunity) {
   return entry;
 }
 
+/** Inscrição formal no servidor (valida papel: administradores e visitantes são bloqueados). */
+export async function submitServerRegistration(opportunity) {
+  const data = await reviewsRequest('/api/inscricoes', {
+    method: 'POST',
+    body: { opportunityId: opportunity?.id },
+  });
+  return data.inscricao;
+}
+
 export function updateAuthProfile(patch) {
   const current = getAuthUser();
   if (!current?.isLoggedIn) return current;
@@ -992,6 +1048,20 @@ export function updateAuthProfile(patch) {
     // ignore
   }
   notifyAuthChange();
+  if (updatedSession.token && !String(updatedSession.token).startsWith('local-')) {
+    fetch('/api/auth/profile', {
+      method: 'PATCH',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${updatedSession.token}`,
+      },
+      body: JSON.stringify({
+        name: updatedProfile.name,
+        area: updatedProfile.area,
+        bio: updatedProfile.bio,
+      }),
+    }).catch(() => {});
+  }
   return updatedSession;
 }
 
@@ -1030,3 +1100,144 @@ export function getLocalSnapshotForAdminSync() {
     registrations,
   };
 }
+
+
+/* =========================================================
+   SISTEMA DE AVALIAÇÃO (pública + técnica)
+   ========================================================= */
+export class ApiError extends Error {
+  constructor(message, status, code) {
+    super(message);
+    this.name = 'ApiError';
+    this.status = status;
+    this.code = code || null;
+  }
+}
+
+function sessionToken() {
+  const token = getAuthUser()?.token;
+  return token && !String(token).startsWith('local-') ? token : '';
+}
+
+export async function reviewsRequest(path, { method = 'GET', body } = {}) {
+  const token = sessionToken();
+  let res;
+  try {
+    res = await fetch(path, {
+      method,
+      headers: {
+        Accept: 'application/json',
+        ...(body !== undefined ? { 'Content-Type': 'application/json' } : {}),
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      },
+      body: body !== undefined ? JSON.stringify(body) : undefined,
+    });
+  } catch (_) {
+    throw new ApiError('Não foi possível conectar ao servidor. Tente novamente.', 0, 'network');
+  }
+  let data = null;
+  try {
+    data = await res.json();
+  } catch (_) {
+    data = null;
+  }
+  if (!res.ok) {
+    const fallback = {
+      401: 'Sessão expirada ou ausente. Faça login para continuar.',
+      403: 'Você não tem permissão para realizar esta ação.',
+      404: 'Registro não encontrado.',
+      409: 'Operação em conflito com o estado atual.',
+      422: 'Dados inválidos. Revise os campos e tente novamente.',
+    }[res.status];
+    throw new ApiError(data?.error || fallback || 'Erro inesperado.', res.status, data?.code);
+  }
+  return data;
+}
+
+const REVIEW_TIPO_BY_ENTITY = { agent: 'agente', event: 'evento', space: 'espaco', project: 'projeto' };
+export const reviewTipoFromEntityType = (entityType) => REVIEW_TIPO_BY_ENTITY[entityType] || null;
+
+export const getEntityReviews = (tipo, id, page = 1) =>
+  reviewsRequest(`/api/avaliacoes?tipo=${encodeURIComponent(tipo)}&id=${encodeURIComponent(id)}&page=${page}`);
+
+export const getReviewSummaries = async (tipo) => {
+  const data = await reviewsRequest(`/api/avaliacoes/resumos?tipo=${encodeURIComponent(tipo)}`);
+  return data.resumos || {};
+};
+
+export const submitEntityReview = (tipo, id, { nota, comentario }) =>
+  reviewsRequest('/api/avaliacoes', { method: 'POST', body: { tipo, id, nota, comentario } });
+
+export const updateEntityReview = (reviewId, { nota, comentario }) =>
+  reviewsRequest(`/api/avaliacoes/${encodeURIComponent(reviewId)}`, {
+    method: 'PATCH',
+    body: { nota, comentario },
+  });
+
+export const deleteEntityReview = (reviewId) =>
+  reviewsRequest(`/api/avaliacoes/${encodeURIComponent(reviewId)}`, { method: 'DELETE' });
+
+export const getOpportunityCriteria = async (oppId) =>
+  (await reviewsRequest(`/api/oportunidades/${encodeURIComponent(oppId)}/criterios`)).criterios || [];
+
+export const saveOpportunityCriteria = async (oppId, criterios) =>
+  (
+    await reviewsRequest(`/api/oportunidades/${encodeURIComponent(oppId)}/criterios`, {
+      method: 'POST',
+      body: { criterios },
+    })
+  ).criterios || [];
+
+export const getAssignedEvaluations = (params = {}) => {
+  const qs = new URLSearchParams();
+  if (params.status) qs.set('status', params.status);
+  if (params.opportunityId) qs.set('opportunityId', params.opportunityId);
+  return reviewsRequest(`/api/painel/avaliacoes-pendentes?${qs.toString()}`);
+};
+
+export const submitTechnicalEvaluation = (inscricaoId, payload) =>
+  reviewsRequest(`/api/inscricoes/${encodeURIComponent(inscricaoId)}/avaliar`, {
+    method: 'POST',
+    body: payload,
+  });
+
+export const getOpportunityRanking = (oppId) =>
+  reviewsRequest(`/api/oportunidades/${encodeURIComponent(oppId)}/ranking`);
+
+export const getMyServerRegistrations = async () =>
+  (await reviewsRequest('/api/painel/minhas-inscricoes')).inscricoes || [];
+
+export const getMyReviews = (page = 1) =>
+  reviewsRequest(`/api/painel/minhas-avaliacoes?page=${page}`);
+
+export const getMySubmittedReviews = ({ tipo = '', q = '', page = 1 } = {}) => {
+  const qs = new URLSearchParams();
+  if (tipo) qs.set('tipo', tipo);
+  if (q) qs.set('q', q);
+  if (page) qs.set('page', String(page));
+  return reviewsRequest(`/api/avaliacoes/minhas?${qs.toString()}`);
+};
+
+export function isVisitorRole(user) {
+  if (!user?.isLoggedIn) return false;
+  const role = String(user.role || user.profile?.role || user.profile?.accountType || '').toLowerCase();
+  if (['admin', 'gestor', 'avaliador'].includes(role)) return false;
+  if (String(user.profile?.email || '').toLowerCase() === 'admin@gmail.com') return false;
+  return role === 'visitor' || role === 'visitante';
+}
+
+/** Cálculo ponderado em tempo real (escala 0–10) — idêntico ao do servidor. */
+export function computeWeightedScore(criterios, notas) {
+  const totalWeight = criterios.reduce((acc, c) => acc + Number(c.peso || 0), 0);
+  if (!criterios.length || totalWeight <= 0) return 0;
+  let acc = 0;
+  for (const c of criterios) {
+    const max = Number(c.notaMaxima || 10) || 10;
+    const raw = Number(notas?.[c.id] ?? 0);
+    const nota = Math.min(Math.max(Number.isFinite(raw) ? raw : 0, 0), max);
+    acc += (nota / max) * Number(c.peso || 0);
+  }
+  return Math.round(((acc / totalWeight) * 10 + Number.EPSILON) * 100) / 100;
+}
+
+export const formatRatingValue = (value) => Number(value || 0).toFixed(1).replace('.', ',');

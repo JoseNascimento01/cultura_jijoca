@@ -7,17 +7,31 @@ import HomePage from './pages/HomePage';
 import SearchPage from './pages/SearchPage';
 import EntitySinglePage from './pages/EntitySinglePage';
 import PanelPage from './pages/PanelPage';
+import VisitorPanelPage from './pages/VisitorPanelPage';
 import AdminPanelPage from './pages/AdminPanelPage';
 import FaqPage from './pages/FaqPage';
 import LoginPage from './pages/LoginPage';
 import AccessibilityBar from './components/AccessibilityBar';
-import { getAuthUser } from './services/api';
+import { getAuthUser, isVisitorRole } from './services/api';
 
 function RequireAuth({ children }) {
   const location = useLocation();
   const user = getAuthUser();
   if (!user?.isLoggedIn) {
     return <Navigate to="/login" state={{ from: location }} replace />;
+  }
+  return children;
+}
+
+function RequireAgentPanelAccess({ children }) {
+  const location = useLocation();
+  const user = getAuthUser();
+  if (!user?.isLoggedIn) {
+    return <Navigate to="/login" state={{ from: location }} replace />;
+  }
+  const allowVisitorConfig = location.pathname.includes('configuracoes-privacidade');
+  if (isVisitorRole(user) && !allowVisitorConfig) {
+    return <Navigate to="/painel/visitante" replace />;
   }
   return children;
 }
@@ -95,11 +109,14 @@ export default function App() {
           <Route path="/panel/admin" element={<RequireAuth><AdminPanelPage /></RequireAuth>} />
           <Route path="/panel/admin/:module" element={<RequireAuth><AdminPanelPage /></RequireAuth>} />
 
-          {/* Painel de Controle (protegido por login) */}
-          <Route path="/painel" element={<RequireAuth><PanelPage section="index" /></RequireAuth>} />
-          <Route path="/panel" element={<RequireAuth><PanelPage section="index" /></RequireAuth>} />
-          <Route path="/painel/:section" element={<RequireAuth><PanelPage /></RequireAuth>} />
-          <Route path="/panel/:section" element={<RequireAuth><PanelPage /></RequireAuth>} />
+          {/* Painel do Visitante */}
+          <Route path="/painel/visitante" element={<RequireAuth><VisitorPanelPage /></RequireAuth>} />
+
+          {/* Painel de Controle do Agente (bloqueado para Visitantes) */}
+          <Route path="/painel" element={<RequireAgentPanelAccess><PanelPage section="index" /></RequireAgentPanelAccess>} />
+          <Route path="/panel" element={<RequireAgentPanelAccess><PanelPage section="index" /></RequireAgentPanelAccess>} />
+          <Route path="/painel/:section" element={<RequireAgentPanelAccess><PanelPage /></RequireAgentPanelAccess>} />
+          <Route path="/panel/:section" element={<RequireAgentPanelAccess><PanelPage /></RequireAgentPanelAccess>} />
 
           {/* FAQ */}
           <Route path="/duvidas-frequentes" element={<FaqPage />} />

@@ -1,9 +1,12 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import McIcon from '../components/McIcon';
+import EvaluatorQueueSection from '../components/reviews/EvaluatorQueueSection';
+import MyReviewsDashboardSection from '../components/reviews/MyReviewsDashboardSection';
 import EntityCard from '../components/EntityCard';
 import CreateEntityModal from '../components/CreateEntityModal';
 import { Skeleton, SkeletonCardGrid } from '../components/Skeleton';
+import { ExpandableGallery } from '../components/ExpandableGallery';
 import {
   ENTITY_META,
   INITIAL_CONFIG,
@@ -333,6 +336,7 @@ export default function PanelPage({ section: propSection }) {
           </section>
 
           {renderRegistrationsList()}
+          <MyReviewsDashboardSection />
         </>
       );
     }
@@ -541,25 +545,52 @@ export default function PanelPage({ section: propSection }) {
                   >
                     <McIcon name="add" size={15} /> Adicionar arquivos
                   </button>
-                  {(profileForm.attachments || []).map((att) => (
-                    <span key={att.id} className="mc-tag" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}>
-                      {att.name}
-                      <button
-                        type="button"
-                        aria-label={`Remover ${att.name}`}
-                        style={{ border: 'none', background: 'transparent', cursor: 'pointer', fontWeight: 700 }}
-                        onClick={() =>
-                          setProfileForm((prev) => ({
-                            ...prev,
-                            attachments: prev.attachments.filter((a) => a.id !== att.id),
-                          }))
-                        }
-                      >
-                        ×
-                      </button>
-                    </span>
-                  ))}
+                  {(profileForm.attachments || [])
+                    .filter((att) => !att.dataUrl && !att.url && !String(att.type || '').startsWith('image/'))
+                    .map((att) => (
+                      <span key={att.id} className="mc-tag" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}>
+                        {att.name}
+                        <button
+                          type="button"
+                          aria-label={`Remover ${att.name}`}
+                          style={{ border: 'none', background: 'transparent', cursor: 'pointer', fontWeight: 700 }}
+                          onClick={() =>
+                            setProfileForm((prev) => ({
+                              ...prev,
+                              attachments: prev.attachments.filter((a) => a.id !== att.id),
+                            }))
+                          }
+                        >
+                          ×
+                        </button>
+                      </span>
+                    ))}
                 </div>
+                {(() => {
+                  const imageAttachments = (profileForm.attachments || []).filter(
+                    (att) => att.dataUrl || att.url || String(att.type || '').startsWith('image/')
+                  );
+                  if (imageAttachments.length === 0) return null;
+                  return (
+                    <ExpandableGallery
+                      className="agent-panel__portfolio-gallery"
+                      items={imageAttachments}
+                      entityName="Portfólio"
+                      mobileLimit={4}
+                      desktopLimit={8}
+                      onSelect={(_, item) => {
+                        const src = item.url || item.dataUrl;
+                        if (src) window.open(src, '_blank', 'noopener,noreferrer');
+                      }}
+                      onRemove={(item) =>
+                        setProfileForm((prev) => ({
+                          ...prev,
+                          attachments: prev.attachments.filter((a) => a.id !== item.id),
+                        }))
+                      }
+                    />
+                  );
+                })()}
               </div>
             </div>
 
@@ -694,6 +725,14 @@ export default function PanelPage({ section: propSection }) {
           </form>
         </section>
       );
+    }
+
+    if (activeSection === 'avaliacoes') {
+      return <EvaluatorQueueSection />;
+    }
+
+    if (activeSection === 'minhas-avaliacoes') {
+      return <MyReviewsDashboardSection />;
     }
 
     if (activeSection === 'inscricoes') {

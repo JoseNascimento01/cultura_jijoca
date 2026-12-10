@@ -2,13 +2,19 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import McIcon from '../components/McIcon';
 import { SkeletonEntityDetail } from '../components/Skeleton';
+import RatingBadge from '../components/reviews/RatingBadge';
+import EntityReviewsSection from '../components/reviews/EntityReviewsSection';
+import { ExpandableDescription } from '../components/ExpandableDescription';
+import { ExpandableGallery } from '../components/ExpandableGallery';
 import {
   ENTITY_META,
   findOneEntity,
   updateEntity,
   deleteEntity,
   submitRegistration,
+  submitServerRegistration,
   getAuthUser,
+  reviewTipoFromEntityType,
 } from '../services/api';
 
 function formatAgendaDate(raw) {
@@ -26,6 +32,8 @@ export default function EntitySinglePage({ entityType = 'agent' }) {
   const location = useLocation();
   const meta = ENTITY_META[entityType] || ENTITY_META.agent;
   const [registrationPrompt, setRegistrationPrompt] = useState(null);
+  const [reviewSummary, setReviewSummary] = useState({ average: 0, total: 0 });
+  const reviewTipo = reviewTipoFromEntityType(entityType);
 
   const [entity, setEntity] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -393,6 +401,12 @@ export default function EntitySinglePage({ entityType = 'agent' }) {
                     </span>
                     {Boolean(typeObjName) && typeObjName !== meta.label && (
                       <span className="entity-header__type-pill">{typeObjName}</span>
+                    )}
+                    {reviewTipo && (
+                      <RatingBadge
+                        average={reviewSummary.average}
+                        total={reviewSummary.total}
+                      />
                     )}
                   </div>
                 </div>
@@ -778,6 +792,7 @@ export default function EntitySinglePage({ entityType = 'agent' }) {
                         return;
                       }
                       submitRegistration(entity);
+                      submitServerRegistration(entity).catch(() => {});
                       setSubscribed(true);
                     }}
                   >
@@ -850,26 +865,51 @@ export default function EntitySinglePage({ entityType = 'agent' }) {
             </div>
           )}
 
+          {showInfoSections && reviewTipo && (
+            <EntityReviewsSection
+              tipo={reviewTipo}
+              entityId={entity.id}
+              onSummaryChange={setReviewSummary}
+            />
+          )}
+
           {showInfoSections && (
             <div className="entity-section-card">
               <h3>Apresentação / Descrição</h3>
-              {entity.shortDescription && (
-                <p style={{ fontWeight: 600, marginBottom: '1rem' }}>
-                  {entity.shortDescription}
-                </p>
-              )}
-              {entity.longDescription &&
-                entity.longDescription !== entity.shortDescription && (
-                  <div
-                    className="description"
-                    style={{ color: 'var(--mc-gray-700)', lineHeight: 1.7 }}
-                    dangerouslySetInnerHTML={{ __html: entity.longDescription }}
+              {entityType === 'agent' ? (
+                entity.shortDescription || entity.longDescription ? (
+                  <ExpandableDescription
+                    shortDescription={entity.shortDescription}
+                    longDescription={entity.longDescription}
+                    mobileMaxWords={48}
+                    desktopMaxWords={80}
                   />
-                )}
-              {!entity.shortDescription && !entity.longDescription && (
-                <p style={{ color: 'var(--mc-gray-500)' }}>
-                  Nenhuma descrição informada no cadastro original.
-                </p>
+                ) : (
+                  <p style={{ color: 'var(--mc-gray-500)' }}>
+                    Nenhuma descrição informada no cadastro original.
+                  </p>
+                )
+              ) : (
+                <>
+                  {entity.shortDescription && (
+                    <p style={{ fontWeight: 600, marginBottom: '1rem' }}>
+                      {entity.shortDescription}
+                    </p>
+                  )}
+                  {entity.longDescription &&
+                    entity.longDescription !== entity.shortDescription && (
+                      <div
+                        className="description"
+                        style={{ color: 'var(--mc-gray-700)', lineHeight: 1.7 }}
+                        dangerouslySetInnerHTML={{ __html: entity.longDescription }}
+                      />
+                    )}
+                  {!entity.shortDescription && !entity.longDescription && (
+                    <p style={{ color: 'var(--mc-gray-500)' }}>
+                      Nenhuma descrição informada no cadastro original.
+                    </p>
+                  )}
+                </>
               )}
             </div>
           )}
@@ -1009,27 +1049,13 @@ export default function EntitySinglePage({ entityType = 'agent' }) {
                       <h4 style={{ fontSize: '0.98rem', fontWeight: 700, marginBottom: '0.65rem' }}>
                         Galeria de Fotos ({galleryItems.length})
                       </h4>
-                      <div className="entity-gallery-grid">
-                        {galleryItems.slice(0, 48).map((item, idx) => (
-                          <button
-                            key={item.url + idx}
-                            type="button"
-                            className="entity-gallery-item"
-                            onClick={() => setLightboxIndex(idx)}
-                            aria-label={item.titulo || `${entity.name} - imagem ${idx + 1}`}
-                          >
-                            <img
-                              src={item.url}
-                              alt={item.titulo || `${entity.name} - imagem ${idx + 1}`}
-                              referrerPolicy="no-referrer"
-                              loading="lazy"
-                            />
-                            {item.titulo && (
-                              <span className="entity-gallery-item__caption">{item.titulo}</span>
-                            )}
-                          </button>
-                        ))}
-                      </div>
+                      <ExpandableGallery
+                        items={galleryItems.slice(0, 48)}
+                        entityName={entity.name}
+                        mobileLimit={4}
+                        desktopLimit={8}
+                        onSelect={(idx) => setLightboxIndex(idx)}
+                      />
                     </div>
                   )}
 

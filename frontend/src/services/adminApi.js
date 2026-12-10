@@ -668,3 +668,59 @@ export function exportRowsToPdfPrint(reportTitle, summaryItems, columns, rows) {
   </html>`);
   win.document.close();
 }
+
+
+/* =========================================================
+   MODERAÇÃO DE AVALIAÇÕES & BANCAS TÉCNICAS (/painel/admin)
+   ========================================================= */
+export async function fetchAdminReviews(filters = {}) {
+  const qs = new URLSearchParams();
+  if (filters.tipo) qs.set('tipo', filters.tipo);
+  if (filters.status) qs.set('status', filters.status);
+  if (filters.nota) qs.set('nota', String(filters.nota));
+  if (filters.q) qs.set('q', filters.q);
+  if (filters.page) qs.set('page', String(filters.page));
+  return adminRequest(`/api/admin/reviews?${qs.toString()}`);
+}
+
+export async function moderateAdminReview(reviewId, status) {
+  return adminRequest(`/api/admin/reviews/${encodeURIComponent(reviewId)}`, {
+    method: 'PATCH',
+    body: { status },
+  });
+}
+
+export async function deleteAdminReview(reviewId) {
+  return adminRequest(`/api/avaliacoes/${encodeURIComponent(reviewId)}`, {
+    method: 'DELETE',
+  });
+}
+
+export async function fetchOpportunityEvaluationOverview(oppId) {
+  return adminRequest(`/api/admin/opportunities/${encodeURIComponent(oppId)}/avaliacao`);
+}
+
+export async function assignOpportunityEvaluator(oppId, { avaliadorId, inscricaoIds }) {
+  return adminRequest(`/api/admin/opportunities/${encodeURIComponent(oppId)}/assignments`, {
+    method: 'POST',
+    body: { avaliadorId, inscricaoIds },
+  });
+}
+
+export async function removeOpportunityAssignment(oppId, evaluationId) {
+  return adminRequest(
+    `/api/admin/opportunities/${encodeURIComponent(oppId)}/assignments/${encodeURIComponent(evaluationId)}`,
+    { method: 'DELETE' }
+  );
+}
+
+export async function publishOpportunityResult(oppId, { vagas, suplentes }) {
+  return adminRequest(`/api/admin/opportunities/${encodeURIComponent(oppId)}/publish-result`, {
+    method: 'POST',
+    body: { vagas, suplentes },
+  });
+}
+
+export async function fetchAdminReviewsSummary() {
+  return adminRequest('/api/admin/reviews/summary');
+}
